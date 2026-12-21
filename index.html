@@ -298,6 +298,7 @@
     border:1px solid #f2e2d2;
     box-shadow:0 30px 60px -24px rgba(60,40,20,.55), inset 0 1px 0 rgba(255,255,255,.8);
     text-align:center;
+    word-break:keep-all;
     transform:translateY(12px) scale(.97);
     transition:transform .22s cubic-bezier(.2,.7,.3,1);
   }
@@ -341,6 +342,8 @@
   .lock-btn:active{transform:scale(.985)}
   .lock-btn:focus-visible{outline:3px solid #4b8df0;outline-offset:2px}
   .lock-btn .en{font-weight:600;opacity:.85}
+  .lock-btn-txt{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+  .lock-btn-txt .en{display:block;font-size:11px;font-weight:700;line-height:1.25;opacity:.9}
   .lock-btn-yt{
     background:linear-gradient(135deg,#ff5a4f 0%,#e5392f 100%);
     color:#fff;
@@ -563,14 +566,14 @@
         <div class="lock-step-label">Step 1 · <span lang="ko">채널 구독</span> <span lang="en">Subscribe</span></div>
         <a class="lock-btn lock-btn-yt" id="lockStep1" href="https://www.youtube.com/@lunamung.studio?sub_confirmation=1" target="_blank" rel="noopener" aria-label="루나멍 스튜디오 유튜브 구독하러 가기 (새 탭) — Subscribe on YouTube">
           <span aria-hidden="true">🔔</span>
-          <span lang="ko">루나멍 스튜디오 구독하러 가기 <span class="en" lang="en">(Subscribe on YouTube)</span></span>
+          <span class="lock-btn-txt"><span lang="ko">루나멍 스튜디오 구독하러 가기</span><span class="en" lang="en">(Subscribe on YouTube)</span></span>
         </a>
       </div>
       <div class="lock-step">
         <div class="lock-step-label">Step 2 · <span lang="ko">잠금 해제</span> <span lang="en">Unlock</span></div>
         <button type="button" class="lock-btn lock-btn-dl" id="lockStep2" disabled>
           <span aria-hidden="true">✅</span>
-          <span lang="ko">구독 완료! PDF 열기 <span class="en" lang="en">/ Download Unlocked PDF</span></span>
+          <span class="lock-btn-txt"><span lang="ko">구독 완료! PDF 열기</span><span class="en" lang="en">Download Unlocked PDF</span></span>
         </button>
         <p class="lock-count" id="lockCount" role="status" aria-live="polite"></p>
       </div>
@@ -581,7 +584,7 @@
 
 <script>
 (function () {
-  var UNLOCK_KEY = 'lunamung_sub_unlocked_v1';
+  var UNLOCK_KEY = 'lunamung_sub_unlocked_v2';
   var overlay = document.getElementById('lockOverlay');
   var closeBtn = document.getElementById('lockClose');
   var step1 = document.getElementById('lockStep1');

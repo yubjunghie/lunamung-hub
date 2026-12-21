@@ -51,7 +51,7 @@ All six free PDF links (3-page sample, story cube DIY sample, 4 time-capsule boo
 
 - **Step 1** — `🔔 루나멍 스튜디오 구독하러 가기 (Subscribe on YouTube)` opens `https://www.youtube.com/@lunamung.studio?sub_confirmation=1` in a new tab.
 - After Step 1 is clicked, a **4-second countdown** runs and then **Step 2** (`✅ 구독 완료! PDF 열기 / Download Unlocked PDF`) is enabled; clicking it downloads the chosen PDF.
-- Unlocking once stores `lunamung_sub_unlocked_v1 = 1` in `localStorage`, so the same browser opens every other free PDF directly on later clicks.
+- Unlocking once stores `lunamung_sub_unlocked_v2 = 1` in `localStorage`, so the same browser opens every other free PDF directly on later clicks.
 - Paid links (Amazon), YouTube Shorts, Instagram and Facebook are **not** locked and open directly.
 - No UI framework, no build step, no external script — the modal and logic live in `index.html`.
 
