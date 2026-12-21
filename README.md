@@ -22,10 +22,10 @@ Official one-page link hub for **Luna Mung & Friends** (public GitHub Pages site
 - `assets/lunamung.png` — Luna Mung character (`char_02.png` from the office-sticker set)
 - `assets/LunaMung_Free_Sample_3p.pdf` — 3-page free sample (pages 3, 6, 20 of the 24-page EN workbook with a "Free Sample · Full 24-page book on Amazon: B0HWDXPMQD" banner)
 - `assets/sample-preview.png` — 3-page sample preview image
-- `assets/Together_Time_Parent_Child_Time_Capsule_KR.pdf` — 「부모와 함께 추억 타임캡슐」 무료 부록 한국어판 (A4, 10 pages, 5.4 MB)
-- `assets/Together_Time_Parent_Child_Time_Capsule_EN.pdf` — "Together Time — Parent & Child Time Capsule" English edition (A4, 10 pages, 5.2 MB)
-- `assets/Our_Year_Every_Year_Couples_Capsule_KR.pdf` — 「우리의 매년 오늘 커플 타임캡슐」 무료 부록 한국어판 (A4, 10 pages, 5.5 MB)
-- `assets/Our_Year_Every_Year_Couples_Capsule_EN.pdf` — "Our Year, Every Year — Couple Time Capsule" English edition (A4, 10 pages, 5.4 MB)
+- `assets/Together_Time_Parent_Child_Time_Capsule_KR.pdf` — 「부모와 함께 추억 타임캡슐」 무료 부록 한국어판 (A4, 10 pages, 5.4 MB, undated)
+- `assets/Together_Time_Parent_Child_Time_Capsule_EN.pdf` — "Together Time — Parent & Child Time Capsule" English edition (A4, 10 pages, 5.2 MB, undated)
+- `assets/Our_Year_Every_Year_Couples_Capsule_KR.pdf` — 「우리의 매년 오늘 커플 타임캡슐」 무료 부록 한국어판 (A4, 10 pages, 5.5 MB, undated)
+- `assets/Our_Year_Every_Year_Couples_Capsule_EN.pdf` — "Our Year, Every Year — Couple Time Capsule" English edition (A4, 10 pages, 5.3 MB, undated)
 - `preview.html` — helper that shows the hub inside a 390 × 844 phone frame for mobile QA (noindex)
 
 ## Free sample details
@@ -41,6 +41,7 @@ Official one-page link hub for **Luna Mung & Friends** (public GitHub Pages site
 - Couple: 「우리의 매년 오늘 커플 타임캡슐」 / "Our Year, Every Year — Couple Time Capsule" — for couples and married pairs, add a new page on the same day every year.
 - Sources: `downloads/kids-brain-kit/parent-child-memory/` and `downloads/kids-brain-kit/couple-memory/` (local filenames kept in each link's `download` attribute; repo filenames are ASCII-safe).
 - All four are free PDFs (A4, 10 pages each) placed in `assets/`.
+- **Undated (만년형) update — 2026-12-21:** all fixed years (2026 / 2027 / 2036) in the covers, letter seals, certificates and badges were replaced with blank year fields (`20__년` / `20__`), so the booklets can be used in any year. The four PDFs in `assets/` are the undated rebuilds.
 
 ## Updating
 
