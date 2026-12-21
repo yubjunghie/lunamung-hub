@@ -203,6 +203,68 @@
   .row-sub{font-size:11px;font-weight:700;color:var(--ink-faint)}
   .chev{flex:0 0 auto;font-family:var(--display);font-size:16px;color:#c9a98e}
 
+  /* free memory time capsule booklets */
+  .capsule{
+    padding:12px 11px 11px;
+    border-radius:22px;
+    background:#fffaf3;
+    border:1px solid var(--line);
+  }
+  .capsule-head{padding:0 3px 6px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
+  .capsule-head h2{
+    margin:0;font-family:var(--display);font-weight:600;font-size:15px;line-height:1.25;color:var(--ink);
+    display:flex;align-items:center;gap:6px;
+  }
+  .capsule-pill{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    background:#ffe8d9;color:#c9552f;
+    font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.02em;
+  }
+  .capsule-intro{margin:0 3px 8px;font-size:10.5px;font-weight:700;line-height:1.4;color:var(--ink-faint)}
+  .capsule-list{display:flex;flex-direction:column;gap:8px}
+  .capsule-card{
+    padding:10px 10px 9px;border-radius:16px;
+    display:flex;flex-direction:column;gap:5px;
+    background:#fff;border:1px solid #f3e4d5;
+  }
+  .capsule-card.family{border-color:#f0dcc6;background:linear-gradient(180deg,#fffdf9 0%,#fff6e9 100%)}
+  .capsule-card.couple{border-color:#f3d7de;background:linear-gradient(180deg,#fffcfc 0%,#fff0f4 100%)}
+  .capsule-top{display:flex;align-items:center;gap:9px}
+  .capsule-emoji{
+    flex:0 0 auto;width:34px;height:34px;border-radius:11px;
+    display:grid;place-items:center;font-size:18px;line-height:1;
+  }
+  .family .capsule-emoji{background:#ffe9d0}
+  .couple .capsule-emoji{background:#ffe0e8}
+  .capsule-titles{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .capsule-title{font-family:var(--display);font-weight:600;font-size:14px;line-height:1.22;color:var(--ink)}
+  .capsule-en{font-size:10.5px;font-weight:700;line-height:1.25;color:var(--ink-faint)}
+  .capsule-desc{margin:1px 0 0;font-size:11.5px;font-weight:700;line-height:1.45;color:var(--ink-soft)}
+  .capsule-en-desc{margin:0;font-size:10.5px;font-weight:600;line-height:1.4;color:var(--ink-faint)}
+  .capsule-dl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:3px}
+  .dl-btn{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:8px 6px;border-radius:12px;
+    text-decoration:none;
+    font-family:var(--display);font-weight:600;font-size:12px;line-height:1.15;
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dl-btn:hover{transform:translateY(-2px)}
+  .dl-btn:active{transform:scale(.985)}
+  .dl-btn:focus-visible{outline:3px solid #4b8df0;outline-offset:3px}
+  .dl-btn .dl-flag{font-size:14px;line-height:1}
+  .dl-btn.dl-kr{
+    background:linear-gradient(135deg,#f58668 0%,#ea5f44 55%,#e0533a 100%);
+    color:#fff;
+    box-shadow:0 10px 16px -12px rgba(224,83,58,.72), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .dl-btn.dl-en{
+    background:linear-gradient(135deg,#46382f 0%,#332820 100%);
+    color:#fff8ee;
+    box-shadow:0 10px 16px -12px rgba(51,40,32,.75), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+
   /* socials */
   .socials{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .btn-social{
@@ -307,7 +369,52 @@
       </div>
     </section>
 
-    <!-- 4. SOCIALS -->
+    <!-- 4. FREE MEMORY TIME CAPSULE BOOKLETS (Family & Couple · KR/EN · 4 PDFs) -->
+    <section class="capsule" aria-labelledby="capsule-title">
+      <div class="capsule-head">
+        <h2 id="capsule-title"><span aria-hidden="true">🎁</span> <span lang="ko">무료 추억 타임캡슐 부록</span></h2>
+        <span class="capsule-pill">가족용 &amp; 연인용 · 한·영 4종 · FREE</span>
+      </div>
+      <p class="capsule-intro">Free printable time-capsule booklets — print at home, keep them safe, open them together 10 years later. · A4 · 10 pages each</p>
+      <div class="capsule-list">
+
+        <!-- Family -->
+        <article class="capsule-card family" aria-labelledby="capsule-family">
+          <div class="capsule-top">
+            <span class="capsule-emoji" aria-hidden="true">🏡</span>
+            <div class="capsule-titles">
+              <span class="capsule-title" id="capsule-family" lang="ko">부모와 함께 추억 타임캡슐</span>
+              <span class="capsule-en">Together Time — Parent &amp; Child Time Capsule</span>
+            </div>
+          </div>
+          <p class="capsule-desc" lang="ko">아동 사진·개인정보를 서버에 저장하지 않고, 집에서 인쇄해 10년 뒤 함께 열어보는 무료 부록</p>
+          <p class="capsule-en-desc">No photos or personal data stored on any server — print at home and open it together 10 years later.</p>
+          <div class="capsule-dl">
+            <a class="dl-btn dl-kr" href="assets/Together_Time_Parent_Child_Time_Capsule_KR.pdf" download="부모와_함께_추억_타임캡슐_부록_KR.pdf" aria-label="부모와 함께 추억 타임캡슐 한국어판 PDF 다운로드"><span class="dl-flag" aria-hidden="true">🇰🇷</span> <span lang="ko">한국어 PDF</span></a>
+            <a class="dl-btn dl-en" href="assets/Together_Time_Parent_Child_Time_Capsule_EN.pdf" download="Together_Time_Parent_Child_Time_Capsule_EN.pdf" aria-label="Together Time Parent and Child Time Capsule — English PDF download"><span class="dl-flag" aria-hidden="true">🇬🇧</span> English PDF</a>
+          </div>
+        </article>
+
+        <!-- Couple -->
+        <article class="capsule-card couple" aria-labelledby="capsule-couple">
+          <div class="capsule-top">
+            <span class="capsule-emoji" aria-hidden="true">💌</span>
+            <div class="capsule-titles">
+              <span class="capsule-title" id="capsule-couple" lang="ko">우리의 매년 오늘 커플 타임캡슐</span>
+              <span class="capsule-en">Our Year, Every Year — Couple Time Capsule</span>
+            </div>
+          </div>
+          <p class="capsule-desc" lang="ko">매년 같은 날 나란히 기록을 쌓아가는 커플·부부용 무료 부록</p>
+          <p class="capsule-en-desc">For couples and married pairs — add a new page on the same day every year.</p>
+          <div class="capsule-dl">
+            <a class="dl-btn dl-kr" href="assets/Our_Year_Every_Year_Couples_Capsule_KR.pdf" download="우리의_매년_오늘_커플_타임캡슐_KR.pdf" aria-label="우리의 매년 오늘 커플 타임캡슐 한국어판 PDF 다운로드"><span class="dl-flag" aria-hidden="true">🇰🇷</span> <span lang="ko">한국어 PDF</span></a>
+            <a class="dl-btn dl-en" href="assets/Our_Year_Every_Year_Couples_Capsule_EN.pdf" download="Our_Year_Every_Year_Couples_Capsule_EN.pdf" aria-label="Our Year Every Year Couple Time Capsule — English PDF download"><span class="dl-flag" aria-hidden="true">🇬🇧</span> English PDF</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. SOCIALS -->
     <div class="socials">
       <a class="btn btn-social btn-yt" href="https://youtube.com/shorts/wAkS4cD9nDo" target="_blank" rel="noopener" aria-label="YouTube Shorts — watch Luna Mung">
         <span class="ico" aria-hidden="true">🎬</span>
