@@ -9,6 +9,7 @@ Official one-page link hub for **Luna Mung & Friends** (public GitHub Pages site
 | Button | Destination |
 |---|---|
 | 🎁 Free 3-Page Brain Play Sample (PDF Download) | [`assets/LunaMung_Free_Sample_3p.pdf`](assets/LunaMung_Free_Sample_3p.pdf) — download (2.1 MB, A4) |
+| 🗺️ 루나멍 & 호루미 우리 집 비밀 보물찾기 DIY (A4 2쪽 맛보기 · 4~9세) | [`assets/LunaMung_DIY_TreasureHunt_Sample.pdf`](assets/LunaMung_DIY_TreasureHunt_Sample.pdf) — download (2.0 MB, A4, 2 pages) |
 | 🎲 루나멍 & 호루미 입체 스토리 큐브 DIY (A4 2쪽 맛보기) | [`assets/LunaMung_DIY_StoryCube_Sample.pdf`](assets/LunaMung_DIY_StoryCube_Sample.pdf) — download (1.9 MB, A4, 2 pages) |
 | 📚 Luna Mung & Friends Brain Play Workbook Vol. 1 ($10.99) | https://www.amazon.com/dp/B0HWDXPMQD |
 | 🎨 Cozy Coloring Books Series ($9.99) | Vol. 1 [B0HVN5GD7W](https://www.amazon.com/dp/B0HVN5GD7W) · Vol. 2 [B0HVWDG3RN](https://www.amazon.com/dp/B0HVWDG3RN) · Vol. 3 [B0HVMNB8C5](https://www.amazon.com/dp/B0HVMNB8C5) |
@@ -22,6 +23,7 @@ Official one-page link hub for **Luna Mung & Friends** (public GitHub Pages site
 - `index.html` — the hub page (single file, mobile-first, no build step)
 - `assets/lunamung.png` — Luna Mung character (`char_02.png` from the office-sticker set)
 - `assets/LunaMung_Free_Sample_3p.pdf` — 3-page free sample (pages 3, 6, 20 of the 24-page EN workbook with a "Free Sample · Full 24-page book on Amazon: B0HWDXPMQD" banner)
+- `assets/LunaMung_DIY_TreasureHunt_Sample.pdf` — 「🗺️ 루나멍 & 호루미 우리 집 비밀 보물찾기 DIY」 A4 2-page sample (page 1, ages 4–6: 4 picture clue cards to cut — fridge, shoe rack, under the pillow, bookshelf — plus mission card, 2 achievement badges and a family coupon; page 2, ages 7–9: DIY A–Z cipher wheel (Caesar +3) with 2 encrypted riddle clue cards, parent coaching, storage tips and a free-hub banner). Source: `downloads/kids-brain-kit/diy-treasure-hunt/루나멍_비밀_보물찾기_DIY_맛보기.pdf` (local Korean filename is kept in the link's `download` attribute; repo filename is ASCII-safe).
 - `assets/LunaMung_DIY_StoryCube_Sample.pdf` — 「🎲 루나멍 & 호루미 입체 스토리 큐브 DIY」 A4 2-page sample (page 1: character cube net — Luna Mung · Stella Dal · Nova Guri · Hodam · Guseul · Byeori; page 2: place/mission cube net + play guide). Source: `downloads/kids-brain-kit/diy-story-cube/루나멍_입체_스토리큐브_DIY_맛보기.pdf` (local Korean filename is kept in the link's `download` attribute; repo filename is ASCII-safe).
 - `assets/sample-preview.png` — 3-page sample preview image
 - `assets/Together_Time_Parent_Child_Time_Capsule_KR.pdf` — 「부모와 함께 추억 타임캡슐」 무료 부록 한국어판 (A4, 10 pages, 5.4 MB, undated)
@@ -47,7 +49,7 @@ Official one-page link hub for **Luna Mung & Friends** (public GitHub Pages site
 
 ## Sub2Unlock — subscriber free unlock (added 2026-12-21)
 
-All six free PDF links (3-page sample, story cube DIY sample, 4 time-capsule booklets) carry `data-sub-lock`. Until unlocked, clicking one opens the 「🔔 구독자 무료 잠금 해제」 modal instead of the PDF:
+All seven free PDF links (3-page sample, treasure hunt DIY sample, story cube DIY sample, 4 time-capsule booklets) carry `data-sub-lock`. Until unlocked, clicking one opens the 「🔔 구독자 무료 잠금 해제」 modal instead of the PDF:
 
 - **Step 1** — `🔔 루나멍 스튜디오 구독하러 가기 (Subscribe on YouTube)` opens `https://www.youtube.com/@lunamung.studio?sub_confirmation=1` in a new tab.
 - After Step 1 is clicked, a **4-second countdown** runs and then **Step 2** (`✅ 구독 완료! PDF 열기 / Download Unlocked PDF`) is enabled; clicking it downloads the chosen PDF.
