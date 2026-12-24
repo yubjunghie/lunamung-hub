@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LUNA MUNG &amp; Cozy Books — Free Sample &amp; Amazon Books</title>
-<meta name="description" content="Free 3-page Brain Play sample PDF, printable Story Cube and Secret Treasure Hunt DIY samples, 2027 Mandalart planner and 30-day punch card, free time-capsule booklets, cozy coloring books and the Luna Mung &amp; Friends Brain Play Workbook — all in one place.">
+<meta name="description" content="Playable free Bungeoppang mini-game, Free 3-page Brain Play sample PDF, printable Story Cube and Secret Treasure Hunt DIY samples, 2027 Mandalart planner and 30-day punch card, free time-capsule booklets, cozy coloring books and the Luna Mung &amp; Friends Brain Play Workbook — all in one place.">
 <meta name="theme-color" content="#fff6ea">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LUNA MUNG & Cozy Books">
 <meta property="og:title" content="LUNA MUNG & Cozy Books">
-<meta property="og:description" content="🎁 Free 3-page Brain Play sample · 🎲 Story Cube &amp; 🗺️ Treasure Hunt DIY · 🎯 2027 Mandalart &amp; 30-day Punch Card · 📚 Cozy coloring books &amp; brain-play workbook on Amazon">
+<meta property="og:description" content="🎮 Free Bungeoppang mini-game · 🎁 Free 3-page Brain Play sample · 🎲 Story Cube &amp; 🗺️ Treasure Hunt DIY · 🎯 2027 Mandalart &amp; 30-day Punch Card · 📚 Cozy coloring books &amp; brain-play workbook on Amazon">
 <meta property="og:url" content="https://yubjunghie.github.io/lunamung-hub/">
 <meta property="og:image" content="https://yubjunghie.github.io/lunamung-hub/assets/lunamung.png">
 <meta name="twitter:card" content="summary">
@@ -289,6 +289,35 @@
   .btn-hunt .sub{color:#8a6220;opacity:.95}
   .btn-hunt .flag{top:-9px;right:14px;background:#ffe2cf;color:#b4471f}
 
+  /* free mini game — Bungeoppang (playable, no lock) */
+  .minigame{
+    padding:12px 11px 11px;
+    border-radius:22px;
+    background:linear-gradient(180deg,#fff8ec 0%,#ffeccf 100%);
+    border:1px solid #f0d9b5;
+  }
+  .minigame-head{padding:0 3px 7px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
+  .minigame-head h2{
+    margin:0;font-family:var(--display);font-weight:600;font-size:15px;line-height:1.25;color:var(--ink);
+    display:flex;align-items:center;gap:6px;
+  }
+  .minigame-pill{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    background:#ffe8d9;color:#c9552f;
+    font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.02em;
+  }
+  .btn-game{
+    background:linear-gradient(135deg,#ffd27a 0%,#f7a94c 55%,#ef8f3a 100%);
+    color:#4a2a0e;
+    border:1px solid #e9b467;
+    box-shadow:0 16px 26px -16px rgba(190,110,30,.7), inset 0 1px 0 rgba(255,255,255,.5);
+    padding:12px 13px;
+  }
+  .btn-game .ico{background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(160,90,20,.16)}
+  .btn-game .kicker{color:#7a4a12}
+  .btn-game .sub{color:#7a4a12;opacity:.95}
+  .btn-game .flag{top:-9px;right:14px;background:#fff7d6;color:#b4581f}
+
   /* 2027 new year planner & 30-day punch card (free PDFs) */
   .newyear{
     padding:12px 11px 11px;
@@ -518,6 +547,24 @@
         <span class="sub">PDF Download · 3 printable pages</span>
       </span>
     </a>
+
+    <!-- 1-A. NEW: FREE MINI GAME — playable Bungeoppang game (no lock, opens right away) -->
+    <section class="minigame" id="minigame" aria-labelledby="minigame-title">
+      <div class="minigame-head">
+        <h2 id="minigame-title"><span aria-hidden="true">🎮</span> <span lang="ko">무료 미니게임</span></h2>
+        <span class="minigame-pill" lang="ko">바로 플레이 · FREE</span>
+      </div>
+      <a class="btn btn-game" href="./games/bungeoppang/" aria-label="루나멍 붕어빵 복불복 — 무료 미니게임 바로 플레이">
+        <span class="flag" aria-hidden="true">NEW</span>
+        <span class="ico" aria-hidden="true">🐟</span>
+        <span class="btn-txt">
+          <span class="kicker" lang="ko">모임 복불복 · 2~8명</span>
+          <span class="title" lang="ko">루나멍 붕어빵 복불복</span>
+          <span class="sub" lang="ko">탭하면 바로 플레이 · 잠금 없음</span>
+        </span>
+        <span class="arrow" aria-hidden="true">▶</span>
+      </a>
+    </section>
 
     <!-- 1-B. NEW: SECRET TREASURE HUNT DIY FREE SAMPLE (A4 2 pages · 4-9)
          placed above the Story Cube card so the two DIY printables sit together -->
