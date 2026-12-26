@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LUNA MUNG &amp; Cozy Books — Free Sample &amp; Amazon Books</title>
-<meta name="description" content="Playable free Bungeoppang mini-game, Free 3-page Brain Play sample PDF, printable Story Cube and Secret Treasure Hunt DIY samples, 2027 Mandalart planner and 30-day punch card, free time-capsule booklets, cozy coloring books and the Luna Mung &amp; Friends Brain Play Workbook — all in one place.">
+<title>루나멍 스튜디오 — 무료 자료 허브 · 5개 서랍 한눈에</title>
+<meta name="description" content="루나멍 &amp; 호루미 무료 자료 허브. ① 직장인 1분 쇼츠 ② 놀이·내기 게임(루나멍 붕어빵 복불복) ③ 루나멍 키즈(워크북·스토리 큐브·보물찾기 DIY·두뇌놀이터) ④ 컬러링북·전자책(아마존 KDP 6권·크몽 전자책) ⑤ 추억 타임캡슐·2027 만다라트·호루미 EP1·허그 힐링.">
 <meta name="theme-color" content="#fff6ea">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="LUNA MUNG & Cozy Books">
-<meta property="og:title" content="LUNA MUNG & Cozy Books">
-<meta property="og:description" content="🎮 Free Bungeoppang mini-game · 🎁 Free 3-page Brain Play sample · 🎲 Story Cube &amp; 🗺️ Treasure Hunt DIY · 🎯 2027 Mandalart &amp; 30-day Punch Card · 📚 Cozy coloring books &amp; brain-play workbook on Amazon">
+<meta property="og:site_name" content="LUNA MUNG Studio">
+<meta property="og:title" content="루나멍 스튜디오 — 무료 자료 허브 (5개 서랍)">
+<meta property="og:description" content="직장인 1분 쇼츠 · 놀이·내기 게임 · 루나멍 키즈 무료 학습 PDF · 컬러링북·전자책 · 추억 타임캡슐 — 5개 서랍에서 1~2번 클릭으로 바로 받아 가세요.">
 <meta property="og:url" content="https://yubjunghie.github.io/lunamung-hub/">
 <meta property="og:image" content="https://yubjunghie.github.io/lunamung-hub/assets/lunamung.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="assets/lunamung.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --cream:#fff8ee;
@@ -30,19 +30,17 @@
     --mint:#d3ecdc;
     --sky:#d8e8f8;
     --lav:#e8dff6;
+    --sun:#ffe7b8;
     --line:#f2e2d2;
-    --display:"Fredoka","Baloo 2","Segoe UI Rounded","Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif;
-    --body:"Nunito","Segoe UI","Apple SD Gothic Neo",system-ui,sans-serif;
+    --display:"Fredoka","Jua","Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif;
+    --body:"Nunito","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
     margin:0;
     min-height:100dvh;
-    padding:16px 12px 24px;
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
+    padding:14px 12px 28px;
     font-family:var(--body);
     color:var(--ink);
     background:
@@ -52,167 +50,270 @@
       var(--cream);
     -webkit-font-smoothing:antialiased;
   }
-  .card{
-    width:100%;
-    max-width:432px;
-    padding:20px 14px 14px;
-    border-radius:32px;
-    background:linear-gradient(180deg, rgba(255,253,248,.94) 0%, rgba(255,250,242,.9) 100%);
-    border:1px solid rgba(242,226,210,.9);
-    box-shadow:0 24px 48px -30px rgba(130,86,54,.45), 0 2px 0 rgba(255,255,255,.7) inset;
-    position:relative;
-    overflow:hidden;
-  }
-  .card::before{
-    content:"";
-    position:absolute;
-    left:50%; top:-70px;
-    width:280px; height:170px;
-    transform:translateX(-50%);
-    background:radial-gradient(closest-side, rgba(255,196,168,.55), rgba(255,196,168,0));
-    pointer-events:none;
-  }
+  .wrap{width:100%;max-width:880px;margin:0 auto}
 
   /* ---------- hero ---------- */
-  .hero{position:relative;text-align:center;padding:0 6px}
+  .hero{position:relative;text-align:center;padding:2px 6px 0}
   .avatar{
-    width:96px; height:96px; margin:0 auto 8px;
+    width:68px;height:68px;margin:0 auto 6px;
     border-radius:50%;
     background:linear-gradient(160deg,#fff4e4,#ffe1cf);
-    border:4px solid #fff;
+    border:3px solid #fff;
     box-shadow:0 12px 24px -12px rgba(170,100,60,.5), 0 0 0 1px rgba(236,106,79,.14);
-    overflow:hidden;
-    position:relative;
+    overflow:hidden;position:relative;
   }
   .avatar img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04)}
   .paw{
-    position:absolute; left:calc(50% + 21px); top:72px; transform:rotate(12deg); z-index:2;
-    width:26px;height:26px;border-radius:50%;
-    background:#fff; color:var(--coral);
-    display:grid;place-items:center; font-size:13px;
+    position:absolute;left:calc(50% + 16px);top:50px;transform:rotate(12deg);z-index:2;
+    width:22px;height:22px;border-radius:50%;
+    background:#fff;color:var(--coral);
+    display:grid;place-items:center;font-size:11px;
     box-shadow:0 6px 12px -6px rgba(170,100,60,.5), 0 0 0 1px rgba(236,106,79,.12);
   }
-  h1{margin:0;font-family:var(--display);font-weight:700;line-height:1.05;color:var(--ink)}
-  h1 .brand{display:block;font-size:28px;letter-spacing:.02em}
-  h1 .and{
-    display:block;margin-top:2px;
-    font-size:16px;font-weight:600;letter-spacing:.03em;color:var(--coral-deep);
-  }
+  h1{margin:0;font-family:var(--display);font-weight:700;line-height:1.1;color:var(--ink)}
+  h1 .brand{font-size:25px;letter-spacing:.02em}
+  h1 .and{font-size:15px;font-weight:600;color:var(--coral-deep);margin-left:4px;letter-spacing:.01em}
   .tagline{
-    margin:8px auto 0; max-width:330px;
-    font-size:13px; line-height:1.5; font-weight:600; color:var(--ink-soft);
+    margin:5px auto 0;max-width:560px;
+    font-size:12.5px;line-height:1.5;font-weight:700;color:var(--ink-soft);word-break:keep-all;
   }
+  .tagline b{color:var(--coral-deep)}
 
-  /* ---------- buttons ---------- */
-  .links{display:flex;flex-direction:column;gap:9px;margin-top:14px}
-  .btn{
-    position:relative;
-    display:flex;align-items:center;gap:11px;
-    width:100%;
-    padding:12px 13px;
-    border-radius:20px;
-    text-decoration:none;
-    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  /* ---------- 5 drawer quick nav ---------- */
+  .drawer-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;scroll-margin-top:10px}
+  .dn{
+    display:flex;align-items:center;gap:8px;
+    min-height:56px;padding:9px 10px;
+    border-radius:16px;background:#fff;border:1px solid var(--line);
+    text-decoration:none;color:var(--ink);
+    box-shadow:0 10px 18px -16px rgba(130,86,54,.65);
+    transition:transform .15s ease, box-shadow .15s ease;
     -webkit-tap-highlight-color:transparent;
   }
-  .btn:hover{transform:translateY(-2px)}
-  .btn:active{transform:scale(.985)}
-  .btn:focus-visible{outline:3px solid #4b8df0;outline-offset:3px}
-  .ico{
-    flex:0 0 auto;width:40px;height:40px;border-radius:14px;
-    display:grid;place-items:center;font-size:20px;line-height:1;
-  }
-  .btn-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
-  .kicker{
-    font-family:var(--display);font-weight:600;font-size:10.5px;
-    letter-spacing:.1em;text-transform:uppercase;opacity:.9;
-  }
-  .title{font-family:var(--display);font-weight:600;font-size:16px;line-height:1.22}
-  .sub{font-size:11.5px;font-weight:700;line-height:1.3;opacity:.86}
-  .arrow{flex:0 0 auto;font-family:var(--display);font-size:18px;font-weight:600;opacity:.9;padding-left:2px}
+  .dn:hover{transform:translateY(-2px);box-shadow:0 14px 22px -16px rgba(130,86,54,.7)}
+  .dn:active{transform:scale(.985)}
+  .dn:focus-visible{outline:3px solid #4b8df0;outline-offset:2px}
+  .dn-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;line-height:1}
+  .dn1 .dn-ico{background:var(--peach)}
+  .dn2 .dn-ico{background:var(--sun)}
+  .dn3 .dn-ico{background:var(--mint)}
+  .dn4 .dn-ico{background:var(--sky)}
+  .dn5 .dn-ico{background:var(--lav)}
+  .dn-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .dn-title{font-family:var(--display);font-weight:700;font-size:13.5px;line-height:1.2;color:var(--ink);word-break:keep-all}
+  .dn-sub{font-size:10.5px;font-weight:700;color:var(--ink-faint);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dn5{grid-column:1 / -1}
 
-  /* highlighted free sample */
-  .btn-free{
+  /* ---------- drawer sections ---------- */
+  .drawer{
+    margin-top:16px;padding:14px 12px;
+    border-radius:26px;
+    background:rgba(255,253,248,.95);
+    border:1px solid var(--line);
+    box-shadow:0 20px 40px -30px rgba(130,86,54,.45), 0 2px 0 rgba(255,255,255,.7) inset;
+    scroll-margin-top:10px;
+  }
+  .drawer-head{display:flex;align-items:center;gap:10px}
+  .d-ico{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;line-height:1}
+  #shorts .d-ico{background:var(--peach)}
+  #minigame .d-ico{background:var(--sun)}
+  #kids .d-ico{background:var(--mint)}
+  #books .d-ico{background:var(--sky)}
+  #time-capsule .d-ico{background:var(--lav)}
+  .d-head-txt{flex:1 1 auto;min-width:0}
+  .d-no{
+    display:inline-block;padding:1px 7px;margin-right:4px;
+    border-radius:999px;background:#ffe8d9;color:var(--coral-deep);
+    font-family:var(--display);font-size:11px;font-weight:700;line-height:1.35;vertical-align:middle;
+  }
+  .drawer-head h2{
+    margin:0;display:inline;vertical-align:middle;
+    font-family:var(--display);font-weight:700;font-size:19px;line-height:1.2;color:var(--ink);
+  }
+  .d-sub{margin:3px 0 0;font-size:11.5px;font-weight:700;line-height:1.4;color:var(--ink-soft);word-break:keep-all}
+  .to-top{
+    flex:0 0 auto;padding:5px 8px;border-radius:10px;
+    border:1px solid var(--line);background:#fff;
+    font-size:10.5px;font-weight:800;color:var(--ink-faint);text-decoration:none;line-height:1.2;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .to-top:hover{color:var(--coral-deep)}
+
+  /* ---------- link cards ---------- */
+  .items{display:grid;grid-template-columns:1fr;gap:8px;margin-top:11px}
+  .lc{
+    position:relative;display:flex;align-items:center;gap:10px;
+    min-height:56px;padding:11px 12px;
+    border-radius:18px;background:#fff;border:1px solid #f3e4d5;
+    text-decoration:none;color:inherit;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lc:hover{transform:translateY(-2px);box-shadow:0 12px 20px -16px rgba(130,86,54,.6);border-color:#eccfb9}
+  .lc:active{transform:scale(.988)}
+  .lc:focus-visible{outline:3px solid #4b8df0;outline-offset:2px}
+  .lc-ico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;line-height:1;background:var(--peach)}
+  .lc-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .lc-title{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.22;color:var(--ink);word-break:keep-all}
+  .lc-sub{font-size:11px;font-weight:700;line-height:1.3;color:var(--ink-faint);word-break:keep-all}
+  .lc-arrow{flex:0 0 auto;font-family:var(--display);font-size:17px;font-weight:600;color:#c9a98e;padding-left:2px}
+
+  .lc--yt .lc-ico{background:#ffeceb}
+  .lc--ig .lc-ico{background:linear-gradient(135deg,#ffe4d2,#ffd8e8 55%,#e9dcff)}
+  .lc--fb .lc-ico{background:#e3edff}
+  .lc--mint .lc-ico{background:var(--mint)}
+  .lc--lav .lc-ico{background:var(--lav)}
+  .lc--sky .lc-ico{background:var(--sky)}
+  .lc--sun .lc-ico{background:var(--sun)}
+  .lc--rose .lc-ico{background:#ffdbe4}
+
+  .lc--play{
+    background:linear-gradient(135deg,#ffd27a 0%,#f7a94c 55%,#ef8f3a 100%);
+    border-color:#e9b467;color:#4a2a0e;
+    box-shadow:0 16px 26px -16px rgba(190,110,30,.7), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .lc--play .lc-ico{background:rgba(255,255,255,.6)}
+  .lc--play .lc-sub{color:#7a4a12}
+  .lc--play .lc-arrow{color:#7a4a12}
+
+  .lc--free{
     background:linear-gradient(135deg,#f58668 0%,#ea5f44 55%,#e0533a 100%);
-    color:#fff;
-    padding:13px 13px;
+    border-color:transparent;color:#fff;
     box-shadow:0 16px 26px -14px rgba(224,83,58,.72), inset 0 1px 0 rgba(255,255,255,.28);
   }
-  .btn-free .ico{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-  .btn-free .title{font-size:16.5px}
-  .btn-free .sub{color:#ffe9df}
+  .lc--free .lc-ico{background:rgba(255,255,255,.22)}
+  .lc--free .lc-title{color:#fff}
+  .lc--free .lc-sub{color:#ffe9df}
+  .lc--free .lc-arrow{color:#fff}
+
+  .lc--book{
+    background:linear-gradient(135deg,#46382f 0%,#332820 100%);
+    border-color:transparent;color:#fff8ee;
+    box-shadow:0 16px 26px -16px rgba(51,40,32,.8), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .lc--book .lc-ico{background:rgba(255,255,255,.12)}
+  .lc--book .lc-title{color:#fff8ee}
+  .lc--book .lc-sub{color:#f6c680}
+  .lc--book .lc-arrow{color:#f6c680}
+
   .flag{
-    position:absolute;top:-9px;right:14px;
-    padding:3px 10px;border-radius:999px;
+    position:absolute;top:-9px;right:12px;
+    padding:2px 9px;border-radius:999px;
     background:#fff7d6;color:#b4581f;
-    font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.1em;
+    font-family:var(--display);font-weight:700;font-size:10.5px;letter-spacing:.06em;
     box-shadow:0 6px 12px -6px rgba(120,60,20,.45);
   }
 
-  /* workbook */
-  .btn-book{
-    background:linear-gradient(135deg,#46382f 0%,#332820 100%);
-    color:#fff8ee;
-    box-shadow:0 16px 26px -16px rgba(51,40,32,.8), inset 0 1px 0 rgba(255,255,255,.12);
-  }
-  .btn-book .ico{background:rgba(255,255,255,.1)}
-  .btn-book .kicker{color:#f6c680}
-  .btn-book .sub{color:#f6c680;opacity:.95}
-
-  /* coloring series */
-  .series{
-    padding:12px 11px 11px;
-    border-radius:22px;
-    background:#fffaf3;
-    border:1px solid var(--line);
-  }
-  .series-head{padding:0 3px 8px}
-  .series-head h2{
-    margin:0;font-family:var(--display);font-weight:600;font-size:15px;line-height:1.25;color:var(--ink);
-    display:flex;align-items:center;gap:6px;
-  }
-  .price-pill{
-    display:inline-block;margin:3px 0 0 26px;padding:2px 8px;border-radius:999px;
-    background:#ffe8d9;color:#c9552f;
-    font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.02em;
-  }
-  .series-list{display:flex;flex-direction:column;gap:7px}
-  .row{
+  /* ---------- kids channel coming-soon badge ---------- */
+  .kids-soon{
     display:flex;align-items:center;gap:10px;
-    padding:9px 10px;
+    margin-top:11px;padding:10px 12px;
     border-radius:16px;
-    background:#fff;
-    border:1px solid #f3e4d5;
+    background:linear-gradient(135deg,#eaf7ef 0%,#d9f0e2 100%);
+    border:1px dashed #9fd0b3;
+  }
+  .ks-ico{flex:0 0 auto;font-size:21px;line-height:1}
+  .ks-txt{margin:0;font-size:12px;font-weight:800;line-height:1.4;color:#2f6b4a;word-break:keep-all}
+  .ks-txt span{display:block;margin-top:1px;font-size:10.5px;font-weight:700;color:#5b8f72}
+  .ks-pill{
+    flex:0 0 auto;padding:2px 8px;border-radius:999px;
+    background:#fff;color:#2f6b4a;border:1px solid #b5dcc4;
+    font-family:var(--display);font-weight:700;font-size:10px;letter-spacing:.04em;
+  }
+
+  /* ---------- group subheadings ---------- */
+  .grp{
+    margin:16px 3px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+    font-family:var(--display);font-weight:700;font-size:14px;line-height:1.25;color:var(--ink);
+  }
+  .grp .pill{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    background:#ffe8d9;color:#c9552f;
+    font-family:var(--display);font-weight:600;font-size:10px;letter-spacing:.02em;
+  }
+  .grp-sub{margin:3px 3px 0;font-size:11px;font-weight:700;line-height:1.4;color:var(--ink-faint);word-break:keep-all}
+  .note{margin:10px 3px 0;font-size:10.5px;font-weight:700;line-height:1.45;color:var(--ink-faint);word-break:keep-all}
+
+  /* ---------- book rows ---------- */
+  .book-list{display:grid;grid-template-columns:1fr;gap:7px;margin-top:8px}
+  .row{
+    display:flex;align-items:center;gap:10px;padding:10px;
+    border-radius:16px;background:#fff;border:1px solid #f3e4d5;
     text-decoration:none;color:inherit;
-    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
     -webkit-tap-highlight-color:transparent;
   }
   .row:hover{transform:translateY(-2px);box-shadow:0 12px 20px -16px rgba(130,86,54,.6);border-color:#eccfb9}
   .row:active{transform:scale(.988)}
-  .row:focus-visible{outline:3px solid #4b8df0;outline-offset:3px}
+  .row:focus-visible{outline:3px solid #4b8df0;outline-offset:2px}
   .num{
-    flex:0 0 auto;width:30px;height:30px;border-radius:10px;
+    flex:0 0 auto;width:32px;height:32px;border-radius:10px;
     display:grid;place-items:center;
-    font-family:var(--display);font-weight:700;font-size:14px;color:#7a4b2c;
+    font-family:var(--display);font-weight:700;font-size:14px;
   }
-  .row:nth-child(1) .num{background:var(--peach);color:#c2542f}
-  .row:nth-child(2) .num{background:var(--sky);color:#3d6c9c}
-  .row:nth-child(3) .num{background:var(--lav);color:#6d52a3}
+  .n-peach{background:var(--peach);color:#c2542f}
+  .n-sky{background:var(--sky);color:#3d6c9c}
+  .n-lav{background:var(--lav);color:#6d52a3}
+  .n-mint{background:var(--mint);color:#2f6b4a}
+  .n-sun{background:var(--sun);color:#8a5a12}
+  .n-rose{background:#ffdbe4;color:#a33a5c}
   .row-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
-  .row-title{font-family:var(--display);font-weight:600;font-size:14px;line-height:1.25;color:var(--ink)}
-  .row-sub{font-size:11px;font-weight:700;color:var(--ink-faint)}
+  .row-title{font-family:var(--display);font-weight:600;font-size:14px;line-height:1.25;color:var(--ink);word-break:keep-all}
+  .row-sub{font-size:11px;font-weight:700;line-height:1.3;color:var(--ink-faint);word-break:keep-all}
   .chev{flex:0 0 auto;font-family:var(--display);font-size:16px;color:#c9a98e}
 
-  /* free memory time capsule booklets */
-  .capsule{
-    padding:12px 11px 11px;
-    border-radius:22px;
-    background:#fffaf3;
+  /* ---------- 2027 new year planner & 30-day punch card ---------- */
+  .newyear{
+    margin-top:12px;padding:12px 11px 11px;border-radius:22px;
+    background:linear-gradient(180deg,#fffbf4 0%,#fff3e0 100%);
     border:1px solid var(--line);
+    scroll-margin-top:10px;
+  }
+  .newyear-head{padding:0 3px 4px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
+  .newyear-head h3{
+    margin:0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.25;color:var(--ink);
+    display:flex;align-items:center;gap:6px;
+  }
+  .newyear-pill{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    background:#ffe8d9;color:#c9552f;
+    font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.02em;
+  }
+  .newyear-copy{margin:0 3px 8px;font-size:11.5px;font-weight:800;line-height:1.45;color:var(--coral-deep);word-break:keep-all}
+  .newyear-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ny-card{
+    display:flex;flex-direction:column;gap:5px;
+    padding:7px 7px 8px;border-radius:16px;
+    background:#fff;border:1px solid #f3e4d5;
+    text-decoration:none;color:inherit;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ny-card:hover{transform:translateY(-2px);box-shadow:0 12px 20px -16px rgba(130,86,54,.6);border-color:#eccfb9}
+  .ny-card:active{transform:scale(.988)}
+  .ny-card:focus-visible{outline:3px solid #4b8df0;outline-offset:2px}
+  .ny-thumb{display:block;border-radius:10px;overflow:hidden;border:1px solid #f0ddc9;background:#fffdf8}
+  .ny-thumb img{display:block;width:100%;height:auto}
+  .ny-title{font-family:var(--display);font-weight:600;font-size:12.5px;line-height:1.25;color:var(--ink);text-align:center;word-break:keep-all}
+  .ny-sub{font-size:10px;font-weight:800;line-height:1.3;color:var(--ink-faint);text-align:center}
+  .ny-btn{
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    margin-top:auto;padding:7px 4px;border-radius:11px;
+    font-family:var(--display);font-weight:600;font-size:11.5px;line-height:1.15;
+    background:linear-gradient(135deg,#f58668 0%,#ea5f44 55%,#e0533a 100%);
+    color:#fff;
+    box-shadow:0 10px 16px -12px rgba(224,83,58,.72), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+
+  /* ---------- free memory time capsule booklets ---------- */
+  .capsule{
+    margin-top:12px;padding:12px 11px 11px;border-radius:22px;
+    background:#fffaf3;border:1px solid var(--line);
+    scroll-margin-top:10px;
   }
   .capsule-head{padding:0 3px 6px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
-  .capsule-head h2{
-    margin:0;font-family:var(--display);font-weight:600;font-size:15px;line-height:1.25;color:var(--ink);
+  .capsule-head h3{
+    margin:0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.25;color:var(--ink);
     display:flex;align-items:center;gap:6px;
   }
   .capsule-pill{
@@ -230,10 +331,7 @@
   .capsule-card.family{border-color:#f0dcc6;background:linear-gradient(180deg,#fffdf9 0%,#fff6e9 100%)}
   .capsule-card.couple{border-color:#f3d7de;background:linear-gradient(180deg,#fffcfc 0%,#fff0f4 100%)}
   .capsule-top{display:flex;align-items:center;gap:9px}
-  .capsule-emoji{
-    flex:0 0 auto;width:34px;height:34px;border-radius:11px;
-    display:grid;place-items:center;font-size:18px;line-height:1;
-  }
+  .capsule-emoji{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;line-height:1}
   .family .capsule-emoji{background:#ffe9d0}
   .couple .capsule-emoji{background:#ffe0e8}
   .capsule-titles{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -244,10 +342,10 @@
   .capsule-dl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:3px}
   .dl-btn{
     display:flex;align-items:center;justify-content:center;gap:6px;
-    padding:8px 6px;border-radius:12px;
+    padding:9px 6px;border-radius:12px;
     text-decoration:none;
     font-family:var(--display);font-weight:600;font-size:12px;line-height:1.15;
-    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
     -webkit-tap-highlight-color:transparent;
   }
   .dl-btn:hover{transform:translateY(-2px)}
@@ -265,105 +363,9 @@
     box-shadow:0 10px 16px -12px rgba(51,40,32,.75), inset 0 1px 0 rgba(255,255,255,.12);
   }
 
-  /* story cube DIY free sample */
-  .btn-cube{
-    background:linear-gradient(135deg,#f5f1ff 0%,#e8e1fb 55%,#ddd4f7 100%);
-    color:#3f3166;
-    border:1px solid #d6ccf0;
-    box-shadow:0 16px 26px -18px rgba(94,72,160,.65), inset 0 1px 0 rgba(255,255,255,.6);
-  }
-  .btn-cube .ico{background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(124,98,196,.15)}
-  .btn-cube .kicker{color:#6b5a9a}
-  .btn-cube .sub{color:#6b5a9a;opacity:.95}
-  .btn-cube .flag{top:-9px;right:14px;background:#ffe8d9;color:#c9552f}
-
-  /* treasure hunt DIY free sample */
-  .btn-hunt{
-    background:linear-gradient(135deg,#fff8e3 0%,#ffefc7 55%,#ffe3a6 100%);
-    color:#5b3d12;
-    border:1px solid #f0d696;
-    box-shadow:0 16px 26px -18px rgba(158,108,28,.65), inset 0 1px 0 rgba(255,255,255,.65);
-  }
-  .btn-hunt .ico{background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(170,120,30,.16)}
-  .btn-hunt .kicker{color:#8a6220}
-  .btn-hunt .sub{color:#8a6220;opacity:.95}
-  .btn-hunt .flag{top:-9px;right:14px;background:#ffe2cf;color:#b4471f}
-
-  /* free mini game — Bungeoppang (playable, no lock) */
-  .minigame{
-    padding:12px 11px 11px;
-    border-radius:22px;
-    background:linear-gradient(180deg,#fff8ec 0%,#ffeccf 100%);
-    border:1px solid #f0d9b5;
-  }
-  .minigame-head{padding:0 3px 7px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
-  .minigame-head h2{
-    margin:0;font-family:var(--display);font-weight:600;font-size:15px;line-height:1.25;color:var(--ink);
-    display:flex;align-items:center;gap:6px;
-  }
-  .minigame-pill{
-    display:inline-block;padding:2px 8px;border-radius:999px;
-    background:#ffe8d9;color:#c9552f;
-    font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.02em;
-  }
-  .btn-game{
-    background:linear-gradient(135deg,#ffd27a 0%,#f7a94c 55%,#ef8f3a 100%);
-    color:#4a2a0e;
-    border:1px solid #e9b467;
-    box-shadow:0 16px 26px -16px rgba(190,110,30,.7), inset 0 1px 0 rgba(255,255,255,.5);
-    padding:12px 13px;
-  }
-  .btn-game .ico{background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(160,90,20,.16)}
-  .btn-game .kicker{color:#7a4a12}
-  .btn-game .sub{color:#7a4a12;opacity:.95}
-  .btn-game .flag{top:-9px;right:14px;background:#fff7d6;color:#b4581f}
-
-  /* 2027 new year planner & 30-day punch card (free PDFs) */
-  .newyear{
-    padding:12px 11px 11px;
-    border-radius:22px;
-    background:linear-gradient(180deg,#fffbf4 0%,#fff3e0 100%);
-    border:1px solid var(--line);
-  }
-  .newyear-head{padding:0 3px 4px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
-  .newyear-head h2{
-    margin:0;font-family:var(--display);font-weight:600;font-size:15px;line-height:1.25;color:var(--ink);
-    display:flex;align-items:center;gap:6px;
-  }
-  .newyear-pill{
-    display:inline-block;padding:2px 8px;border-radius:999px;
-    background:#ffe8d9;color:#c9552f;
-    font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.02em;
-  }
-  .newyear-copy{margin:0 3px 8px;font-size:11.5px;font-weight:800;line-height:1.45;color:var(--coral-deep);word-break:keep-all}
-  .newyear-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .ny-card{
-    display:flex;flex-direction:column;gap:5px;
-    padding:7px 7px 8px;border-radius:16px;
-    background:#fff;border:1px solid #f3e4d5;
-    text-decoration:none;color:inherit;
-    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .ny-card:hover{transform:translateY(-2px);box-shadow:0 12px 20px -16px rgba(130,86,54,.6);border-color:#eccfb9}
-  .ny-card:active{transform:scale(.988)}
-  .ny-card:focus-visible{outline:3px solid #4b8df0;outline-offset:3px}
-  .ny-thumb{display:block;border-radius:10px;overflow:hidden;border:1px solid #f0ddc9;background:#fffdf8}
-  .ny-thumb img{display:block;width:100%;height:auto}
-  .ny-title{font-family:var(--display);font-weight:600;font-size:12.5px;line-height:1.25;color:var(--ink);text-align:center;word-break:keep-all}
-  .ny-sub{font-size:10px;font-weight:800;line-height:1.3;color:var(--ink-faint);text-align:center}
-  .ny-btn{
-    display:flex;align-items:center;justify-content:center;gap:4px;
-    margin-top:auto;padding:7px 4px;border-radius:11px;
-    font-family:var(--display);font-weight:600;font-size:11.5px;line-height:1.15;
-    background:linear-gradient(135deg,#f58668 0%,#ea5f44 55%,#e0533a 100%);
-    color:#fff;
-    box-shadow:0 10px 16px -12px rgba(224,83,58,.72), inset 0 1px 0 rgba(255,255,255,.28);
-  }
-
-  /* horumi mini-drama EP1 event banner */
+  /* ---------- horumi mini-drama EP1 banner ---------- */
   .drama{
-    padding:11px 12px 10px;
+    margin-top:12px;padding:11px 12px 10px;
     border-radius:22px;
     background:linear-gradient(135deg,#eef2ff 0%,#e7ecfb 52%,#f8eaf3 100%);
     border:1px solid #d9e0f5;
@@ -385,19 +387,21 @@
   }
   .drama-desc{margin:7px 0 0;font-size:11.5px;font-weight:700;line-height:1.45;color:#4f567a;word-break:keep-all}
   .drama-event{margin:5px 0 0;font-size:11.5px;font-weight:800;line-height:1.45;color:#7a4b8e;word-break:keep-all}
+  .drama-links{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+  @media (min-width:560px){.drama-links{flex-direction:row}}
   .drama-link{
+    flex:1 1 0;
     display:flex;align-items:center;justify-content:space-between;gap:8px;
-    margin-top:8px;padding:8px 11px;border-radius:13px;
-    background:rgba(255,255,255,.88);border:1px solid #d9e0f5;
+    padding:9px 11px;border-radius:13px;
+    background:rgba(255,255,255,.9);border:1px solid #d9e0f5;
     text-decoration:none;
     font-family:var(--display);font-weight:600;font-size:12px;line-height:1.25;color:#3f4a78;
-    transition:transform .16s ease, box-shadow .16s ease;
+    transition:transform .15s ease, box-shadow .15s ease;
     -webkit-tap-highlight-color:transparent;
   }
   .drama-link:hover{transform:translateY(-2px);box-shadow:0 10px 16px -14px rgba(70,90,160,.6)}
-  .drama-link:focus-visible{outline:3px solid #4b8df0;outline-offset:3px}
+  .drama-link:focus-visible{outline:3px solid #4b8df0;outline-offset:2px}
   .drama-link .chev{color:#8893c4}
-  #time-capsule{scroll-margin-top:14px}
 
   /* ---------- Sub2Unlock modal ---------- */
   .lock-overlay{
@@ -457,7 +461,7 @@
     width:100%;padding:12px 11px;border-radius:16px;border:0;cursor:pointer;
     font-family:var(--display);font-weight:600;font-size:13.5px;line-height:1.3;
     text-decoration:none;text-align:center;
-    transition:transform .16s ease, box-shadow .16s ease, opacity .16s ease;
+    transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
     -webkit-tap-highlight-color:transparent;
   }
   .lock-btn:hover{transform:translateY(-1px)}
@@ -485,264 +489,404 @@
   }
   .lock-count.active{color:var(--coral-deep)}
   .lock-foot{margin:11px 0 0;font-size:10px;font-weight:700;line-height:1.45;color:var(--ink-faint)}
-  @media (prefers-reduced-motion: reduce){
-    .lock-overlay,.lock-modal,.lock-btn{transition:none}
-  }
 
-  /* socials */
-  .socials{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .btn-social{
-    padding:9px 10px;gap:8px;
-    border-radius:18px;
-    background:#fff;
-    border:1px solid var(--line);
-    color:var(--ink);
-    box-shadow:0 10px 18px -18px rgba(130,86,54,.7);
-  }
-  .btn-social .ico{width:30px;height:30px;border-radius:10px;font-size:16px}
-  .btn-social .title{font-size:13.5px;line-height:1.15}
-  .btn-social .sub{font-size:10px;font-weight:800;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .btn-yt .ico{background:#ffeceb}
-  .btn-ig .ico{background:linear-gradient(135deg,#ffe4d2,#ffd8e8 55%,#e9dcff)}
-
-  .footer{margin:12px 0 0;text-align:center;font-size:10.5px;font-weight:700;color:var(--ink-faint);line-height:1.5}
+  /* ---------- footer ---------- */
+  .footer{margin:16px 0 0;text-align:center;font-size:10.5px;font-weight:700;color:var(--ink-faint);line-height:1.55}
   .footer b{font-weight:800;color:var(--ink-soft)}
 
-  @media (prefers-reduced-motion: no-preference){
-    .card{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
-    .links > *, .series-list > *{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
-    .links > *:nth-child(1){animation-delay:.05s}
-    .links > *:nth-child(2){animation-delay:.1s}
-    .links > *:nth-child(3){animation-delay:.15s}
-    .links > *:nth-child(4){animation-delay:.2s}
-    .series-list > *:nth-child(1){animation-delay:.18s}
-    .series-list > *:nth-child(2){animation-delay:.22s}
-    .series-list > *:nth-child(3){animation-delay:.26s}
-    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  /* ---------- desktop ---------- */
+  @media (min-width: 680px){
+    body{padding:34px 20px 44px}
+    .avatar{width:84px;height:84px;margin-bottom:8px}
+    .paw{left:calc(50% + 24px);top:64px;width:26px;height:26px;font-size:13px}
+    h1 .brand{font-size:30px}
+    h1 .and{font-size:17px}
+    .tagline{font-size:13.5px}
+    .drawer-nav{grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+    .dn{flex-direction:column;align-items:flex-start;justify-content:center;min-height:86px;padding:12px 12px;gap:8px}
+    .dn5{grid-column:auto}
+    .dn-title{font-size:14px}
+    .dn-sub{font-size:10.5px}
+    .drawer{padding:20px 20px 18px;border-radius:30px;margin-top:18px}
+    .drawer-head h2{font-size:22px}
+    .items.two{grid-template-columns:1fr 1fr}
+    .book-list{grid-template-columns:1fr 1fr}
+    .newyear-grid{max-width:560px}
+    .lc-title{font-size:15.5px}
+    .row-title{font-size:14.5px}
+    .to-top{padding:6px 10px}
   }
-  @media (min-width: 520px){
-    body{padding-top:44px;padding-bottom:44px}
-    .card{box-shadow:0 36px 70px -36px rgba(130,86,54,.5), 0 2px 0 rgba(255,255,255,.7) inset}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .lock-overlay,.lock-modal,.lock-btn,.dn,.lc,.row,.ny-card,.drama-link,.dl-btn{transition:none}
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .drawer{animation:rise .45s cubic-bezier(.2,.7,.3,1) both}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   }
 </style>
 </head>
 <body>
-<main class="card">
+<div class="wrap">
+
   <header class="hero">
     <div class="avatar">
-      <img src="assets/lunamung.png" width="457" height="442" alt="Luna Mung — a chubby cream puppy in office wear holding a coffee IV drip">
+      <img src="assets/lunamung.png" width="457" height="442" alt="루나멍 — 커피를 품은 사무실 강아지 캐릭터">
     </div>
     <span class="paw" aria-hidden="true">🐾</span>
-    <h1><span class="brand">LUNA MUNG</span><span class="and">&amp; Cozy Books</span></h1>
-    <p class="tagline">Cozy coloring books &amp; brain-play workbooks for little ones — and the young at heart.</p>
+    <h1><span class="brand">LUNA MUNG</span><span class="and">무료 자료 허브</span></h1>
+    <p class="tagline">직장인 1분 쇼츠부터 아이 학습·컬러링북·추억 타임캡슐까지 — <b>5개 서랍</b>에 담았어요. 필요한 서랍을 누르면 1~2번 클릭으로 바로 받아 갑니다.</p>
   </header>
 
-  <nav class="links" aria-label="Luna Mung links">
-    <!-- 1. FREE SAMPLE (highlight) -->
-    <a class="btn btn-free" href="assets/LunaMung_Free_Sample_3p.pdf" download="LunaMung_Free_Sample_3p.pdf" data-sub-lock data-file-label="🎁 Free 3-Page Brain Play Sample · PDF 3쪽" aria-label="Free 3-Page Brain Play Sample — PDF download">
-      <span class="flag" aria-hidden="true">FREE</span>
-      <span class="ico" aria-hidden="true">🎁</span>
-      <span class="btn-txt">
-        <span class="title">Free 3-Page Brain Play Sample</span>
-        <span class="sub">PDF Download · 3 printable pages</span>
-      </span>
+  <!-- 5 drawer quick nav: all five visible within the first mobile screen -->
+  <nav class="drawer-nav" id="drawer-nav" aria-label="5개 서랍 바로가기">
+    <a class="dn dn1" href="#shorts">
+      <span class="dn-ico" aria-hidden="true">📱</span>
+      <span class="dn-txt"><span class="dn-title">① 직장인 1분 쇼츠</span><span class="dn-sub">성인·MZ 공감</span></span>
     </a>
+    <a class="dn dn2" href="#minigame">
+      <span class="dn-ico" aria-hidden="true">🎮</span>
+      <span class="dn-txt"><span class="dn-title">② 놀이·내기 게임</span><span class="dn-sub">붕어빵 복불복</span></span>
+    </a>
+    <a class="dn dn3" href="#kids">
+      <span class="dn-ico" aria-hidden="true">🧸</span>
+      <span class="dn-txt"><span class="dn-title">③ 루나멍 키즈</span><span class="dn-sub">유아·초등 무료 학습</span></span>
+    </a>
+    <a class="dn dn4" href="#books">
+      <span class="dn-ico" aria-hidden="true">📚</span>
+      <span class="dn-txt"><span class="dn-title">④ 컬러링북·전자책</span><span class="dn-sub">Amazon KDP·크몽</span></span>
+    </a>
+    <a class="dn dn5" href="#time-capsule">
+      <span class="dn-ico" aria-hidden="true">🎁</span>
+      <span class="dn-txt"><span class="dn-title">⑤ 타임캡슐·힐링</span><span class="dn-sub">가족·연인 · 2027 신년표 · 호루미 EP1 · 허그 힐링</span></span>
+    </a>
+  </nav>
 
-    <!-- 1-A. NEW: FREE MINI GAME — playable Bungeoppang game (no lock, opens right away) -->
-    <section class="minigame" id="minigame" aria-labelledby="minigame-title">
-      <div class="minigame-head">
-        <h2 id="minigame-title"><span aria-hidden="true">🎮</span> <span lang="ko">무료 미니게임</span></h2>
-        <span class="minigame-pill" lang="ko">바로 플레이 · FREE</span>
+  <main>
+
+    <!-- ① 직장인 1분 쇼츠 -->
+    <section class="drawer" id="shorts" aria-labelledby="h-shorts">
+      <div class="drawer-head">
+        <span class="d-ico" aria-hidden="true">📱</span>
+        <div class="d-head-txt">
+          <span class="d-no" aria-hidden="true">①</span><h2 id="h-shorts">직장인 1분 쇼츠</h2>
+          <p class="d-sub">성인·MZ 공감 — 출근길·퇴근길에 딱 맞는 짧은 영상</p>
+        </div>
+        <a class="to-top" href="#drawer-nav" aria-label="서랍 목록으로">↑ 서랍</a>
       </div>
-      <a class="btn btn-game" href="./games/bungeoppang/" aria-label="루나멍 붕어빵 복불복 — 무료 미니게임 바로 플레이">
-        <span class="flag" aria-hidden="true">NEW</span>
-        <span class="ico" aria-hidden="true">🐟</span>
-        <span class="btn-txt">
-          <span class="kicker" lang="ko">모임 복불복 · 2~8명</span>
-          <span class="title" lang="ko">루나멍 붕어빵 복불복</span>
-          <span class="sub" lang="ko">탭하면 바로 플레이 · 잠금 없음</span>
-        </span>
-        <span class="arrow" aria-hidden="true">▶</span>
-      </a>
-    </section>
-
-    <!-- 1-B. NEW: SECRET TREASURE HUNT DIY FREE SAMPLE (A4 2 pages · 4-9)
-         placed above the Story Cube card so the two DIY printables sit together -->
-    <a class="btn btn-hunt" href="assets/LunaMung_DIY_TreasureHunt_Sample.pdf" download="루나멍_비밀_보물찾기_DIY_맛보기.pdf" data-sub-lock data-file-label="🗺️ 루나멍 &amp; 호루미 우리 집 비밀 보물찾기 DIY (A4 2쪽 맛보기)" aria-label="🗺️ 루나멍 &amp; 호루미 우리 집 비밀 보물찾기 DIY (A4 2쪽 맛보기) — PDF download">
-      <span class="flag" aria-hidden="true">NEW · FREE</span>
-      <span class="ico" aria-hidden="true">🗺️</span>
-      <span class="btn-txt">
-        <span class="kicker" lang="ko">루나멍 &amp; 호루미 DIY · 4~9세</span>
-        <span class="title" lang="ko">우리 집 비밀 보물찾기 DIY</span>
-        <span class="sub" lang="ko">A4 2쪽 맛보기 · 그림 단서 + 돌림 암호판</span>
-      </span>
-      <span class="arrow" aria-hidden="true">↓</span>
-    </a>
-
-    <!-- 1-C. STORY CUBE DIY FREE SAMPLE (A4 2 pages) -->
-    <a class="btn btn-cube" href="assets/LunaMung_DIY_StoryCube_Sample.pdf" download="루나멍_입체_스토리큐브_DIY_맛보기.pdf" data-sub-lock data-file-label="🎲 루나멍 &amp; 호루미 입체 스토리 큐브 DIY (A4 2쪽 맛보기)" aria-label="🎲 루나멍 &amp; 호루미 입체 스토리 큐브 DIY (A4 2쪽 맛보기) — PDF download">
-      <span class="flag" aria-hidden="true">FREE</span>
-      <span class="ico" aria-hidden="true">🎲</span>
-      <span class="btn-txt">
-        <span class="kicker" lang="ko">루나멍 &amp; 호루미 DIY</span>
-        <span class="title" lang="ko">입체 스토리 큐브 DIY</span>
-        <span class="sub" lang="ko">A4 2쪽 맛보기 · FREE PDF</span>
-      </span>
-      <span class="arrow" aria-hidden="true">↓</span>
-    </a>
-
-    <!-- 1-D. NEW: 2027 NEW YEAR PLANNER & 30-DAY PUNCH CARD (free PDFs · Sub2Unlock) -->
-    <section class="newyear" id="newyear" aria-labelledby="newyear-title">
-      <div class="newyear-head">
-        <h2 id="newyear-title"><span aria-hidden="true">🎯</span> <span lang="ko">새해 2027 · 목표/습관</span></h2>
-        <span class="newyear-pill">무료 PDF 2종 · FREE</span>
-      </div>
-      <p class="newyear-copy" lang="ko">작심삼일도 10번이면 30일! A4에 인쇄해서 볼펜으로 쓰고 도장 콕 찍어 보세요.</p>
-      <div class="newyear-grid">
-        <a class="ny-card" href="assets/lunamung_2027_mandalart_a4.pdf" download="루나멍_2027_만다라트_계획표_A4.pdf" data-sub-lock data-file-label="🎯 2027 만다라트 계획표 · A4 PDF (1장 · 81칸)" aria-label="2027 만다라트 계획표 A4 PDF 다운로드">
-          <span class="ny-thumb"><img src="assets/lunamung_2027_mandalart_preview.png" width="640" height="905" loading="lazy" alt="2027 만다라트 계획표 A4 미리보기 — 핵심 목표 1개와 8개 영역, 81칸 격자"></span>
-          <span class="ny-title" lang="ko">2027 만다라트 계획표</span>
-          <span class="ny-sub" lang="ko">A4 PDF · 81칸 · 1장</span>
-          <span class="ny-btn"><span aria-hidden="true">⬇</span> <span lang="ko">A4 PDF 받기</span></span>
+      <div class="items two">
+        <a class="lc lc--yt" href="https://www.youtube.com/@lunamung.studio" target="_blank" rel="noopener" aria-label="YouTube 루나멍 스튜디오 @lunamung.studio (새 탭)">
+          <span class="lc-ico" aria-hidden="true">▶️</span>
+          <span class="lc-txt"><span class="lc-title">YouTube @lunamung.studio</span><span class="lc-sub">루나멍 스튜디오 · 직장인 1분 쇼츠</span></span>
+          <span class="lc-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="ny-card" href="assets/lunamung_2027_30day_punchcard_a4.pdf" download="루나멍_2027_30일_펀치카드_A4.pdf" data-sub-lock data-file-label="🐾 2027 30일 펀치카드 · A4 PDF (1장 · 30칸)" aria-label="2027 30일 펀치카드 A4 PDF 다운로드">
-          <span class="ny-thumb"><img src="assets/lunamung_2027_30day_punchcard_preview.png" width="640" height="905" loading="lazy" alt="2027 30일 펀치카드 A4 미리보기 — 발바닥 도장 30칸과 다시 시작 칸"></span>
-          <span class="ny-title" lang="ko">2027 30일 펀치카드</span>
-          <span class="ny-sub" lang="ko">A4 PDF · 30칸 · 1장</span>
-          <span class="ny-btn"><span aria-hidden="true">⬇</span> <span lang="ko">A4 PDF 받기</span></span>
+        <a class="lc lc--ig" href="https://www.instagram.com/lunamung.studio/" target="_blank" rel="noopener" aria-label="Instagram @lunamung.studio (새 탭)">
+          <span class="lc-ico" aria-hidden="true">📸</span>
+          <span class="lc-txt"><span class="lc-title">Instagram @lunamung.studio</span><span class="lc-sub">릴스 · 룩북 · 신간 소식</span></span>
+          <span class="lc-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="lc lc--fb" href="https://www.facebook.com/lunamungstudio/" target="_blank" rel="noopener" aria-label="Facebook LUNA MUNG Studio 페이지 (새 탭)">
+          <span class="lc-ico" aria-hidden="true">👍</span>
+          <span class="lc-txt"><span class="lc-title">Facebook LUNA MUNG Studio</span><span class="lc-sub">데일리 루나멍 · 이벤트</span></span>
+          <span class="lc-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="lc lc--rose" href="https://youtube.com/shorts/wAkS4cD9nDo" target="_blank" rel="noopener" aria-label="대표 쇼츠 — 출근부터 회식까지 (YouTube Shorts)">
+          <span class="lc-ico" aria-hidden="true">🎬</span>
+          <span class="lc-txt"><span class="lc-title">대표 쇼츠 · 출근부터 회식까지</span><span class="lc-sub">YouTube Shorts로 바로 보기</span></span>
+          <span class="lc-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
 
-    <!-- 2. WORKBOOK -->
-    <a class="btn btn-book" href="https://www.amazon.com/dp/B0HWDXPMQD" target="_blank" rel="noopener" aria-label="Luna Mung and Friends Brain Play Workbook Vol. 1 on Amazon, 10 dollars 99 cents">
-      <span class="ico" aria-hidden="true">📚</span>
-      <span class="btn-txt">
-        <span class="kicker">Luna Mung &amp; Friends</span>
-        <span class="title">Brain Play Workbook Vol. 1</span>
-        <span class="sub">Amazon · $10.99 · 24 pages · Ages 3–6</span>
-      </span>
-      <span class="arrow" aria-hidden="true">↗</span>
-    </a>
-
-    <!-- 3. COLORING BOOKS SERIES -->
-    <section class="series" aria-labelledby="series-title">
-      <div class="series-head">
-        <h2 id="series-title"><span aria-hidden="true">🎨</span> Cozy Coloring Books Series</h2>
-        <span class="price-pill">on Amazon · $9.99</span>
+    <!-- ② 놀이·내기 게임 -->
+    <section class="drawer" id="minigame" aria-labelledby="minigame-title">
+      <div class="drawer-head">
+        <span class="d-ico" aria-hidden="true">🎮</span>
+        <div class="d-head-txt">
+          <span class="d-no" aria-hidden="true">②</span><h2 id="minigame-title">놀이·내기 게임</h2>
+          <p class="d-sub">친구·직장 모임에서 바로 쓰는 무료 복불복 게임</p>
+        </div>
+        <a class="to-top" href="#drawer-nav" aria-label="서랍 목록으로">↑ 서랍</a>
       </div>
-      <div class="series-list">
+      <div class="items two">
+        <a class="lc lc--play" href="./games/bungeoppang/" aria-label="루나멍 붕어빵 복불복 — 무료 미니게임 바로 플레이">
+          <span class="flag" aria-hidden="true">바로 플레이 · FREE</span>
+          <span class="lc-ico" aria-hidden="true">🐟</span>
+          <span class="lc-txt"><span class="lc-title">루나멍 붕어빵 복불복</span><span class="lc-sub">모임 복불복 · 2~8명 · 잠금 없음</span></span>
+          <span class="lc-arrow" aria-hidden="true">▶</span>
+        </a>
+        <a class="lc lc--sun" href="https://youtube.com/shorts/m1FuMGa5lE4" target="_blank" rel="noopener" aria-label="YouTube 야외 게임 1분 컷 1화 (Shorts)">
+          <span class="lc-ico" aria-hidden="true">🏕️</span>
+          <span class="lc-txt"><span class="lc-title">야외 게임 1분 컷 · 1화</span><span class="lc-sub">YouTube Shorts · 14초</span></span>
+          <span class="lc-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ③ 루나멍 키즈 (유아·초등) -->
+    <section class="drawer" id="kids" aria-labelledby="h-kids">
+      <div class="drawer-head">
+        <span class="d-ico" aria-hidden="true">🧸</span>
+        <div class="d-head-txt">
+          <span class="d-no" aria-hidden="true">③</span><h2 id="h-kids">루나멍 키즈 <span style="font-size:13px;font-weight:600;color:var(--ink-faint)">(유아·초등)</span></h2>
+          <p class="d-sub">부모님과 아이가 함께 인쇄해서 노는 무료 학습 자료</p>
+        </div>
+        <a class="to-top" href="#drawer-nav" aria-label="서랍 목록으로">↑ 서랍</a>
+      </div>
+
+      <div class="kids-soon" role="note">
+        <span class="ks-ico" aria-hidden="true">🐣</span>
+        <p class="ks-txt">생활영어·중국어 「루나멍 키즈」 채널 오픈 준비 중<span>만들어지는 대로 이 서랍에 가장 먼저 올라와요.</span></p>
+        <span class="ks-pill">COMING SOON</span>
+      </div>
+
+      <div class="items two">
+        <a class="lc lc--free" href="assets/LunaMung_Free_Sample_3p.pdf" download="LunaMung_Free_Sample_3p.pdf" data-sub-lock data-file-label="🎁 Free 3-Page Brain Play Sample · PDF 3쪽" aria-label="Free 3-Page Brain Play Sample — PDF download">
+          <span class="flag" aria-hidden="true">FREE</span>
+          <span class="lc-ico" aria-hidden="true">🎁</span>
+          <span class="lc-txt"><span class="lc-title">두뇌놀이 워크북 맛보기 3쪽</span><span class="lc-sub">Free 3-Page Brain Play Sample · PDF 3쪽</span></span>
+          <span class="lc-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="lc lc--lav" href="assets/LunaMung_DIY_StoryCube_Sample.pdf" download="루나멍_입체_스토리큐브_DIY_맛보기.pdf" data-sub-lock data-file-label="🎲 루나멍 &amp; 호루미 입체 스토리 큐브 DIY (A4 2쪽 맛보기)" aria-label="🎲 루나멍 &amp; 호루미 입체 스토리 큐브 DIY (A4 2쪽 맛보기) — PDF download">
+          <span class="flag" aria-hidden="true">FREE</span>
+          <span class="lc-ico" aria-hidden="true">🎲</span>
+          <span class="lc-txt"><span class="lc-title">입체 스토리 큐브 DIY</span><span class="lc-sub">루나멍 &amp; 호루미 · A4 2쪽 맛보기</span></span>
+          <span class="lc-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="lc lc--sun" href="assets/LunaMung_DIY_TreasureHunt_Sample.pdf" download="루나멍_비밀_보물찾기_DIY_맛보기.pdf" data-sub-lock data-file-label="🗺️ 루나멍 &amp; 호루미 우리 집 비밀 보물찾기 DIY (A4 2쪽 맛보기)" aria-label="🗺️ 루나멍 &amp; 호루미 우리 집 비밀 보물찾기 DIY (A4 2쪽 맛보기) — PDF download">
+          <span class="flag" aria-hidden="true">NEW · FREE</span>
+          <span class="lc-ico" aria-hidden="true">🗺️</span>
+          <span class="lc-txt"><span class="lc-title">우리 집 비밀 보물찾기 DIY</span><span class="lc-sub">4~9세 · 그림 단서 + 돌림 암호판</span></span>
+          <span class="lc-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="lc lc--mint" href="pickle://mini-app?id=d8632e08-1eb2-4c4d-9e99-9954a43ef5c0" aria-label="루나멍 두뇌놀이터 미니앱 (Pickle 앱에서 열기)">
+          <span class="lc-ico" aria-hidden="true">🧠</span>
+          <span class="lc-txt"><span class="lc-title">루나멍 두뇌놀이터 미니앱</span><span class="lc-sub">짝 맞추기 · 패턴 · 감정 톡톡 · Pickle 앱에서 열려요</span></span>
+          <span class="lc-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="note">워크북·초등 영어 퍼즐북·단어 지혜 노트의 전체 책은 <a href="#books" style="color:var(--coral-deep);font-weight:800">④ 컬러링북·전자책</a> 서랍에 있어요. 무료 PDF는 유튜브 구독 후 잠금 해제로 받아 갑니다.</p>
+    </section>
+
+    <!-- ④ 컬러링북·전자책 -->
+    <section class="drawer" id="books" aria-labelledby="series-title">
+      <div class="drawer-head">
+        <span class="d-ico" aria-hidden="true">📚</span>
+        <div class="d-head-txt">
+          <span class="d-no" aria-hidden="true">④</span><h2 id="series-title">컬러링북·전자책</h2>
+          <p class="d-sub">아마존 KDP 6권 · 크몽 전자책 — 선물하기 좋은 루나멍 책</p>
+        </div>
+        <a class="to-top" href="#drawer-nav" aria-label="서랍 목록으로">↑ 서랍</a>
+      </div>
+
+      <div class="items">
+        <a class="lc lc--book" href="https://www.amazon.com/author/dongyubcha" target="_blank" rel="noopener" aria-label="Amazon 작가 페이지 DongYub Cha — KDP 6권 한눈에 보기 (새 탭)">
+          <span class="lc-ico" aria-hidden="true">✍️</span>
+          <span class="lc-txt"><span class="lc-title">Amazon 작가 페이지 · DongYub Cha</span><span class="lc-sub">아마존 KDP 6권 한눈에 보기</span></span>
+          <span class="lc-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <h3 class="grp"><span aria-hidden="true">🛒</span> Amazon KDP <span class="pill">6권 Live · 컬러링북 3권 + 학습책 3권</span></h3>
+      <div class="book-list">
         <a class="row" href="https://www.amazon.com/dp/B0HVN5GD7W" target="_blank" rel="noopener" aria-label="Cozy Bakery and Cat Cafe coloring book, Vol. 1, on Amazon">
-          <span class="num" aria-hidden="true">1</span>
+          <span class="num n-peach" aria-hidden="true">1</span>
           <span class="row-txt">
             <span class="row-title">Cozy Bakery &amp; Cat Cafe</span>
-            <span class="row-sub">Vol. 1 · $9.99 on Amazon</span>
+            <span class="row-sub">컬러링북 Vol.1 · $9.99 · 54쪽</span>
           </span>
           <span class="chev" aria-hidden="true">↗</span>
         </a>
         <a class="row" href="https://www.amazon.com/dp/B0HVWDG3RN" target="_blank" rel="noopener" aria-label="Cozy Korea and Seoul Nights coloring book, Vol. 2, on Amazon">
-          <span class="num" aria-hidden="true">2</span>
+          <span class="num n-sky" aria-hidden="true">2</span>
           <span class="row-txt">
             <span class="row-title">Cozy Korea &amp; Seoul Nights</span>
-            <span class="row-sub">Vol. 2 · $9.99 on Amazon</span>
+            <span class="row-sub">컬러링북 Vol.2 · $9.99 · 60쪽</span>
           </span>
           <span class="chev" aria-hidden="true">↗</span>
         </a>
         <a class="row" href="https://www.amazon.com/dp/B0HVMNB8C5" target="_blank" rel="noopener" aria-label="Cozy Korea Spirit Guide coloring book, Vol. 3, on Amazon">
-          <span class="num" aria-hidden="true">3</span>
+          <span class="num n-lav" aria-hidden="true">3</span>
           <span class="row-txt">
             <span class="row-title">Cozy Korea Spirit Guide</span>
-            <span class="row-sub">Vol. 3 · $9.99 on Amazon</span>
+            <span class="row-sub">컬러링북 Vol.3 · $9.99 · 54쪽</span>
+          </span>
+          <span class="chev" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://www.amazon.com/dp/B0HX1DJH49" target="_blank" rel="noopener" aria-label="Cozy Seoul Cafe — Learn Hangul and Color with LunaMung, on Amazon">
+          <span class="num n-rose" aria-hidden="true">4</span>
+          <span class="row-txt">
+            <span class="row-title">Cozy Seoul Cafe</span>
+            <span class="row-sub">Learn Hangul &amp; Color · 70쪽 · $10.99</span>
+          </span>
+          <span class="chev" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://www.amazon.com/dp/B0HWDXPMQD" target="_blank" rel="noopener" aria-label="Luna Mung and Friends Brain Play Workbook Vol. 1 on Amazon, 10 dollars 99 cents">
+          <span class="num n-mint" aria-hidden="true">5</span>
+          <span class="row-txt">
+            <span class="row-title">Brain Play Workbook Vol. 1</span>
+            <span class="row-sub">유아 3~6세 두뇌놀이 워크북 · 24쪽 · $10.99</span>
+          </span>
+          <span class="chev" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://www.amazon.com/dp/B0HWZLB5VZ" target="_blank" rel="noopener" aria-label="Luna Mung and Friends Elementary Brain Puzzle Adventure on Amazon">
+          <span class="num n-sun" aria-hidden="true">6</span>
+          <span class="row-txt">
+            <span class="row-title">Elementary Brain Puzzle Adventure</span>
+            <span class="row-sub">초등 영어 퍼즐북 · 24쪽 · $10.99</span>
           </span>
           <span class="chev" aria-hidden="true">↗</span>
         </a>
       </div>
+
+      <h3 class="grp"><span aria-hidden="true">🇰🇷</span> 크몽 전자책 <span class="pill">루나멍스튜디오 · 판매중</span></h3>
+      <div class="book-list">
+        <a class="row" href="https://kmong.com/gig/947473" target="_blank" rel="noopener" aria-label="크몽 — 초등 영어 두뇌 퍼즐북 24쪽 PDF (새 탭)">
+          <span class="num n-mint" aria-hidden="true">A</span>
+          <span class="row-txt">
+            <span class="row-title">초등 영어 두뇌 퍼즐북 24쪽 PDF</span>
+            <span class="row-sub">미로·스도쿠 · 크몽 #947473 · 10,000원~</span>
+          </span>
+          <span class="chev" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://kmong.com/gig/954067" target="_blank" rel="noopener" aria-label="크몽 — 초등 말랑말랑 단어 지혜 노트 50쪽 PDF (새 탭)">
+          <span class="num n-sky" aria-hidden="true">B</span>
+          <span class="row-txt">
+            <span class="row-title">초등 말랑말랑 단어 지혜 노트 50쪽 PDF</span>
+            <span class="row-sub">어원 · 크몽 #954067 · 12,000원</span>
+          </span>
+          <span class="chev" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://kmong.com/@%EB%A3%A8%EB%82%98%EB%A9%8D%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener" aria-label="크몽 스토어 루나멍스튜디오 전체 상품 (새 탭)">
+          <span class="num n-peach" aria-hidden="true">🏪</span>
+          <span class="row-txt">
+            <span class="row-title">크몽 스토어 · 루나멍스튜디오</span>
+            <span class="row-sub">전체 상품 보기</span>
+          </span>
+          <span class="chev" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="note">루나멍 이모티콘·스티커(오피스·캠퍼스·크리스마스·친구/연인 48종)는 NAVER OGQ · 미리캔버스에서 ‘루나멍’으로 검색하면 순차 공개됩니다.</p>
     </section>
 
-    <!-- 3-B. HORUMI MINI-DRAMA EP1 BANNER (event: comment '가족' or '연인' → time capsule) -->
-    <section class="drama" aria-labelledby="drama-title">
-      <div class="drama-top">
-        <span class="drama-emoji" aria-hidden="true">🎬</span>
-        <div class="drama-titles">
-          <span class="drama-kicker" lang="ko">호루미 미니드라마 EP1</span>
-          <span class="drama-title" id="drama-title" lang="ko">「별이 떨어진 밤」</span>
+    <!-- ⑤ 타임캡슐·힐링 -->
+    <section class="drawer" id="time-capsule" aria-labelledby="h-capsule">
+      <div class="drawer-head">
+        <span class="d-ico" aria-hidden="true">🎁</span>
+        <div class="d-head-txt">
+          <span class="d-no" aria-hidden="true">⑤</span><h2 id="h-capsule">타임캡슐·힐링</h2>
+          <p class="d-sub">가족·연인의 10년 약속, 새해 2027 목표, 그리고 마음 쉬어 가는 콘텐츠</p>
         </div>
-        <span class="drama-pill">NEW</span>
+        <a class="to-top" href="#drawer-nav" aria-label="서랍 목록으로">↑ 서랍</a>
       </div>
-      <p class="drama-desc" lang="ko">별이 떨어진 밤, 다섯 친구가 힘을 모아 트리 꼭대기에 별을 올려요. 오늘을 타임캡슐에 묻어두는 30초 코지 무비.</p>
-      <p class="drama-event" lang="ko">💬 댓글에 '가족' 또는 '연인'을 남겨 주세요! 다음 별이 누구에게 갈지 정해요.</p>
-      <a class="drama-link" href="#time-capsule" aria-label="무료 추억 타임캡슐 부록 섹션으로 이동">
-        <span lang="ko">🎁 무료 추억 타임캡슐 부록 보기 · 가족·연인 4종</span>
-        <span class="chev" aria-hidden="true">↓</span>
-      </a>
+
+      <!-- 2027 new year planner & 30-day punch card -->
+      <section class="newyear" id="newyear" aria-labelledby="newyear-title">
+        <div class="newyear-head">
+          <h3 id="newyear-title"><span aria-hidden="true">🎯</span> 새해 2027 · 목표/습관</h3>
+          <span class="newyear-pill">무료 PDF 2종 · FREE</span>
+        </div>
+        <p class="newyear-copy">작심삼일도 10번이면 30일! A4에 인쇄해서 볼펜으로 쓰고 도장 콕 찍어 보세요.</p>
+        <div class="newyear-grid">
+          <a class="ny-card" href="assets/lunamung_2027_mandalart_a4.pdf" download="루나멍_2027_만다라트_계획표_A4.pdf" data-sub-lock data-file-label="🎯 2027 만다라트 계획표 · A4 PDF (1장 · 81칸)" aria-label="2027 만다라트 계획표 A4 PDF 다운로드">
+            <span class="ny-thumb"><img src="assets/lunamung_2027_mandalart_preview.png" width="640" height="905" loading="lazy" alt="2027 만다라트 계획표 A4 미리보기 — 핵심 목표 1개와 8개 영역, 81칸 격자"></span>
+            <span class="ny-title">2027 만다라트 계획표</span>
+            <span class="ny-sub">A4 PDF · 81칸 · 1장</span>
+            <span class="ny-btn"><span aria-hidden="true">⬇</span> A4 PDF 받기</span>
+          </a>
+          <a class="ny-card" href="assets/lunamung_2027_30day_punchcard_a4.pdf" download="루나멍_2027_30일_펀치카드_A4.pdf" data-sub-lock data-file-label="🐾 2027 30일 펀치카드 · A4 PDF (1장 · 30칸)" aria-label="2027 30일 펀치카드 A4 PDF 다운로드">
+            <span class="ny-thumb"><img src="assets/lunamung_2027_30day_punchcard_preview.png" width="640" height="905" loading="lazy" alt="2027 30일 펀치카드 A4 미리보기 — 발바닥 도장 30칸과 다시 시작 칸"></span>
+            <span class="ny-title">2027 30일 펀치카드</span>
+            <span class="ny-sub">A4 PDF · 30칸 · 1장</span>
+            <span class="ny-btn"><span aria-hidden="true">⬇</span> A4 PDF 받기</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- free memory time capsule booklets -->
+      <section class="capsule" id="capsule-list" aria-labelledby="capsule-title">
+        <div class="capsule-head">
+          <h3 id="capsule-title"><span aria-hidden="true">🎁</span> 무료 추억 타임캡슐 부록</h3>
+          <span class="capsule-pill">가족용 &amp; 연인용 · 한·영 4종 · FREE</span>
+        </div>
+        <p class="capsule-intro">Free printable time-capsule booklets — undated (write in your own year) · print at home, keep them safe, open them together 10 years later. · A4 · 10 pages each</p>
+        <div class="capsule-list">
+
+          <!-- Family -->
+          <article class="capsule-card family" aria-labelledby="capsule-family">
+            <div class="capsule-top">
+              <span class="capsule-emoji" aria-hidden="true">🏡</span>
+              <div class="capsule-titles">
+                <span class="capsule-title" id="capsule-family">부모와 함께 추억 타임캡슐</span>
+                <span class="capsule-en">Together Time — Parent &amp; Child Time Capsule</span>
+              </div>
+            </div>
+            <p class="capsule-desc">연도는 직접 적는 만년형 · 아동 사진·개인정보를 서버에 저장하지 않고, 집에서 인쇄해 10년 뒤 함께 열어보는 무료 부록</p>
+            <p class="capsule-en-desc">Undated (fill in your own year) · No photos or personal data stored on any server — print at home and open it together 10 years later.</p>
+            <div class="capsule-dl">
+              <a class="dl-btn dl-kr" href="assets/Together_Time_Parent_Child_Time_Capsule_KR.pdf" download="부모와_함께_추억_타임캡슐_부록_KR.pdf" data-sub-lock data-file-label="🏡 부모와 함께 추억 타임캡슐 · 한국어 PDF (A4 10쪽)" aria-label="부모와 함께 추억 타임캡슐 한국어판 PDF 다운로드"><span class="dl-flag" aria-hidden="true">🇰🇷</span> 한국어 PDF</a>
+              <a class="dl-btn dl-en" href="assets/Together_Time_Parent_Child_Time_Capsule_EN.pdf" download="Together_Time_Parent_Child_Time_Capsule_EN.pdf" data-sub-lock data-file-label="🏡 Together Time — Parent &amp; Child Time Capsule · English PDF (A4 10 pages)" aria-label="Together Time Parent and Child Time Capsule — English PDF download"><span class="dl-flag" aria-hidden="true">🇬🇧</span> English PDF</a>
+            </div>
+          </article>
+
+          <!-- Couple -->
+          <article class="capsule-card couple" aria-labelledby="capsule-couple">
+            <div class="capsule-top">
+              <span class="capsule-emoji" aria-hidden="true">💌</span>
+              <div class="capsule-titles">
+                <span class="capsule-title" id="capsule-couple">우리의 매년 오늘 커플 타임캡슐</span>
+                <span class="capsule-en">Our Year, Every Year — Couple Time Capsule</span>
+              </div>
+            </div>
+            <p class="capsule-desc">연도는 직접 적는 만년형 · 매년 같은 날 나란히 기록을 쌓아가는 커플·부부용 무료 부록</p>
+            <p class="capsule-en-desc">Undated (fill in your own year) · For couples and married pairs — add a new page on the same day every year.</p>
+            <div class="capsule-dl">
+              <a class="dl-btn dl-kr" href="assets/Our_Year_Every_Year_Couples_Capsule_KR.pdf" download="우리의_매년_오늘_커플_타임캡슐_KR.pdf" data-sub-lock data-file-label="💌 우리의 매년 오늘 커플 타임캡슐 · 한국어 PDF (A4 10쪽)" aria-label="우리의 매년 오늘 커플 타임캡슐 한국어판 PDF 다운로드"><span class="dl-flag" aria-hidden="true">🇰🇷</span> 한국어 PDF</a>
+              <a class="dl-btn dl-en" href="assets/Our_Year_Every_Year_Couples_Capsule_EN.pdf" download="Our_Year_Every_Year_Couples_Capsule_EN.pdf" data-sub-lock data-file-label="💌 Our Year, Every Year — Couple Time Capsule · English PDF (A4 10 pages)" aria-label="Our Year Every Year Couple Time Capsule — English PDF download"><span class="dl-flag" aria-hidden="true">🇬🇧</span> English PDF</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- horumi mini-drama EP1 banner -->
+      <section class="drama" aria-labelledby="drama-title">
+        <div class="drama-top">
+          <span class="drama-emoji" aria-hidden="true">🎬</span>
+          <div class="drama-titles">
+            <span class="drama-kicker">호루미 미니드라마 EP1</span>
+            <span class="drama-title" id="drama-title">「별이 떨어진 밤」</span>
+          </div>
+          <span class="drama-pill">NEW</span>
+        </div>
+        <p class="drama-desc">별이 떨어진 밤, 다섯 친구가 힘을 모아 트리 꼭대기에 별을 올려요. 오늘을 타임캡슐에 묻어두는 30초 코지 무비.</p>
+        <p class="drama-event">💬 댓글에 '가족' 또는 '연인'을 남겨 주세요! 다음 별이 누구에게 갈지 정해요.</p>
+        <div class="drama-links">
+          <a class="drama-link" href="https://youtube.com/shorts/j1TtEKVdPeY" target="_blank" rel="noopener" aria-label="호루미 미니드라마 EP1 별이 떨어진 밤 — YouTube Shorts로 보기 (새 탭)">
+            <span>▶️ EP1 「별이 떨어진 밤」 영상 보기</span>
+            <span class="chev" aria-hidden="true">↗</span>
+          </a>
+          <a class="drama-link" href="#capsule-list" aria-label="무료 추억 타임캡슐 부록으로 이동">
+            <span>🎁 무료 추억 타임캡슐 부록 보기 · 가족·연인 4종</span>
+            <span class="chev" aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- hug healing -->
+      <div class="items">
+        <a class="lc lc--lav" href="pickle://mini-app?id=dabfbbdd-ef51-4769-9a12-9a04db1a0b0d" aria-label="허그 힐링 룸 미니앱 (Pickle 앱에서 열기)">
+          <span class="lc-ico" aria-hidden="true">🫂</span>
+          <span class="lc-txt"><span class="lc-title">허그 힐링 룸 미니앱</span><span class="lc-sub">마음이 지칠 때 여는 4-4-6 호흡·그라운딩 · Pickle 앱에서 열려요</span></span>
+          <span class="lc-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
 
-    <!-- 4. FREE MEMORY TIME CAPSULE BOOKLETS (Family & Couple · KR/EN · 4 PDFs) -->
-    <section class="capsule" id="time-capsule" aria-labelledby="capsule-title">
-      <div class="capsule-head">
-        <h2 id="capsule-title"><span aria-hidden="true">🎁</span> <span lang="ko">무료 추억 타임캡슐 부록</span></h2>
-        <span class="capsule-pill">가족용 &amp; 연인용 · 한·영 4종 · FREE</span>
-      </div>
-      <p class="capsule-intro">Free printable time-capsule booklets — undated (write in your own year) · print at home, keep them safe, open them together 10 years later. · A4 · 10 pages each</p>
-      <div class="capsule-list">
-
-        <!-- Family -->
-        <article class="capsule-card family" aria-labelledby="capsule-family">
-          <div class="capsule-top">
-            <span class="capsule-emoji" aria-hidden="true">🏡</span>
-            <div class="capsule-titles">
-              <span class="capsule-title" id="capsule-family" lang="ko">부모와 함께 추억 타임캡슐</span>
-              <span class="capsule-en">Together Time — Parent &amp; Child Time Capsule</span>
-            </div>
-          </div>
-          <p class="capsule-desc" lang="ko">연도는 직접 적는 만년형 · 아동 사진·개인정보를 서버에 저장하지 않고, 집에서 인쇄해 10년 뒤 함께 열어보는 무료 부록</p>
-          <p class="capsule-en-desc">Undated (fill in your own year) · No photos or personal data stored on any server — print at home and open it together 10 years later.</p>
-          <div class="capsule-dl">
-            <a class="dl-btn dl-kr" href="assets/Together_Time_Parent_Child_Time_Capsule_KR.pdf" download="부모와_함께_추억_타임캡슐_부록_KR.pdf" data-sub-lock data-file-label="🏡 부모와 함께 추억 타임캡슐 · 한국어 PDF (A4 10쪽)" aria-label="부모와 함께 추억 타임캡슐 한국어판 PDF 다운로드"><span class="dl-flag" aria-hidden="true">🇰🇷</span> <span lang="ko">한국어 PDF</span></a>
-            <a class="dl-btn dl-en" href="assets/Together_Time_Parent_Child_Time_Capsule_EN.pdf" download="Together_Time_Parent_Child_Time_Capsule_EN.pdf" data-sub-lock data-file-label="🏡 Together Time — Parent &amp; Child Time Capsule · English PDF (A4 10 pages)" aria-label="Together Time Parent and Child Time Capsule — English PDF download"><span class="dl-flag" aria-hidden="true">🇬🇧</span> English PDF</a>
-          </div>
-        </article>
-
-        <!-- Couple -->
-        <article class="capsule-card couple" aria-labelledby="capsule-couple">
-          <div class="capsule-top">
-            <span class="capsule-emoji" aria-hidden="true">💌</span>
-            <div class="capsule-titles">
-              <span class="capsule-title" id="capsule-couple" lang="ko">우리의 매년 오늘 커플 타임캡슐</span>
-              <span class="capsule-en">Our Year, Every Year — Couple Time Capsule</span>
-            </div>
-          </div>
-          <p class="capsule-desc" lang="ko">연도는 직접 적는 만년형 · 매년 같은 날 나란히 기록을 쌓아가는 커플·부부용 무료 부록</p>
-          <p class="capsule-en-desc">Undated (fill in your own year) · For couples and married pairs — add a new page on the same day every year.</p>
-          <div class="capsule-dl">
-            <a class="dl-btn dl-kr" href="assets/Our_Year_Every_Year_Couples_Capsule_KR.pdf" download="우리의_매년_오늘_커플_타임캡슐_KR.pdf" data-sub-lock data-file-label="💌 우리의 매년 오늘 커플 타임캡슐 · 한국어 PDF (A4 10쪽)" aria-label="우리의 매년 오늘 커플 타임캡슐 한국어판 PDF 다운로드"><span class="dl-flag" aria-hidden="true">🇰🇷</span> <span lang="ko">한국어 PDF</span></a>
-            <a class="dl-btn dl-en" href="assets/Our_Year_Every_Year_Couples_Capsule_EN.pdf" download="Our_Year_Every_Year_Couples_Capsule_EN.pdf" data-sub-lock data-file-label="💌 Our Year, Every Year — Couple Time Capsule · English PDF (A4 10 pages)" aria-label="Our Year Every Year Couple Time Capsule — English PDF download"><span class="dl-flag" aria-hidden="true">🇬🇧</span> English PDF</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 5. SOCIALS -->
-    <div class="socials">
-      <a class="btn btn-social btn-yt" href="https://youtube.com/shorts/wAkS4cD9nDo" target="_blank" rel="noopener" aria-label="YouTube Shorts — watch Luna Mung">
-        <span class="ico" aria-hidden="true">🎬</span>
-        <span class="btn-txt">
-          <span class="title">YouTube Shorts</span>
-          <span class="sub">Watch now</span>
-        </span>
-      </a>
-      <a class="btn btn-social btn-ig" href="https://www.instagram.com/lunamung.official/" target="_blank" rel="noopener" aria-label="Instagram — @lunamung.official">
-        <span class="ico" aria-hidden="true">📸</span>
-        <span class="btn-txt">
-          <span class="title">Instagram</span>
-          <span class="sub">@lunamung.official</span>
-        </span>
-      </a>
-    </div>
-  </nav>
+  </main>
 
   <p class="footer">© 2026 <b>Luna Mung &amp; Friends</b> · Made with 🐾 in Korea<br>Book purchases are completed securely on Amazon.</p>
-</main>
+</div>
 
 <!-- Sub2Unlock: subscriber free-unlock modal -->
 <div class="lock-overlay" id="lockOverlay" aria-hidden="true">
