@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="../assets/lunamung.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Hahmlet:wght@500;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Hahmlet:wght@500;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Noto+Serif+SC:wght@500;700&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /*
   ── 이 화면이 무엇인지 (own-look) ─────────────────────────────
@@ -73,6 +73,39 @@ body{
   -webkit-font-smoothing:antialiased;
   transition:background-color .25s;
 }
+
+/* ── 국가·언어별 글꼴 (html[lang]) — 시스템 CJK 폴백으로 두부 0건 ── */
+html[lang="ja"]{
+  --font-display:'Hahmlet','Noto Serif JP','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif CJK KR',serif;
+  --font-label:'Jua','Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic','Noto Sans JP','Noto Sans CJK JP','Noto Sans CJK KR',sans-serif;
+  --font-hand:'Gaegu','Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic','Noto Sans CJK KR',sans-serif;
+  --font-body:'Pretendard','Noto Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic','Meiryo','Noto Sans CJK KR',sans-serif;
+}
+html[lang="zh"]{
+  --font-display:'Hahmlet','Noto Serif SC','Songti SC','SimSun','Noto Serif CJK SC','Noto Serif CJK KR',serif;
+  --font-label:'Jua','Noto Sans SC','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Noto Sans CJK KR',sans-serif;
+  --font-hand:'Gaegu','Noto Sans SC','Kaiti SC','STKaiti','KaiTi','Noto Sans CJK SC','Noto Sans CJK KR',sans-serif;
+  --font-body:'Pretendard','Noto Sans SC','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Noto Sans CJK KR',sans-serif;
+}
+html[lang="en"]{ --font-body:'Pretendard','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif; }
+
+/* ── 상단 간편 국가·언어 선택 바 (3초 규칙 · 원탭 전환) ── */
+.langbar{display:flex;align-items:center;gap:4px;margin:0 0 10px;padding:4px;border-radius:999px;
+  background:rgba(255,253,248,.82);box-shadow:inset 0 0 0 1.4px var(--stitch-soft), 0 6px 14px -12px rgba(67,54,46,.5);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.langbar::-webkit-scrollbar{display:none}
+.lang-btn{flex:1 0 auto;min-height:42px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;line-height:1;transition:background .18s,color .18s,box-shadow .18s}
+.lang-btn .flag{width:18px;height:12px;flex:0 0 auto;display:block;border-radius:2px;box-shadow:0 0 0 .5px rgba(67,54,46,.22)}
+.lang-btn[aria-pressed="true"]{background:linear-gradient(180deg,#9A5039,#87422E);color:#FFF7EF;
+  box-shadow:0 6px 12px -8px rgba(107,43,22,.9), inset 0 1px 0 rgba(255,255,255,.18)}
+.lang-btn:active{transform:scale(.98)}
+html[lang="en"] .hero h1{letter-spacing:-.01em}
+html[lang="ja"] .hero h1,html[lang="zh"] .hero h1{letter-spacing:0}
+html[lang="en"] .mom-hand,html[lang="ja"] .mom-hand,html[lang="zh"] .mom-hand{font-size:14.5px;letter-spacing:0}
+/* ja/zh 는 keep-all 이면 한자·가나 문장을 끊지 못해 넘치므로 글자 단위 줄바꿈으로 되돌린다 */
+html[lang="ja"] body *,html[lang="zh"] body *{word-break:normal!important;line-break:strict;overflow-wrap:break-word}
+html[lang="ja"] .tchip-name,html[lang="zh"] .tchip-name{white-space:normal;text-align:center;line-height:1.15;font-size:10.5px;letter-spacing:0}
 
 /* ── 우리 캐릭터 바탕 테마 5종 (html[data-theme]) ── */
 html[data-theme="luna"]{
@@ -159,7 +192,8 @@ a{color:inherit}
   background:repeating-linear-gradient(90deg,var(--rose) 0 5px,rgba(0,0,0,0) 5px 9px)}
 
 /* ── 상단 ── */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin:2px 0 14px}
+.topbar .seg{margin-left:auto}
 .brand{display:flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.02em;color:var(--taupe)}
 .brand b{font-weight:600;color:var(--ink-2)}
 .brand .loom{width:16px;height:16px;flex:0 0 auto;opacity:.85}
@@ -782,7 +816,7 @@ body[data-mode="album"] .must{display:none}
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{min-height:0;transition:none}
   .theme-deco,.theme-pattern,.motes,
-  .topbar,.hero,.top-grid,.patch,.guide,.must,.theme-pick,.tabs-wrap,.today-line,.list,
+  .langbar,.topbar,.hero,.top-grid,.patch,.guide,.must,.theme-pick,.tabs-wrap,.today-line,.list,
   .bottombar,.foot,.keep,.backup-nudge,.voice,.album-actions,.album-tip,.prompt-line,
   .toast,.backdrop,.sheet,.vid-play,.page-gutter{display:none!important}
   #timelineView{display:none!important}
@@ -883,36 +917,43 @@ body[data-mode="album"] .must{display:none}
 <div class="theme-deco" id="themeDeco" aria-hidden="true"></div>
 
 <div class="app">
+  <!-- 간편 국가·언어 선택 (원탭 전환 · 새로고침 없음) -->
+  <nav class="langbar" id="langBar" aria-label="국가·언어 선택">
+    <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><defs><clipPath id="fKR"><rect width="24" height="16" rx="2.5"/></clipPath></defs><g clip-path="url(#fKR)"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4" fill="#CD2E3A"/><path d="M8 8a4 4 0 0 0 8 0Z" fill="#0047A0"/><g stroke="#333" stroke-width="1.1" stroke-linecap="round"><path d="M3.4 3.6l2.3 1.5M2.9 5.6l2.3 1.5M18.3 12.4l2.3 1.5M17.8 10.4l2.3 1.5M20.7 3.6l-2.3 1.5M21.2 5.6l-2.3 1.5M5.8 12.4l-2.3 1.5M6.3 10.4l-2.3 1.5"/></g></g></svg>한국어</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><defs><clipPath id="fUS"><rect width="24" height="16" rx="2.5"/></clipPath></defs><g clip-path="url(#fUS)"><rect width="24" height="16" fill="#fff"/><g fill="#D02A3A"><rect x="0" y="0" width="24" height="2.2"/><rect x="0" y="4.6" width="24" height="2.2"/><rect x="0" y="9.2" width="24" height="2.2"/><rect x="0" y="13.8" width="24" height="2.2"/></g><rect x="0" y="0" width="10.6" height="8.1" fill="#2A3F8F"/><g fill="#fff"><circle cx="2.5" cy="2.1" r=".7"/><circle cx="5.3" cy="2.1" r=".7"/><circle cx="8.1" cy="2.1" r=".7"/><circle cx="3.9" cy="4.1" r=".7"/><circle cx="6.7" cy="4.1" r=".7"/><circle cx="2.5" cy="6.1" r=".7"/><circle cx="5.3" cy="6.1" r=".7"/><circle cx="8.1" cy="6.1" r=".7"/></g></g></svg>English</button>
+    <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><defs><clipPath id="fJP"><rect width="24" height="16" rx="2.5"/></clipPath></defs><g clip-path="url(#fJP)"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.4" fill="#BC002D"/></g></svg>日本語</button>
+    <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><defs><clipPath id="fCN"><rect width="24" height="16" rx="2.5"/></clipPath></defs><g clip-path="url(#fCN)"><rect width="24" height="16" fill="#DE2910"/><path d="M4.8 2.2l1.05 2.2 2.4.3-1.8 1.65.48 2.4-2.13-1.25-2.13 1.25.48-2.4L1.35 4.7l2.4-.3z" fill="#FFDE00"/><circle cx="9.6" cy="2.4" r=".75" fill="#FFDE00"/><circle cx="10.9" cy="4.3" r=".75" fill="#FFDE00"/><circle cx="10.9" cy="6.5" r=".75" fill="#FFDE00"/></g></svg>中文</button>
+  </nav>
   <header class="topbar">
-    <a class="brand" href="../" aria-label="루나멍 무료 허브로 돌아가기">
+    <a class="brand" href="../" aria-label="루나멍 무료 허브로 돌아가기" data-i18n-aria="brand_aria">
       <svg class="loom" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="4" stroke="#7B6A5E" stroke-width="1.6"/>
         <path d="M8 3v18M16 3v18M3 8h18M3 16h18" stroke="#C97A63" stroke-width="1.1" opacity=".55"/>
       </svg>
-      <span>루나멍 키즈 · <b>부모님 공간</b></span>
+      <span data-i18n-html="brand">루나멍 키즈 · <b>부모님 공간</b></span>
     </a>
-    <div class="seg" role="group" aria-label="보기 방식">
+    <div class="seg" role="group" aria-label="보기 방식" data-i18n-aria="view_group_aria">
       <button type="button" data-view="timeline" aria-pressed="true">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        타임라인
+        <span data-i18n="view_timeline">타임라인</span>
       </button>
       <button type="button" data-view="album" aria-pressed="false">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5v-10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5v-10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        앨범 책
+        <span data-i18n="view_album">앨범 책</span>
       </button>
     </div>
   </header>
 
   <div class="hero">
-    <h1>우리 아이 첫 순간 다이어리</h1>
-    <p>처음 태어난 날부터 오늘까지, 한 장씩.</p>
+    <h1 data-i18n="app_title">우리 아이 첫 순간 다이어리</h1>
+    <p data-i18n="hero_sub">처음 태어난 날부터 오늘까지, 한 장씩.</p>
     <span class="thread-orn" aria-hidden="true"></span>
-    <p class="beta-note"><span class="beta-pill">무료 베타</span> 사진·짧은 영상·한 줄이 이 휴대폰 안에만 저장돼요</p>
+    <p class="beta-note"><span class="beta-pill" data-i18n="beta_pill">무료 베타</span> <span data-i18n="hero_note">사진·짧은 영상·한 줄이 이 휴대폰 안에만 저장돼요</span></p>
   </div>
 
   <div class="top-grid">
     <!-- 아이 이름표 -->
-    <button type="button" class="patch" id="patch" aria-label="아이 정보 고치기">
+    <button type="button" class="patch" id="patch" aria-label="아이 정보 고치기" data-i18n-aria="patch_aria">
       <div class="patch-row">
         <span class="face" aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none">
@@ -933,23 +974,23 @@ body[data-mode="album"] .must{display:none}
     </button>
 
     <!-- 사용법 3걸음 -->
-    <section class="guide" id="guide" data-open="true" aria-label="사용법">
+    <section class="guide" id="guide" data-open="true" aria-label="사용법" data-i18n-aria="guide_aria">
       <button type="button" class="guide-head" id="guideHead" aria-expanded="true">
-        <span class="guide-title"><span class="dot3" aria-hidden="true"><i></i><i></i><i></i></span> 이렇게 쓰면 돼요</span>
-        <span class="guide-toggle">3걸음 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="guide-title"><span class="dot3" aria-hidden="true"><i></i><i></i><i></i></span> <span data-i18n="guide_title">이렇게 쓰면 돼요</span></span>
+        <span class="guide-toggle"><span data-i18n="guide_toggle">3걸음</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </button>
       <div class="steps">
         <div class="step">
           <span class="step-n" aria-hidden="true">1</span>
-          <span><span class="step-t">카드 누르기</span><span class="step-d">순간을 손가락으로 톡</span></span>
+          <span><span class="step-t" data-i18n="step1_t">카드 누르기</span><span class="step-d" data-i18n="step1_d">순간을 손가락으로 톡</span></span>
         </div>
         <div class="step">
           <span class="step-n" aria-hidden="true">2</span>
-          <span><span class="step-t">사진·영상 + 한 줄</span><span class="step-d">그날 마음을 한 줄</span></span>
+          <span><span class="step-t" data-i18n="step2_t">사진·영상 + 한 줄</span><span class="step-d" data-i18n="step2_d">그날 마음을 한 줄</span></span>
         </div>
         <div class="step">
           <span class="step-n" aria-hidden="true">3</span>
-          <span><span class="step-t">앨범 책으로 보기</span><span class="step-d">책처럼 넘기고 인쇄</span></span>
+          <span><span class="step-t" data-i18n="step3_t">앨범 책으로 보기</span><span class="step-d" data-i18n="step3_d">책처럼 넘기고 인쇄</span></span>
         </div>
       </div>
     </section>
@@ -960,30 +1001,30 @@ body[data-mode="album"] .must{display:none}
     <div class="theme-head">
       <span class="theme-title" id="themeTitle">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c4.4 0 8 3.1 8 7 0 2.6-1.9 4-3.6 4h-1.6c-.7 0-1.2.5-1.2 1.1 0 .4.2.7.4 1 .3.3.4.6.4 1 0 .9-.8 1.6-1.9 1.6-4.2 0-8.5-3.2-8.5-7.7C4 6.1 7.6 3 12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.3" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor"/><circle cx="15.8" cy="10" r="1.2" fill="currentColor"/></svg>
-        바탕 고르기
+        <span data-i18n="theme_title">바탕 고르기</span>
       </span>
-      <span class="theme-sub">우리 캐릭터로 화면·앨범 책·종이책 바탕을 바꿔 보세요</span>
+      <span class="theme-sub" data-i18n="theme_sub">우리 캐릭터로 화면·앨범 책·종이책 바탕을 바꿔 보세요</span>
     </div>
-    <div class="theme-row" id="themeRow" role="group" aria-label="바탕 테마 고르기">
+    <div class="theme-row" id="themeRow" role="group" aria-label="바탕 테마 고르기" data-i18n-aria="theme_aria">
       <button type="button" class="tchip" data-theme="linen" aria-pressed="true">
         <span class="tchip-art t-linen" aria-hidden="true"></span>
-        <span class="tchip-name">리넨</span>
+        <span class="tchip-name" data-i18n="theme_linen">리넨</span>
       </button>
       <button type="button" class="tchip" data-theme="luna" aria-pressed="false">
         <span class="tchip-art" style="background:#FFEEDD" aria-hidden="true"><img src="assets/themes/luna.webp" alt=""></span>
-        <span class="tchip-name">루나멍</span>
+        <span class="tchip-name" data-i18n="theme_luna">루나멍</span>
       </button>
       <button type="button" class="tchip" data-theme="hug" aria-pressed="false">
         <span class="tchip-art" style="background:#E1F1EA" aria-hidden="true"><img src="assets/themes/hug.webp" alt=""></span>
-        <span class="tchip-name">허그</span>
+        <span class="tchip-name" data-i18n="theme_hug">허그</span>
       </button>
       <button type="button" class="tchip" data-theme="horumi" aria-pressed="false">
         <span class="tchip-art multi multi3" style="background:#EEE7F8" aria-hidden="true"><img src="assets/themes/horumi_hodam.webp" alt=""><img src="assets/themes/horumi_guseul.webp" alt=""><img src="assets/themes/horumi_byeori.webp" alt=""></span>
-        <span class="tchip-name">호루미</span>
+        <span class="tchip-name" data-i18n="theme_horumi">호루미</span>
       </button>
       <button type="button" class="tchip" data-theme="stella_nova" aria-pressed="false">
         <span class="tchip-art multi multi2" style="background:#FBEFCF" aria-hidden="true"><img src="assets/themes/stella.webp" alt=""><img src="assets/themes/nova.webp" alt=""></span>
-        <span class="tchip-name">스텔라·노바</span>
+        <span class="tchip-name" data-i18n="theme_stella">스텔라·노바</span>
       </button>
     </div>
   </section>
@@ -995,7 +1036,7 @@ body[data-mode="album"] .must{display:none}
         <span class="mr-ico" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.6v5.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg>
         </span>
-        꼭 읽어 보세요 · 사진·영상 보관 안내
+        <span data-i18n="must_title">꼭 읽어 보세요 · 사진·영상 보관 안내</span>
       </span>
       <span class="must-toggle"><span id="mustToggleLabel">접기</span>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1004,11 +1045,11 @@ body[data-mode="album"] .must{display:none}
     <div class="must-body" id="mustBody">
       <ul class="must-list">
         <li><span class="must-num" aria-hidden="true">1</span>
-          <span><b>어디에 저장되나요?</b> 모든 사진·글·짧은 영상은 서버가 아니라 <b>이 휴대폰 안에만</b> 안전하게 저장돼요. 로그인도 필요 없고, 광고나 다른 사람에게 보내지지 않아요.</span></li>
+          <span data-i18n-html="must1"><b>어디에 저장되나요?</b> 모든 사진·글·짧은 영상은 서버가 아니라 <b>이 휴대폰 안에만</b> 안전하게 저장돼요. 로그인도 필요 없고, 광고나 다른 사람에게 보내지지 않아요.</span></li>
         <li><span class="must-num" aria-hidden="true">2</span>
-          <span><b>짧은 영상은 이렇게 보여요</b> 10~30초 짧은 영상(25MB 이하 권장)은 새로고침해도 그대로 남아 있어요. 앨범 책과 인쇄에서는 대표 장면 1장과 <b>▶ 영상</b> 표시로 예쁘게 보이고, 웹 앨범에서는 누르면 바로 재생돼요.</span></li>
+          <span data-i18n-html="must2"><b>짧은 영상은 이렇게 보여요</b> 10~30초 짧은 영상(25MB 이하 권장)은 새로고침해도 그대로 남아 있어요. 앨범 책과 인쇄에서는 대표 장면 1장과 <b>▶ 영상</b> 표시로 예쁘게 보이고, 웹 앨범에서는 누르면 바로 재생돼요.</span></li>
         <li><span class="must-num" aria-hidden="true">3</span>
-          <span><b>폰을 바꿀 때 · 기록을 정리할 때</b> 꼭 <b>「전체 백업 저장(사진·글·영상 포함)」</b>을 눌러 파일로 보관해 두고, 새 폰에서 <b>「백업 파일에서 불러오기」</b>를 누르면 그대로 복원돼요. 영상 없이 가볍게 옮기고 싶을 땐 <b>「가벼운 백업(사진·글만)」</b>을 고르세요.</span></li>
+          <span data-i18n-html="must3"><b>폰을 바꿀 때 · 기록을 정리할 때</b> 꼭 <b>「전체 백업 저장(사진·글·영상 포함)」</b>을 눌러 파일로 보관해 두고, 새 폰에서 <b>「백업 파일에서 불러오기」</b>를 누르면 그대로 복원돼요. 영상 없이 가볍게 옮기고 싶을 땐 <b>「가벼운 백업(사진·글만)」</b>을 고르세요.</span></li>
       </ul>
     </div>
   </section>
@@ -1027,19 +1068,19 @@ body[data-mode="album"] .must{display:none}
     <div class="album-cover" id="albumCover"></div>
     <div class="pages" id="pages"></div>
     <div class="album-actions">
-      <p class="album-tip" id="albumTip" hidden>▶ 영상 카드를 누르면 재생돼요 · 인쇄에는 대표 장면 1장이 들어가요</p>
+      <p class="album-tip" id="albumTip" hidden data-i18n="album_tip">▶ 영상 카드를 누르면 재생돼요 · 인쇄에는 대표 장면 1장이 들어가요</p>
       <button type="button" class="btn-print" id="printBtn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V4h10v4M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6" rx="1.2" stroke="currentColor" stroke-width="1.7"/></svg>
-        종이 책처럼 인쇄하기
+        <span data-i18n="print_btn">종이 책처럼 인쇄하기</span>
       </button>
-      <p class="prompt-line">아이 졸업식이나 스무 살에 <b>진짜 책</b>으로 선물하고 싶다면<br>
-        <a href="https://youtube.com/shorts/WuGXYoOhSLQ" target="_blank" rel="noopener noreferrer">「유튜브 댓글」로 알려 주세요</a>
+      <p class="prompt-line"><span data-i18n-html="album_prompt_1">아이 졸업식이나 스무 살에 <b>진짜 책</b>으로 선물하고 싶다면</span><br>
+        <a href="https://youtube.com/shorts/WuGXYoOhSLQ" target="_blank" rel="noopener noreferrer" data-i18n="album_prompt_link">「유튜브 댓글」로 알려 주세요</a>
       </p>
     </div>
   </section>
 
   <!-- 백업 권장 알림 띠 (부드럽게, 이번 세션은 닫기 가능) -->
-  <section class="backup-nudge" id="backupNudge" aria-label="백업 안내" hidden>
+  <section class="backup-nudge" id="backupNudge" aria-label="백업 안내" data-i18n-aria="nudge_aria" hidden>
     <div class="nudge-row">
       <span class="nudge-ico" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-2.9 8.4-7 10-4.1-1.6-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8.5v4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.8" r="1.15" fill="currentColor"/></svg>
@@ -1051,7 +1092,7 @@ body[data-mode="album"] .must{display:none}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span id="nudgeBackupLabel">전체 백업 저장</span>
           </button>
-          <button type="button" class="nudge-later" id="nudgeDismissBtn" aria-label="이번에는 닫기">× 나중에</button>
+          <button type="button" class="nudge-later" id="nudgeDismissBtn" aria-label="이번에는 닫기" data-i18n-aria="nudge_later_aria">× <span data-i18n="nudge_later">나중에</span></button>
         </div>
       </div>
     </div>
@@ -1064,24 +1105,24 @@ body[data-mode="album"] .must{display:none}
         <span class="keep-ico" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-2.9 8.4-7 10-4.1-1.6-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        내 기록 지키기
+        <span data-i18n="keep_title">내 기록 지키기</span>
       </span>
-      <span class="keep-toggle">백업 · 불러오기
+      <span class="keep-toggle"><span data-i18n="keep_toggle">백업 · 불러오기</span>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
     </button>
     <p class="keep-last" id="keepLast">아직 백업 전이에요 · 소중한 기록을 파일로 한 번 저장해 두세요</p>
     <div class="keep-body" id="keepBody" hidden>
-      <div class="keep-disclaimer" id="keepDisclaimer" role="note" aria-label="꼭 읽어 주세요 백업 안내">
+      <div class="keep-disclaimer" id="keepDisclaimer" role="note" aria-label="꼭 읽어 주세요 백업 안내" data-i18n-aria="kd_aria">
         <p class="kd-title">
           <span class="kd-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3.5l8.5 15h-17l8.5-15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.6v4.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.15" fill="currentColor"/></svg></span>
-          꼭 읽어 주세요 · 백업 안내
+          <span data-i18n="kd_title">꼭 읽어 주세요 · 백업 안내</span>
         </p>
-        <p>이 다이어리의 모든 사진·영상·글은 <b>사용하시는 기기 브라우저에만 저장</b>되며, 운영자(루나멍 스튜디오) 서버에는 저장되지 않습니다.</p>
-        <p class="kd-warn"><b>브라우저 데이터 삭제, 기기 변경·분실, 프로그램·기기 오류 등으로 기록이 지워진 경우 복구하거나 책임지기 어렵습니다.</b></p>
-        <p>소중한 기록이 사라지지 않도록 <b>주기적으로 아래 「전체 백업 저장」으로 파일을 내려받아 카카오톡 나에게 보내기·구글 드라이브·클라우드 등에 꼭 따로 보관</b>해 주세요. 종이책 PDF 저장도 함께 추천드려요!</p>
+        <p data-i18n-html="kd_p1">이 다이어리의 모든 사진·영상·글은 <b>사용하시는 기기 브라우저에만 저장</b>되며, 운영자(루나멍 스튜디오) 서버에는 저장되지 않습니다.</p>
+        <p class="kd-warn" data-i18n-html="kd_warn"><b>브라우저 데이터 삭제, 기기 변경·분실, 프로그램·기기 오류 등으로 기록이 지워진 경우 복구하거나 책임지기 어렵습니다.</b></p>
+        <p data-i18n-html="kd_p3">소중한 기록이 사라지지 않도록 <b>주기적으로 아래 「전체 백업 저장」으로 파일을 내려받아 카카오톡 나에게 보내기·구글 드라이브·클라우드 등에 꼭 따로 보관</b>해 주세요. 종이책 PDF 저장도 함께 추천드려요!</p>
       </div>
-      <p class="keep-note first">사진·글·짧은 영상은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 백업 파일을 저장해 두세요.</p>
+      <p class="keep-note first" data-i18n-html="keep_note_first">사진·글·짧은 영상은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 백업 파일을 저장해 두세요.</p>
       <div class="keep-actions">
         <button type="button" class="keep-btn keep-btn--primary" id="backupFullBtn" hidden>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1093,8 +1134,8 @@ body[data-mode="album"] .must{display:none}
         </button>
         <label class="keep-btn keep-btn--ghost" for="backupInput">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V5m0 0L8 9m4-4l4 4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          백업 파일에서 불러오기
-          <input type="file" id="backupInput" accept=".json,application/json" aria-label="백업 파일(.json) 고르기">
+          <span data-i18n="restore_btn_label">백업 파일에서 불러오기</span>
+          <input type="file" id="backupInput" accept=".json,application/json" aria-label="백업 파일(.json) 고르기" data-i18n-aria="backup_input_aria">
         </label>
       </div>
       <p class="keep-hint" id="keepHint">백업 파일(.json) 하나에 아이 정보·사진·글이 모두 담겨요. 지금 폰에 있는 다른 기록은 그대로 남고, 같은 순간은 백업 파일 내용으로 바뀌어요.</p>
@@ -1102,10 +1143,10 @@ body[data-mode="album"] .must{display:none}
       <p class="keep-status" id="backupStatus" role="status" aria-live="polite"></p>
       <div class="keep-confirm" id="restoreConfirm" hidden>
         <p class="keep-confirm-t" id="restoreSummary"></p>
-        <p class="keep-confirm-d">지금 이 폰에 있는 다른 기록은 그대로 남아요. 「불러오기」를 누르면 같은 순간은 백업 파일 내용으로 바뀌어요.</p>
+        <p class="keep-confirm-d" data-i18n-html="restore_confirm_d">지금 이 폰에 있는 다른 기록은 그대로 남아요. 「불러오기」를 누르면 같은 순간은 백업 파일 내용으로 바뀌어요.</p>
         <div class="confirm-row">
-          <button type="button" class="confirm-no" id="cancelRestore">그만두기</button>
-          <button type="button" class="confirm-yes" id="yesRestore">불러오기</button>
+          <button type="button" class="confirm-no" id="cancelRestore" data-i18n="cancel_restore">그만두기</button>
+          <button type="button" class="confirm-yes" id="yesRestore" data-i18n="yes_restore">불러오기</button>
         </div>
       </div>
     </div>
@@ -1117,29 +1158,29 @@ body[data-mode="album"] .must{display:none}
       <span class="v-ico" aria-hidden="true">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-5.6l-3.9 3v-3H7a2.5 2.5 0 0 1-2.5-2.5v-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9.2h7M8.5 12h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </span>
-      다음 업데이트, 함께 만들어요
+      <span data-i18n="voice_title">다음 업데이트, 함께 만들어요</span>
     </h2>
-    <p class="voice-desc">건의, 수정할 점, 추가됐으면 하는 기능이 있다면 <b>유튜브 영상 댓글</b>로 편하게 남겨 주세요.<br>
+    <p class="voice-desc" data-i18n-html="voice_desc">건의, 수정할 점, 추가됐으면 하는 기능이 있다면 <b>유튜브 영상 댓글</b>로 편하게 남겨 주세요.<br>
       하나씩 읽고 다음 업데이트에 반영해요 😊</p>
     <a class="voice-cta" href="https://youtube.com/shorts/WuGXYoOhSLQ" target="_blank" rel="noopener noreferrer">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.2l4.8 2.8-4.8 2.8V9.2Z" fill="currentColor"/></svg>
-      유튜브 댓글로 건의·아이디어 남기기
+      <span data-i18n="voice_cta">유튜브 댓글로 건의·아이디어 남기기</span>
     </a>
-    <p class="voice-like">도움이 되셨다면 구독과 좋아요도 눌러 주세요! 💛</p>
-    <p class="voice-alt"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfHmAB_UKsXDNTEg3sgzkPZmTmi1-NMTua-5xET4pYLGdq1sQ/viewform" target="_blank" rel="noopener noreferrer">비공개로 남기고 싶다면 (익명 설문)</a></p>
+    <p class="voice-like" data-i18n="voice_like">도움이 되셨다면 구독과 좋아요도 눌러 주세요! 💛</p>
+    <p class="voice-alt"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfHmAB_UKsXDNTEg3sgzkPZmTmi1-NMTua-5xET4pYLGdq1sQ/viewform" target="_blank" rel="noopener noreferrer" data-i18n="voice_alt">비공개로 남기고 싶다면 (익명 설문)</a></p>
   </section>
 
   <footer class="foot">
-    <p class="foot-lead"><span class="beta-pill">무료 베타</span> <b>우리 아이 첫 순간 다이어리</b> · 루나멍 스튜디오</p>
-    <p>사진·영상·글은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 「내 기록 지키기」에서 백업 파일을 저장해 두세요.<br>
+    <p class="foot-lead"><span class="beta-pill" data-i18n="beta_pill">무료 베타</span> <span data-i18n-html="foot_lead"><b>우리 아이 첫 순간 다이어리</b> · 루나멍 스튜디오</span></p>
+    <p data-i18n-html="foot_p1">사진·영상·글은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 「내 기록 지키기」에서 백업 파일을 저장해 두세요.<br>
     영상은 10~30초 짧은 영상(25MB까지)을 권해요. 앨범 책·인쇄에는 대표 장면 1장과 ▶ 영상 표시로 들어가요.</p>
-    <p>처음 열면 예시 기록(서윤이)이 들어 있어요. 이름표를 눌러 우리 아이로 바꿔 보세요.<br>
+    <p data-i18n-html="foot_p2">처음 열면 예시 기록(서윤이)이 들어 있어요. 이름표를 눌러 우리 아이로 바꿔 보세요.<br>
     광고·추적 스크립트 없이 무료로 만들어요.</p>
-    <p class="foot-warn"><b>기기·브라우저 오류나 삭제로 지워진 기록은 복구·책임지지 않아요.</b> 꼭 주기적으로 백업 파일을 따로 보관해 주세요.</p>
+    <p class="foot-warn" data-i18n-html="foot_warn"><b>기기·브라우저 오류나 삭제로 지워진 기록은 복구·책임지지 않아요.</b> 꼭 주기적으로 백업 파일을 따로 보관해 주세요.</p>
     <div class="foot-links">
-      <button type="button" class="foot-link" data-open-keep>내 기록 지키기</button>
-      <a class="foot-link foot-link--feedback" href="https://youtube.com/shorts/WuGXYoOhSLQ" target="_blank" rel="noopener noreferrer">💬 유튜브 댓글로 의견 남기기</a>
-      <a class="foot-link" href="../">← 무료 허브</a>
+      <button type="button" class="foot-link" data-open-keep data-i18n="foot_link_keep">내 기록 지키기</button>
+      <a class="foot-link foot-link--feedback" href="https://youtube.com/shorts/WuGXYoOhSLQ" target="_blank" rel="noopener noreferrer" data-i18n="foot_link_feedback">💬 유튜브 댓글로 의견 남기기</a>
+      <a class="foot-link" href="../" data-i18n="foot_link_hub">← 무료 허브</a>
     </div>
   </footer>
 </div>
@@ -1163,7 +1204,7 @@ body[data-mode="album"] .must{display:none}
         <h2 class="sheet-title" id="momentSheetTitle">새 순간 남기기</h2>
         <p class="sheet-sub" id="momentSheetSub">사진은 최대 4장, 짧은 영상은 1개까지 · 한 줄이면 충분해요</p>
       </div>
-      <button type="button" class="sheet-close" data-close="moment" aria-label="닫기">
+      <button type="button" class="sheet-close" data-close="moment" aria-label="닫기" data-i18n-aria="sheet_close_aria">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
     </div>
@@ -1171,21 +1212,21 @@ body[data-mode="album"] .must{display:none}
     <!-- 1. 사진(최대 4장) · 영상(1개) (가장 먼저, 크게) -->
     <div class="upload-wrap" id="uploadWrap">
       <label class="upload" id="uploadBox">
-        <input type="file" id="fileInput" accept="image/*,video/*" multiple aria-label="사진(최대 4장)이나 짧은 영상 고르기">
+        <input type="file" id="fileInput" accept="image/*,video/*" multiple aria-label="사진(최대 4장)이나 짧은 영상 고르기" data-i18n-aria="upload_input_aria">
         <span id="uploadIdle">
           <span class="upload-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2.6" y="5" width="18.8" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M17.4 8.6h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           </span>
-          <span class="upload-t">사진 · 영상 넣기</span>
-          <span class="upload-d">눌러서 휴대폰 갤러리에서 고르세요 (사진 최대 4장)</span>
+          <span class="upload-t" data-i18n="upload_t">사진 · 영상 넣기</span>
+          <span class="upload-d" data-i18n="upload_d">눌러서 휴대폰 갤러리에서 고르세요 (사진 최대 4장)</span>
         </span>
       </label>
       <div class="media-edit" id="mediaEdit" hidden>
         <div class="photo-grid-wrap">
           <div class="photo-grid" id="photoGrid"></div>
           <label class="pthumb pthumb-add" id="photoAddTile">
-            <input type="file" id="fileInputMore" accept="image/*,video/*" multiple aria-label="사진 더 추가하거나 영상 넣기">
-            <span class="pa-plus" aria-hidden="true">＋</span><span class="pa-t">사진 추가</span>
+            <input type="file" id="fileInputMore" accept="image/*,video/*" multiple aria-label="사진 더 추가하거나 영상 넣기" data-i18n-aria="photo_add_aria">
+            <span class="pa-plus" aria-hidden="true">＋</span><span class="pa-t" data-i18n="photo_add">사진 추가</span>
           </label>
         </div>
         <div class="video-slot" id="videoSlot" hidden></div>
@@ -1197,54 +1238,54 @@ body[data-mode="album"] .must{display:none}
 
     <!-- 2. 무슨 날인가요 -->
     <div class="field">
-      <label class="label" for="fTitle">무슨 날인가요?</label>
-      <input class="input" id="fTitle" type="text" placeholder="예: 처음 자전거 탄 날" autocomplete="off">
+      <label class="label" for="fTitle" data-i18n="label_title">무슨 날인가요?</label>
+      <input class="input" id="fTitle" type="text" placeholder="예: 처음 자전거 탄 날" autocomplete="off" data-i18n-ph="ph_title">
     </div>
 
     <!-- 3. 언제 -->
     <div class="field">
-      <label class="label" for="fDate">언제였나요?</label>
+      <label class="label" for="fDate" data-i18n="label_date">언제였나요?</label>
       <input class="input" id="fDate" type="date">
       <p class="date-help" id="dateHelp"></p>
     </div>
 
     <!-- 4. 어느 서랍 -->
     <div class="field">
-      <span class="label">어느 서랍에 넣을까요?</span>
-      <div class="chap-pick" id="chapPick" role="group" aria-label="서랍 고르기"></div>
+      <span class="label" data-i18n="label_chapter">어느 서랍에 넣을까요?</span>
+      <div class="chap-pick" id="chapPick" role="group" aria-label="서랍 고르기" data-i18n-aria="tabs_aria"></div>
     </div>
 
     <!-- 5. 키·몸무게(선택) -->
     <div class="field">
       <button type="button" class="more-toggle" id="growthToggle" aria-expanded="false">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        키·몸무게도 적기 <span class="opt">(선택)</span>
+        <span data-i18n-html="growth_toggle">키·몸무게도 적기 <span class="opt">(선택)</span></span>
       </button>
       <div class="row2" id="growthRow" hidden>
-        <span class="input-unit"><input class="input" id="fHeight" type="text" inputmode="decimal" placeholder="키"><span class="unit">cm</span></span>
-        <span class="input-unit"><input class="input" id="fWeight" type="text" inputmode="decimal" placeholder="몸무게"><span class="unit">kg</span></span>
+        <span class="input-unit"><input class="input" id="fHeight" type="text" inputmode="decimal" placeholder="키" data-i18n-ph="ph_height"><span class="unit">cm</span></span>
+        <span class="input-unit"><input class="input" id="fWeight" type="text" inputmode="decimal" placeholder="몸무게" data-i18n-ph="ph_weight"><span class="unit">kg</span></span>
       </div>
     </div>
 
     <!-- 6. 한 줄 마음 -->
     <div class="field">
-      <label class="label" for="fNote">그날의 마음 한 줄 <span class="opt">(안 적어도 돼요)</span></label>
-      <textarea class="input" id="fNote" rows="2" placeholder="예: 넘어져도 계속 웃었어."></textarea>
+      <label class="label" for="fNote" data-i18n-html="label_note">그날의 마음 한 줄 <span class="opt">(안 적어도 돼요)</span></label>
+      <textarea class="input" id="fNote" rows="2" placeholder="예: 넘어져도 계속 웃었어." data-i18n-ph="ph_note"></textarea>
     </div>
 
-    <button type="button" class="btn-danger" id="deleteMoment" hidden>이 기록 지우기</button>
+    <button type="button" class="btn-danger" id="deleteMoment" hidden data-i18n="delete_moment">이 기록 지우기</button>
     <div class="confirm-box" id="confirmBox">
-      <p class="confirm-t">정말 지울까요? 지운 기록은 되돌릴 수 없어요.</p>
+      <p class="confirm-t" data-i18n="confirm_delete">정말 지울까요? 지운 기록은 되돌릴 수 없어요.</p>
       <div class="confirm-row">
-        <button type="button" class="confirm-no" id="cancelDelete">그만두기</button>
-        <button type="button" class="confirm-yes" id="yesDelete">지우기</button>
+        <button type="button" class="confirm-no" id="cancelDelete" data-i18n="cancel_restore">그만두기</button>
+        <button type="button" class="confirm-yes" id="yesDelete" data-i18n="yes_delete">지우기</button>
       </div>
     </div>
 
     <div class="sheet-actions">
       <button type="button" class="btn-save" id="saveMoment">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        이 순간 저장하기
+        <span data-i18n="save_moment">이 순간 저장하기</span>
       </button>
     </div>
   </div>
@@ -1256,36 +1297,36 @@ body[data-mode="album"] .must{display:none}
     <div class="sheet-grip" aria-hidden="true"><i></i></div>
     <div class="sheet-head">
       <div>
-        <h2 class="sheet-title" id="profileSheetTitle">아이 정보</h2>
-        <p class="sheet-sub">한 번만 적어 두면 날짜마다 며칠째인지 세어 드려요</p>
+        <h2 class="sheet-title" id="profileSheetTitle" data-i18n="profile_title">아이 정보</h2>
+        <p class="sheet-sub" data-i18n="profile_sub">한 번만 적어 두면 날짜마다 며칠째인지 세어 드려요</p>
       </div>
-      <button type="button" class="sheet-close" data-close="profile" aria-label="닫기">
+      <button type="button" class="sheet-close" data-close="profile" aria-label="닫기" data-i18n-aria="sheet_close_aria">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
     </div>
     <div class="field">
-      <label class="label" for="pName">이름</label>
-      <input class="input" id="pName" type="text" placeholder="예: 서윤이" autocomplete="off">
+      <label class="label" for="pName" data-i18n="label_name">이름</label>
+      <input class="input" id="pName" type="text" placeholder="예: 서윤이" autocomplete="off" data-i18n-ph="ph_name">
     </div>
     <div class="field">
-      <label class="label" for="pNick">태명 <span class="opt">(안 적어도 돼요)</span></label>
-      <input class="input" id="pNick" type="text" placeholder="예: 반짝이" autocomplete="off">
+      <label class="label" for="pNick" data-i18n-html="label_nick">태명 <span class="opt">(안 적어도 돼요)</span></label>
+      <input class="input" id="pNick" type="text" placeholder="예: 반짝이" autocomplete="off" data-i18n-ph="ph_nick">
     </div>
     <div class="field">
-      <label class="label" for="pBirth">태어난 날</label>
+      <label class="label" for="pBirth" data-i18n="label_birth">태어난 날</label>
       <input class="input" id="pBirth" type="date">
       <p class="date-help" id="birthHelp"></p>
     </div>
     <div class="field">
-      <span class="label">태어났을 때 <span class="opt">(안 적어도 돼요)</span></span>
+      <span class="label" data-i18n-html="label_birth_growth">태어났을 때 <span class="opt">(안 적어도 돼요)</span></span>
       <div class="row2">
-        <span class="input-unit"><input class="input" id="pWeight" type="text" inputmode="decimal" placeholder="몸무게"><span class="unit">kg</span></span>
-        <span class="input-unit"><input class="input" id="pHeight" type="text" inputmode="decimal" placeholder="키"><span class="unit">cm</span></span>
+        <span class="input-unit"><input class="input" id="pWeight" type="text" inputmode="decimal" placeholder="몸무게" data-i18n-ph="ph_weight"><span class="unit">kg</span></span>
+        <span class="input-unit"><input class="input" id="pHeight" type="text" inputmode="decimal" placeholder="키" data-i18n-ph="ph_height"><span class="unit">cm</span></span>
       </div>
     </div>
     <button type="button" class="btn-save standalone" id="saveProfile">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      저장하기
+      <span data-i18n="save_profile">저장하기</span>
     </button>
   </div>
 </div>
@@ -1299,7 +1340,7 @@ body[data-mode="album"] .must{display:none}
         <h2 class="sheet-title" id="videoSheetTitle">우리 아이 영상</h2>
         <p class="sheet-sub" id="videoSheetSub">누르면 재생돼요</p>
       </div>
-      <button type="button" class="sheet-close" data-close="video" aria-label="닫기">
+      <button type="button" class="sheet-close" data-close="video" aria-label="닫기" data-i18n-aria="sheet_close_aria">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
     </div>
@@ -1328,6 +1369,7 @@ body[data-mode="album"] .must{display:none}
   var S_MUST  = 'kfm.session.must';
   var S_NUDGE = 'kfm.session.nudge';
   var K_THEME = 'kfm_theme';
+  var K_LANG  = 'kfm_lang';   /* 화면 언어(ko/en/ja/zh) — 기록과 완전히 분리된 새 키 */
   var K_LAST_AT = 'kfm_last_backup_at';
   var K_LAST_CNT = 'kfm_last_backup_count';
   var VIDEO_MAX_BYTES = 25*1024*1024;   /* 짧은 영상 한 개 권장 상한 */
@@ -1366,10 +1408,10 @@ body[data-mode="album"] .must{display:none}
   ];
 
   var SLOTS = [
-    {title:'처음 자전거 탄 날', chapter:'first',  hint:'보조바퀴를 뗀 그날'},
-    {title:'처음 빠진 앞니',   chapter:'first',  hint:'이 사이로 웃는 얼굴'},
-    {title:'첫 운동회 · 학예회', chapter:'school', hint:'응원석에서 찍은 사진'},
-    {title:'일곱 살 생일',      chapter:'grow',   hint:'해마다 같은 자리에서 한 장'}
+    {key:'bike',   chapter:'first'},
+    {key:'tooth',  chapter:'first'},
+    {key:'sports', chapter:'school'},
+    {key:'bday7',  chapter:'grow'}
   ];
 
   /* ── 작은 도구들 ── */
@@ -1377,6 +1419,141 @@ body[data-mode="album"] .must{display:none}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function chapOf(id){for(var i=0;i<CHAPTERS.length;i++){if(CHAPTERS[i].id===id)return CHAPTERS[i];}return CHAPTERS[0];}
+
+  /* ── 다국어 (ko / en / ja / zh) ──────────────────────────────────
+     · 앱이 제공하는 안내 문구만 번역한다. 사용자가 쓴 제목·메모·이름은 그대로 보존한다.
+     · 예시 기록(서윤이 샘플)만 아직 손대지 않은 경우에 한해 고른 언어로 보여 준다.
+     · 언어 선택은 기록과 완전히 분리된 키(kfm_lang)에만 저장한다. ── */
+  var I18N = {"ko":{"meta_desc":"우리 아이의 처음 순간을 사진 한 장, 짧은 영상 한 개, 한 줄로 담는 무료 다이어리(무료 베타). 사진·영상·글은 이 휴대폰 안에만 저장되고, 백업 파일로 안전하게 보관할 수 있어요.","app_title":"우리 아이 첫 순간 다이어리","brand":"루나멍 키즈 · <b>부모님 공간</b>","brand_aria":"루나멍 무료 허브로 돌아가기","langbar_aria":"국가·언어 선택","lang_switched":"한국어로 바꿨어요","view_group_aria":"보기 방식","view_timeline":"타임라인","view_album":"앨범 책","hero_sub":"처음 태어난 날부터 오늘까지, 한 장씩.","beta_pill":"무료 베타","hero_note":"사진·짧은 영상·한 줄이 이 휴대폰 안에만 저장돼요","guide_aria":"사용법","guide_title":"이렇게 쓰면 돼요","guide_toggle":"3걸음","step1_t":"카드 누르기","step1_d":"순간을 손가락으로 톡","step2_t":"사진·영상 + 한 줄","step2_d":"그날 마음을 한 줄","step3_t":"앨범 책으로 보기","step3_d":"책처럼 넘기고 인쇄","theme_title":"바탕 고르기","theme_sub":"우리 캐릭터로 화면·앨범 책·종이책 바탕을 바꿔 보세요","theme_aria":"바탕 테마 고르기","theme_linen":"리넨","theme_luna":"루나멍","theme_hug":"허그","theme_horumi":"호루미","theme_stella":"스텔라·노바","theme_name_linen":"기본 리넨","theme_name_luna":"루나멍","theme_name_hug":"허그","theme_name_horumi":"호루미 친구들","theme_name_stella_nova":"스텔라달·노바구리","theme_switched":"{name} 바탕으로 바꿨어요","must_title":"꼭 읽어 보세요 · 사진·영상 보관 안내","must_toggle_close":"접기","must_toggle_open":"펼쳐 보기","must1":"<b>어디에 저장되나요?</b> 모든 사진·글·짧은 영상은 서버가 아니라 <b>이 휴대폰 안에만</b> 안전하게 저장돼요. 로그인도 필요 없고, 광고나 다른 사람에게 보내지지 않아요.","must2":"<b>짧은 영상은 이렇게 보여요</b> 10~30초 짧은 영상(25MB 이하 권장)은 새로고침해도 그대로 남아 있어요. 앨범 책과 인쇄에서는 대표 장면 1장과 <b>▶ 영상</b> 표시로 예쁘게 보이고, 웹 앨범에서는 누르면 바로 재생돼요.","must3":"<b>폰을 바꿀 때 · 기록을 정리할 때</b> 꼭 <b>「전체 백업 저장(사진·글·영상 포함)」</b>을 눌러 파일로 보관해 두고, 새 폰에서 <b>「백업 파일에서 불러오기」</b>를 누르면 그대로 복원돼요. 영상 없이 가볍게 옮기고 싶을 땐 <b>「가벼운 백업(사진·글만)」</b>을 고르세요.","chap_birth_label":"탄생·돌","chap_birth_full":"태어난 날 · 100일/돌","chap_first_label":"첫 순간들","chap_first_full":"처음 해낸 순간","chap_school_label":"등원·입학","chap_school_full":"유치원 · 초등 입학","chap_grow_label":"자라는 날","chap_grow_full":"해마다 자라는 날","chap_note_label":"가족 노트","chap_note_full":"우리 가족 노트","tab_all":"전체","tabs_aria":"서랍 고르기","edit_btn":"✎ 고치기","patch_aria":"아이 정보 고치기","our_child":"우리 아이","kid_nick":"태명 {nick}","born_on":"{date} 태어남","chip_age":"만 {n}살","chip_days":"{name}와 {n}일","today_line":"{name}와 함께한 지 <b>{days}일</b>","today_line_nodays":"{name}와 함께한 지 <b>—</b>","day_plus":"D+{n}","badge_video":"▶ 영상","badge_video_15":"15초 영상","badge_voice_12":"목소리 12초","badge_photo_n":"사진 {n}장","badge_photo":"사진","art_footprints":"아기 발도장 그림","art_cake":"백일 케이크 그림","art_shoes":"아기 운동화와 발자국 그림","art_words":"첫 마디 말풍선 그림","art_words_main":"엄마, 아빠","art_words_sub":"(그날 처음)","art_backpack":"어린이집 가방 그림","art_backpack_name":"서윤","art_gate":"초등학교 교문과 벚꽃 그림","art_gate_text":"입학식","art_video_alt":"저장된 영상","art_video_text":"영상이 저장돼 있어요","art_empty_alt":"아직 사진이 없어요","art_empty_text":"사진을 넣어 보세요","alt_title_photo":"{title} 사진","alt_photo_n":"{title} 사진 {n}","alt_video_thumb":"{title} 영상 첫 장면","foot_edit":"눌러서 고치기","foot_edit_photo":"눌러서 고치기 · 사진도 넣을 수 있어요","foot_add":"＋ 사진·영상 넣기 · 눌러서 기록","aria_edit_moment":"{title} — 눌러서 고치기","slot_hint_tap":"눌러서 기록하기","slot_bike_t":"처음 자전거 탄 날","slot_bike_h":"보조바퀴를 뗀 그날","slot_tooth_t":"처음 빠진 앞니","slot_tooth_h":"이 사이로 웃는 얼굴","slot_sports_t":"첫 운동회 · 학예회","slot_sports_h":"응원석에서 찍은 사진","slot_bday7_t":"일곱 살 생일","slot_bday7_h":"해마다 같은 자리에서 한 장","empty_note_t":"여기는 우리 가족 노트예요","empty_note_d":"가족에게 남기고 싶은 말을<br>한 장씩 담아 보세요.","empty_t":"여기는 아직 비어 있어요","empty_d":"아래 <b>＋ 눌러서 기록하기</b>를 누르면<br>사진 한 장과 한 줄로 채울 수 있어요.","book_teaser_t":"한 권의 책으로 넘겨 보기","book_teaser_d":"지금까지 담은 {n}개의 순간","cover_kicker":"우리 아이의 첫 순간들","cover_title":"작고 반짝이던 날들을<br>한 권에 담았어요","cover_nick":"태명 <b>{nick}</b>","cover_days":"함께한 지 {n}일","cover_count":"{n}개의 순간 · {m}개의 서랍","kid_label":"{name}의 첫 순간","page_drawer_first":"첫 순간","page_empty":"아직 담긴 순간이 없어요.<br>타임라인에서 첫 기록을 남겨 보세요.","album_tip":"▶ 영상 카드를 누르면 재생돼요 · 인쇄에는 대표 장면 1장이 들어가요","print_btn":"종이 책처럼 인쇄하기","album_prompt_1":"아이 졸업식이나 스무 살에 <b>진짜 책</b>으로 선물하고 싶다면","album_prompt_link":"「유튜브 댓글」로 알려 주세요","nudge_aria":"백업 안내","nudge_text_default":"소중한 기록을 파일로 한 번 보관해 둘까요?","nudge_added":"새 순간 {n}개가 추가됐어요 · 안전하게 백업 파일로 한 번 보관해 둘까요?","nudge_days":"마지막 백업에서 {n}일이 지났어요 · 그동안의 기록을 파일로 한 번 보관해 둘까요?","nudge_never":"아직 백업 전이에요 · 소중한 기록을 파일로 한 번 보관해 둘까요?","nudge_btn":"전체 백업 저장","nudge_later":"나중에","nudge_later_aria":"이번에는 닫기","keep_title":"내 기록 지키기","keep_toggle":"백업 · 불러오기","keep_last_none":"아직 백업 전이에요 · 소중한 기록을 파일로 한 번 저장해 두세요","keep_last_at":"마지막 백업: <b>{date}</b>","keep_last_at_cnt":" (순간 {n}개)","kd_title":"꼭 읽어 주세요 · 백업 안내","kd_aria":"꼭 읽어 주세요 백업 안내","kd_p1":"이 다이어리의 모든 사진·영상·글은 <b>사용하시는 기기 브라우저에만 저장</b>되며, 운영자(루나멍 스튜디오) 서버에는 저장되지 않습니다.","kd_warn":"<b>브라우저 데이터 삭제, 기기 변경·분실, 프로그램·기기 오류 등으로 기록이 지워진 경우 복구하거나 책임지기 어렵습니다.</b>","kd_p3":"소중한 기록이 사라지지 않도록 <b>주기적으로 아래 「전체 백업 저장」으로 파일을 내려받아 카카오톡 나에게 보내기·구글 드라이브·클라우드 등에 꼭 따로 보관</b>해 주세요. 종이책 PDF 저장도 함께 추천드려요!","keep_note_first":"사진·글·짧은 영상은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 백업 파일을 저장해 두세요.","backup_full_btn":"영상까지 전부 백업 저장","backup_light_btn":"가벼운 백업 (사진·글만)","backup_light_btn_only":"내 기록 백업 파일 저장","paren_about":" (약 {size})","keep_hint_videos":"「영상까지 전부 백업」은 사진·글·짧은 영상이 모두 한 파일에 담겨요. 「가벼운 백업」은 영상이 빠지고 영상 자리에는 첫 장면 사진만 남아요. 지금 폰에 있는 다른 기록은 그대로 남고, 같은 순간은 백업 파일 내용으로 바뀌어요.","keep_hint_light":"백업 파일(.json) 하나에 아이 정보·사진·글이 모두 담겨요. 지금 폰에 있는 다른 기록은 그대로 남고, 같은 순간은 백업 파일 내용으로 바뀌어요.","restore_btn_label":"백업 파일에서 불러오기","backup_input_aria":"백업 파일(.json) 고르기","restore_confirm_d":"지금 이 폰에 있는 다른 기록은 그대로 남아요. 「불러오기」를 누르면 같은 순간은 백업 파일 내용으로 바뀌어요.","cancel_restore":"그만두기","yes_restore":"불러오기","voice_title":"다음 업데이트, 함께 만들어요","voice_desc":"건의, 수정할 점, 추가됐으면 하는 기능이 있다면 <b>유튜브 영상 댓글</b>로 편하게 남겨 주세요.<br>하나씩 읽고 다음 업데이트에 반영해요 😊","voice_cta":"유튜브 댓글로 건의·아이디어 남기기","voice_like":"도움이 되셨다면 구독과 좋아요도 눌러 주세요! 💛","voice_alt":"비공개로 남기고 싶다면 (익명 설문)","foot_lead":"<b>우리 아이 첫 순간 다이어리</b> · 루나멍 스튜디오","foot_p1":"사진·영상·글은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 「내 기록 지키기」에서 백업 파일을 저장해 두세요.<br>영상은 10~30초 짧은 영상(25MB까지)을 권해요. 앨범 책·인쇄에는 대표 장면 1장과 ▶ 영상 표시로 들어가요.","foot_p2":"처음 열면 예시 기록(서윤이)이 들어 있어요. 이름표를 눌러 우리 아이로 바꿔 보세요.<br>광고·추적 스크립트 없이 무료로 만들어요.","foot_warn":"<b>기기·브라우저 오류나 삭제로 지워진 기록은 복구·책임지지 않아요.</b> 꼭 주기적으로 백업 파일을 따로 보관해 주세요.","foot_link_keep":"내 기록 지키기","foot_link_feedback":"💬 유튜브 댓글로 의견 남기기","foot_link_hub":"← 무료 허브","add_new":"새 순간 기록하기","print_like_book":"종이 책처럼 인쇄하기","sheet_new_title":"새 순간 남기기","sheet_edit_title":"이 순간 고치기","sheet_new_sub":"사진은 최대 4장, 짧은 영상은 1개까지 · 한 줄이면 충분해요","sheet_edit_sample_sub":"예시로 채워 둔 기록이에요 · 사진·영상을 넣어 우리 아이 기록으로 바꿔 보세요","sheet_edit_sub":"적어 둔 내용을 편하게 바꿔 보세요","sheet_close_aria":"닫기","upload_t":"사진 · 영상 넣기","upload_d":"눌러서 휴대폰 갤러리에서 고르세요 (사진 최대 4장)","upload_input_aria":"사진(최대 4장)이나 짧은 영상 고르기","photo_add":"사진 추가","photo_add_aria":"사진 더 추가하거나 영상 넣기","media_count":"지금 {n} / 4장","media_count_video":" · 영상 1개","upload_tip":"사진은 최대 4장, 짧은 영상은 1개까지 함께 담을 수 있어요 · 영상 대표 장면이 앨범 책에 들어가요","label_title":"무슨 날인가요?","ph_title":"예: 처음 자전거 탄 날","label_date":"언제였나요?","label_chapter":"어느 서랍에 넣을까요?","growth_toggle":"키·몸무게도 적기 <span class=\"opt\">(선택)</span>","ph_height":"키","ph_weight":"몸무게","label_note":"그날의 마음 한 줄 <span class=\"opt\">(안 적어도 돼요)</span>","ph_note":"예: 넘어져도 계속 웃었어.","delete_moment":"이 기록 지우기","confirm_delete":"정말 지울까요? 지운 기록은 되돌릴 수 없어요.","yes_delete":"지우기","save_moment":"이 순간 저장하기","profile_title":"아이 정보","profile_sub":"한 번만 적어 두면 날짜마다 며칠째인지 세어 드려요","label_name":"이름","ph_name":"예: 서윤이","label_nick":"태명 <span class=\"opt\">(안 적어도 돼요)</span>","ph_nick":"예: 반짝이","label_birth":"태어난 날","label_birth_growth":"태어났을 때 <span class=\"opt\">(안 적어도 돼요)</span>","save_profile":"저장하기","video_default_title":"우리 아이 영상","short_video":"짧은 영상","video_hint":"영상은 이 휴대폰에만 보관돼요 · 앨범 인쇄에는 대표 장면 1장이 들어가요","video_loading":"영상을 불러오는 중이에요…","video_missing":"이 영상 파일을 이 휴대폰에서 찾지 못했어요.<br>「내 기록 지키기」의 전체 백업 파일에 영상이 들어 있다면 불러오기로 다시 볼 수 있어요.","video_browser_err":"이 브라우저에서는 영상을 불러올 수 없어요. 잠시 뒤 다시 눌러 주세요.","video_play_aria":"{title} 영상 재생","alt_photo_preview":"사진 {n} 미리보기","aria_remove_photo":"사진 {n} 빼기","video_loading_short":"영상을 여는 중이에요…","video_thumb_fail":"영상 첫 장면을 불러오지 못했어요","alt_video_first":"영상 첫 장면","remove_video":"× 영상 빼기","aria_remove_video":"영상 빼기","video_missing_note":"이 순간의 영상 파일을 이 휴대폰에서 찾지 못했어요. 새 영상을 넣거나, 전체 백업 파일에서 불러오면 다시 볼 수 있어요.","video_name":"영상","toast_photo_fail":"열 수 없는 사진 {n}장은 빼고 담았어요","toast_only_media":"사진이나 짧은 영상만 넣을 수 있어요","toast_one_video":"영상은 한 순간에 1개까지 담을 수 있어요","toast_max_photos":"사진은 한 순간에 최대 4장까지 담을 수 있어요","video_too_big_note":"이 영상은 {size}라서 25MB를 넘어요. 휴대폰에서 10~30초로 잘라서 넣어 주세요. 한 영상은 25MB까지 넣을 수 있어요.","toast_video_25":"영상은 25MB까지 넣을 수 있어요","video_nosave_note":"이 화면에서는 영상을 저장할 수 없어요(브라우저 보안 설정이나 앱 안 미리보기 화면일 수 있어요). 사파리·크롬 같은 브라우저에서 열거나, 사진으로 넣어 주세요.","toast_video_nosave":"이 화면에서는 영상을 저장할 수 없어요","video_long_note":"영상이 {sec}초로 조금 길어요. 10~30초 정도 짧은 영상이 보기와 보관에 좋아요. 그래도 저장할 수 있어요.","video_ready_note":"영상 저장 준비가 됐어요. 「이 순간 저장하기」를 누르면 이 휴대폰에 보관돼요.","video_nothumb_note":"첫 장면 그림은 만들지 못했어요. 영상은 그대로 저장돼요.","video_space_note":"이 휴대폰 저장 공간이 넉넉하지 않아요(남은 공간 약 {size}). 공간을 조금 비운 뒤 저장하거나 더 짧은 영상으로 바꿔 주세요.","toast_video_ready":"영상 준비 완료 · 「저장」을 누르면 보관돼요","video_open_err":"이 영상은 열 수 없어요. 다른 영상(MP4 등)을 골라 주세요.","toast_video_open_err":"이 영상은 열 수 없어요","date_help":"<b>{date}</b> {wd}요일","today_tag":" · 오늘","toast_saved_video":"저장했어요 · 영상은 이 휴대폰에 보관돼요","toast_saved_photos":"저장했어요 · 사진 {n}장을 담았어요","toast_saved":"저장했어요","toast_need_title":"무슨 날인지 한 줄만 적어 주세요","toast_video_loading":"영상을 여는 중이에요. 잠시만 기다려 주세요","toast_quota_photos":"사진이 많아 저장 공간이 꽉 찼어요. 사진 하나를 지우거나 작은 사진으로 바꿔 주세요.","err_video_quota":"휴대폰 저장 공간이 가득 차서 영상을 저장하지 못했어요. 사진이나 영상을 줄이거나, 「가벼운 백업」으로 남겨 주세요.","err_video_save":"영상을 저장하지 못했어요. 시크릿(비공개) 모드이거나 앱 안 미리보기 화면이면 저장이 막힐 수 있어요. 일반 브라우저에서 다시 열어 보거나 사진으로 넣어 주세요.","toast_quota":"저장 공간이 부족해요","toast_video_save_fail":"영상을 저장하지 못했어요","toast_deleted":"지웠어요","toast_need_name":"아이 이름을 적어 주세요","toast_profile_fail":"저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.","toast_profile_saved":"아이 정보를 저장했어요","toast_print_blocked":"이 화면에서는 인쇄가 바로 열리지 않아요 · 아래 \"책으로 만드는 방법\"을 눌러 주세요","bk_light_done":"백업 파일을 저장했어요 · 순간 {n}개 · 사진 {p}장","bk_light_video_tail":" · 영상 {v}개는 첫 장면 사진으로 남아요","bk_size_tail":" · 약 {size}","bk_light_fail":"백업 파일을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.","toast_backup_saved":"백업 파일을 저장했어요","bk_full_prep":"영상을 준비하고 있어요… 파일이 커서 잠시 걸릴 수 있어요.","bk_full_prep_n":"영상을 준비하고 있어요… ({i}/{n})","bk_full_done":"전체 백업 파일을 저장했어요 · 순간 {n}개 · 사진 {p}장 · 영상 {v}개 · 약 {size}","bk_full_missed":" · 영상 파일 {n}개는 찾지 못해 빼고 저장했어요","toast_full_backup_saved":"전체 백업 파일을 저장했어요","bk_full_fail":"전체 백업 파일을 만들지 못했어요. 파일이 너무 크면 영상을 줄이거나 「가벼운 백업」을 눌러 주세요.","bk_filename_light":"우리-아이-첫-순간-다이어리-백업-{date}.json","bk_filename_full":"우리-아이-첫-순간-다이어리-전체백업-{date}.json","bk_restoring":"불러오는 중이에요… 잠시만 기다려 주세요.","bk_restored_base":"불러왔어요 · 새 기록 {n}개","bk_restored_updated":" · 바뀐 기록 {n}개","bk_restored_videos":" · 영상 {n}개","bk_restored_converted":" · 영상 {n}개는 첫 장면 사진으로 불러왔어요","bk_restored_skipped":" · 읽을 수 없어 건너뛴 항목 {n}개","bk_restored_failed":" · 저장 공간이 부족해 {n}개는 저장하지 못했어요","bk_restored_newer":" (더 새로운 버전에서 만든 백업이라 아는 내용만 불러왔어요)","toast_restored_partial":"일부만 불러왔어요","toast_restored":"백업 파일에서 불러왔어요","bk_restore_fail":"백업 파일을 불러오지 못했어요. 파일이 너무 크거나 형식이 달라요. 잠시 뒤 다시 눌러 주세요.","toast_restore_fail":"불러오지 못했어요","bk_too_big":"백업 파일이 너무 커요(150MB 넘음). 영상을 줄이거나 「가벼운 백업」으로 나눠 보관해 주세요.","bk_reading":"백업 파일을 읽는 중이에요… 파일이 커서 잠시 걸릴 수 있어요.","bk_bad_json":"이 파일은 백업 파일을 읽을 수 없어요. 「내 기록 백업 파일 저장」으로 만든 .json 파일을 골라 주세요.","bk_not_backup":"이 파일은 우리 아이 다이어리 백업 파일이 아니에요.","bk_saved_when":"{date} 저장","bk_summary_base":"백업 파일을 찾았어요 · 「{name}」의 순간 {n}개(사진 {p}장{vt}){when}","bk_summary_vt_meta":" · 영상 {n}개","bk_summary_vt_meta_nofile":" — 첫 장면 사진으로 불러와요","bk_summary_vt_file":" · 영상 {n}개","bk_here_now":"지금 이 폰에는 순간 {n}개가 있어요. 아래 「불러오기」를 누르면 합쳐요.","bk_read_fail":"파일을 읽지 못했어요. 다시 한 번 골라 주세요.","bk_restore_cancel":"불러오기를 그만뒀어요.","keep_space_line":"지금 이 휴대폰에 보관 중 · 순간 {n}개 · 사진 {p}장 · 영상 {v}개{vsize}","keep_space_vsize":"(약 {size})","keep_space_browser":" · 이 브라우저가 쓰는 공간 약 {used} (남은 공간 약 {remain})","sample_child_name":"서윤이","sample_child_nick":"반짝이","sample_s1_title":"처음 태어난 날","sample_s1_note":"세상에 와줘서 고마워, 반짝이야. 네 작은 손가락이 내 엄지를 꼭 잡았을 때, 시간이 멈춘 것 같았어.","sample_s1_growth":"3.2kg · 51cm","sample_s2_title":"100일의 기적","sample_s2_note":"백일 동안 밤새 젖병 데우고 네 숨소리 확인하던 시간이 하나도 아깝지 않았어. 오늘 네가 웃어줘서 다 잊었어.","sample_s3_title":"처음 혼자 걸었던 날","sample_s3_note":"네 발로 세 걸음. 넘어질까 봐 두 손이 다 뻗어 있었는데, 네가 먼저 웃었어. 그날 우리 집은 작은 축제였어.","sample_s4_title":"처음 \"엄마, 아빠\" 부른 날","sample_s4_note":"처음엔 \"엄마\"였는데, 그다음엔 \"아빠도!\"라고 했어. 그 한 마디에 아빠가 화장실에서 조용히 울었어.","sample_s5_title":"어린이집 · 유치원 첫 등원","sample_s5_note":"이름표 달고 문 앞에 서 있는 네가 너무 작아 보여서, 두 번이나 다시 안아줬어. 발끝까지 힘을 주고 있었어.","sample_s6_title":"초등학교 첫 입학식","sample_s6_note":"책가방이 네 몸의 절반만 해. 교문으로 들어가는 뒷모습을 오래 보려고 차마 먼저 돌아서지 못했어.","sample_s6_growth":"키 122cm"},"en":{"meta_desc":"A free diary (free beta) for your child's first moments — one photo, a short video, and a line. Photos, videos, and notes stay only on this phone, and you can keep them safe with a backup file.","app_title":"My Child's First Moments Diary","brand":"LunaMung Kids · <b>Parents' Corner</b>","brand_aria":"Back to the LunaMung free hub","langbar_aria":"Choose country · language","lang_switched":"Switched to English","view_group_aria":"View mode","view_timeline":"Timeline","view_album":"Album Book","hero_sub":"From the very first day to today, one page at a time.","beta_pill":"Free Beta","hero_note":"Photos, short videos, and one line stay only on this phone","guide_aria":"How to use","guide_title":"Here's how to use it","guide_toggle":"3 steps","step1_t":"Tap a card","step1_d":"Tap the moment with your finger","step2_t":"Photo · video + one line","step2_d":"One line about how that day felt","step3_t":"See it as an album","step3_d":"Flip like a book and print","theme_title":"Choose a background","theme_sub":"Change the screen, album book, and printed book with our characters","theme_aria":"Choose a background theme","theme_linen":"Linen","theme_luna":"LunaMung","theme_hug":"Hug","theme_horumi":"Horumi","theme_stella":"Stella·Nova","theme_name_linen":"Classic Linen","theme_name_luna":"LunaMung","theme_name_hug":"Hug","theme_name_horumi":"Horumi Friends","theme_name_stella_nova":"Stella & Nova","theme_switched":"Background changed to {name}","must_title":"Please read · Where photos & videos are kept","must_toggle_close":"Close","must_toggle_open":"Open","must1":"<b>Where is it saved?</b> All photos, notes, and short videos are saved safely <b>only on this phone</b>, not on a server. No login needed, and nothing is sent to ads or anyone else.","must2":"<b>How short videos work</b> Short clips of 10–30 seconds (25MB or less recommended) stay even after you refresh. In the album book and print they show as one cover frame with a <b>▶ Video</b> badge, and in the web album they play right when tapped.","must3":"<b>When switching phones · tidying up</b> Always tap <b>“Save full backup (photos, notes & videos)”</b> to keep a file, then on your new phone tap <b>“Load from backup file”</b> and everything comes back. To move lightly without videos, choose <b>“Light backup (photos & notes only)”</b>.","chap_birth_label":"Birthdays","chap_birth_full":"The day you were born · 100 days / first birthday","chap_first_label":"Firsts","chap_first_full":"First things you did","chap_school_label":"School","chap_school_full":"Preschool · elementary school","chap_grow_label":"Growing","chap_grow_full":"Growing year by year","chap_note_label":"Family Notes","chap_note_full":"Our family notes","tab_all":"All","tabs_aria":"Choose a drawer","edit_btn":"✎ Edit","patch_aria":"Edit child info","our_child":"Our child","kid_nick":"Nickname {nick}","born_on":"Born {date}","chip_age":"Age {n}","chip_days":"{n} days with {name}","today_line":"<b>{days} days</b> with {name}","today_line_nodays":"With {name} <b>—</b>","day_plus":"Day {n}","badge_video":"▶ Video","badge_video_15":"15-sec video","badge_voice_12":"12-sec voice","badge_photo_n":"{n} photos","badge_photo":"Photo","art_footprints":"Baby footprints illustration","art_cake":"100-day cake illustration","art_shoes":"Baby shoes and footprints illustration","art_words":"First words speech bubble illustration","art_words_main":"Mama, Papa","art_words_sub":"(first time)","art_backpack":"Preschool backpack illustration","art_backpack_name":"Seoyun","art_gate":"School gate and cherry blossoms illustration","art_gate_text":"First Day","art_video_alt":"Saved video","art_video_text":"Your video is saved","art_empty_alt":"No photo yet","art_empty_text":"Add a photo","alt_title_photo":"{title} photo","alt_photo_n":"{title} photo {n}","alt_video_thumb":"{title} video first frame","foot_edit":"Tap to edit","foot_edit_photo":"Tap to edit · you can add a photo too","foot_add":"＋ Add photo · video · tap to record","aria_edit_moment":"{title} — tap to edit","slot_hint_tap":"Tap to record","slot_bike_t":"First day on a bike","slot_bike_h":"The day the training wheels came off","slot_tooth_t":"First lost tooth","slot_tooth_h":"That smile with a gap","slot_sports_t":"First sports day · school show","slot_sports_h":"Shot from the cheering seats","slot_bday7_t":"7th birthday","slot_bday7_h":"One photo in the same spot every year","empty_note_t":"This is our family notes","empty_note_d":"A place for words you want to leave your family,<br>one page at a time.","empty_t":"Nothing here yet","empty_d":"Tap <b>＋ Record a moment</b> below<br>and fill it with a photo and one line.","book_teaser_t":"Flip through it as a book","book_teaser_d":"{n} moments collected so far","cover_kicker":"Our child's first moments","cover_title":"All the small, shining days,<br>gathered in one book.","cover_nick":"Nickname <b>{nick}</b>","cover_days":"{n} days together","cover_count":"{n} moments · {m} drawers","kid_label":"{name}'s first moments","page_drawer_first":"First moments","page_empty":"No moments yet.<br>Add your first one from the timeline.","album_tip":"Tap a ▶ video card to play · print includes one cover frame","print_btn":"Print like a paper book","album_prompt_1":"Want to give it as a <b>real book</b> for a graduation or 20th birthday?","album_prompt_link":"Let us know in a YouTube comment","nudge_aria":"Backup reminder","nudge_text_default":"Shall we keep a backup file of your precious records?","nudge_added":"{n} new moments were added · keep them safe in a backup file?","nudge_days":"{n} days since your last backup · keep the new records in a backup file?","nudge_never":"No backup yet · keep your precious records in a file?","nudge_btn":"Save full backup","nudge_later":"Later","nudge_later_aria":"Close for now","keep_title":"Protect my records","keep_toggle":"Backup · Restore","keep_last_none":"No backup yet · save your precious records to a file once","keep_last_at":"Last backup: <b>{date}</b>","keep_last_at_cnt":" ({n} moments)","kd_title":"Please read · About backups","kd_aria":"Please read: backup notice","kd_p1":"All photos, videos, and notes in this diary are <b>saved only in your device's browser</b> and are not stored on the operator's (LunaMung Studio) server.","kd_warn":"<b>If records are lost through clearing browser data, changing or losing your device, or app/device errors, we cannot recover them or take responsibility.</b>","kd_p3":"So your precious records never disappear, <b>regularly download the file with “Save full backup” below and keep it somewhere else — send it to yourself on a messenger, Google Drive, or cloud storage</b>. Saving the paper-book PDF is recommended too!","keep_note_first":"Photos, notes, and short videos are saved <b>only in this phone's browser</b>. Save a backup file before clearing browser history or switching phones.","backup_full_btn":"Save full backup incl. videos","backup_light_btn":"Light backup (photos & notes)","backup_light_btn_only":"Save my records backup file","paren_about":" (about {size})","keep_hint_videos":"“Full backup incl. videos” puts all photos, notes, and short videos in one file. “Light backup” leaves videos out and keeps only the first-frame photo in their place. Other records on this phone stay as they are, and the same moment is replaced with the backup's content.","keep_hint_light":"One backup file (.json) holds your child's info, photos, and notes. Other records on this phone stay as they are, and the same moment is replaced with the backup's content.","restore_btn_label":"Load from backup file","backup_input_aria":"Choose a backup file (.json)","restore_confirm_d":"Other records on this phone stay as they are. When you tap “Load”, the same moment is replaced with the backup's content.","cancel_restore":"Cancel","yes_restore":"Load","voice_title":"Let's build the next update together","voice_desc":"Have a suggestion, something to fix, or a feature you'd love? Leave it in the <b>YouTube video comments</b>.<br>We read every one and bring them into the next update 😊","voice_cta":"Leave a suggestion in YouTube comments","voice_like":"If this helped, please subscribe and like! 💛","voice_alt":"Want to share privately? (anonymous form)","foot_lead":"<b>My Child's First Moments Diary</b> · LunaMung Studio","foot_p1":"Photos, videos, and notes are saved <b>only in this phone's browser</b>. Before clearing browser history or switching phones, save a backup file in “Protect my records”.<br>We recommend short videos of 10–30 seconds (up to 25MB). In the album book and print they appear as one cover frame with a ▶ Video badge.","foot_p2":"When you first open it, there are example records (Seoyun). Tap the name tag to switch to your child.<br>Made free, with no ads and no tracking scripts.","foot_warn":"<b>Records lost through device or browser errors or deletion cannot be recovered, and we can't take responsibility.</b> Please keep backup files separately on a regular basis.","foot_link_keep":"Protect my records","foot_link_feedback":"💬 Leave feedback on YouTube","foot_link_hub":"← Free hub","add_new":"Record a new moment","print_like_book":"Print like a paper book","sheet_new_title":"Add a new moment","sheet_edit_title":"Edit this moment","sheet_new_sub":"Up to 4 photos and 1 short video · one line is enough","sheet_edit_sample_sub":"This is an example record · add photos or videos to make it your child's own","sheet_edit_sub":"Feel free to change what you wrote","sheet_close_aria":"Close","upload_t":"Add photo · video","upload_d":"Tap to choose from your phone gallery (up to 4 photos)","upload_input_aria":"Choose photos (up to 4) or a short video","photo_add":"Add photo","photo_add_aria":"Add more photos or a video","media_count":"{n} / 4 photos","media_count_video":" · 1 video","upload_tip":"Up to 4 photos and 1 short video together · the video's cover frame goes into the album book","label_title":"What day was it?","ph_title":"e.g. The day we learned to ride a bike","label_date":"When was it?","label_chapter":"Which drawer should it go in?","growth_toggle":"Add height & weight <span class=\"opt\">(optional)</span>","ph_height":"Height","ph_weight":"Weight","label_note":"One line about that day <span class=\"opt\">(optional)</span>","ph_note":"e.g. Even after falling, you kept smiling.","delete_moment":"Delete this record","confirm_delete":"Delete it for good? Deleted records can't be brought back.","yes_delete":"Delete","save_moment":"Save this moment","profile_title":"Child info","profile_sub":"Fill this in once and we'll count the days for every date","label_name":"Name","ph_name":"e.g. Emma","label_nick":"Baby nickname <span class=\"opt\">(optional)</span>","ph_nick":"e.g. Sparkle","label_birth":"Birthday","label_birth_growth":"At birth <span class=\"opt\">(optional)</span>","save_profile":"Save","video_default_title":"Our child's video","short_video":"short video","video_hint":"Videos are kept only on this phone · print includes one cover frame","video_loading":"Loading the video…","video_missing":"We couldn't find this video file on this phone.<br>If the full backup file in “Protect my records” includes videos, load it to watch again.","video_browser_err":"This browser couldn't load the video. Please try again in a moment.","video_play_aria":"Play {title} video","alt_photo_preview":"Photo {n} preview","aria_remove_photo":"Remove photo {n}","video_loading_short":"Opening the video…","video_thumb_fail":"Couldn't load the video's first frame","alt_video_first":"Video first frame","remove_video":"× Remove video","aria_remove_video":"Remove video","video_missing_note":"We couldn't find this moment's video on this phone. Add a new video, or load the full backup file to watch it again.","video_name":"Video","toast_photo_fail":"Left out {n} photo(s) that couldn't be opened","toast_only_media":"Only photos or short videos can be added","toast_one_video":"One video per moment","toast_max_photos":"Up to 4 photos per moment","video_too_big_note":"This video is {size}, over 25MB. Please trim it to 10–30 seconds on your phone. Each video can be up to 25MB.","toast_video_25":"Videos can be up to 25MB","video_nosave_note":"Videos can't be saved in this view (it may be a browser privacy setting or an in-app preview). Open it in a browser like Safari or Chrome, or add it as a photo.","toast_video_nosave":"Videos can't be saved in this view","video_long_note":"This video is {sec} seconds — a bit long. 10–30 second clips are best for viewing and storage, but you can still save it.","video_ready_note":"Your video is ready to save. Tap “Save this moment” to keep it on this phone.","video_nothumb_note":"Couldn't create a first-frame image. The video will still be saved.","video_space_note":"This phone is running low on storage (about {size} left). Free up a little space or use a shorter video.","toast_video_ready":"Video ready · tap “Save” to keep it","video_open_err":"Can't open this video. Please choose another (MP4, etc.).","toast_video_open_err":"Can't open this video","date_help":"<b>{date}</b> · {wd}","today_tag":" · Today","toast_saved_video":"Saved · the video is kept on this phone","toast_saved_photos":"Saved · {n} photos added","toast_saved":"Saved","toast_need_title":"Please write one line about what day it was","toast_video_loading":"Opening the video. Just a moment.","toast_quota_photos":"Storage is full with all these photos. Delete one photo or use a smaller one.","err_video_quota":"Phone storage is full, so the video couldn't be saved. Reduce photos or videos, or keep a “Light backup”.","err_video_save":"Couldn't save the video. Saving may be blocked in private mode or in an in-app preview. Try opening it in a regular browser, or add it as a photo.","toast_quota":"Not enough storage","toast_video_save_fail":"Couldn't save the video","toast_deleted":"Deleted","toast_need_name":"Please write your child's name","toast_profile_fail":"Couldn't save. Please try again in a moment.","toast_profile_saved":"Child info saved","toast_print_blocked":"Printing doesn't open directly here · tap “How to make a book” below","bk_light_done":"Backup file saved · {n} moments · {p} photos","bk_light_video_tail":" · {v} videos are kept as first-frame photos","bk_size_tail":" · about {size}","bk_light_fail":"Couldn't create the backup file. Please try again in a moment.","toast_backup_saved":"Backup file saved","bk_full_prep":"Preparing videos… the file is large, so this may take a moment.","bk_full_prep_n":"Preparing videos… ({i}/{n})","bk_full_done":"Full backup saved · {n} moments · {p} photos · {v} videos · about {size}","bk_full_missed":" · {n} video file(s) weren't found and were left out","toast_full_backup_saved":"Full backup file saved","bk_full_fail":"Couldn't create the full backup. If the file is too big, reduce videos or tap “Light backup”.","bk_filename_light":"first-moments-diary-backup-{date}.json","bk_filename_full":"first-moments-diary-full-backup-{date}.json","bk_restoring":"Loading… just a moment.","bk_restored_base":"Loaded · {n} new records","bk_restored_updated":" · {n} updated","bk_restored_videos":" · {n} videos","bk_restored_converted":" · {n} videos loaded as first-frame photos","bk_restored_skipped":" · {n} unreadable items skipped","bk_restored_failed":" · {n} items couldn't be saved (storage full)","bk_restored_newer":" (Backup from a newer version — only what this version knows was loaded)","toast_restored_partial":"Only part was loaded","toast_restored":"Loaded from backup file","bk_restore_fail":"Couldn't load the backup file. It may be too large or in a different format. Please try again in a moment.","toast_restore_fail":"Couldn't load","bk_too_big":"The backup file is too large (over 150MB). Reduce videos or keep separate “Light backups”.","bk_reading":"Reading the backup file… it's large, so this may take a moment.","bk_bad_json":"Couldn't read this backup file. Please choose a .json file made with “Save my records backup file”.","bk_not_backup":"This file isn't a backup of this diary.","bk_saved_when":"saved {date}","bk_summary_base":"Backup file found · {n} moments from “{name}” ({p} photos{vt}){when}","bk_summary_vt_meta":" · {n} videos","bk_summary_vt_meta_nofile":" — loaded as first-frame photos","bk_summary_vt_file":" · {n} videos","bk_here_now":"This phone currently has {n} moments. Tap “Load” below to merge them.","bk_read_fail":"Couldn't read the file. Please choose it again.","bk_restore_cancel":"Restore cancelled.","keep_space_line":"Kept on this phone · {n} moments · {p} photos · {v} videos{vsize}","keep_space_vsize":" (about {size})","keep_space_browser":" · Browser using about {used} (about {remain} free)","nudge_added_one":"{n} new moment was added · keep it safe in a backup file?","nudge_days_one":"{n} day since your last backup · keep it in a backup file?","bk_restored_base_one":"Loaded · {n} new record","bk_light_video_tail_one":" · {n} video is kept as first-frame photo","bk_full_missed_one":" · {n} video file wasn't found and was left out","bk_summary_vt_meta_one":" · {n} video","bk_restored_videos_one":" · {n} video","bk_restored_skipped_one":" · {n} unreadable item skipped","bk_restored_failed_one":" · {n} item couldn't be saved (storage full)","toast_saved_photos_one":"Saved · {n} photo added","toast_photo_fail_one":"Left out {n} photo that couldn't be opened","sample_child_name":"Seoyun","sample_child_nick":"Sparkle","sample_s1_title":"The day you were born","sample_s1_note":"Thank you for coming into this world, little Sparkle. When your tiny fingers held my thumb so tight, time seemed to stand still.","sample_s1_growth":"3.2kg · 51cm","sample_s2_title":"100 days of miracles","sample_s2_note":"For a hundred days, warming bottles through the night and checking your breathing — not a single moment felt wasted. Today you smiled, and I forgot it all.","sample_s3_title":"The first day you walked alone","sample_s3_note":"Three little steps on your own two feet. Both my hands were out, afraid you'd fall — but you smiled first. That day our home was a tiny festival.","sample_s4_title":"The first time you said \"Mama, Papa\"","sample_s4_note":"First it was \"Mama,\" then \"Papa too!\" After that one little word, Papa cried quietly in the bathroom.","sample_s5_title":"The first day of preschool","sample_s5_note":"Standing by the door with your name tag, you looked so small that I hugged you twice more. I could see you putting all your strength into your little toes.","sample_s6_title":"First day of elementary school","sample_s6_note":"Your schoolbag is half as big as you are. I wanted to watch your back as you walked through the gate for a long time, so I just couldn't turn away first.","sample_s6_growth":"Height 122cm"},"ja":{"meta_desc":"子どもの「はじめて」を写真1枚・短い動画1本・ひとことで残す無料ダイアリー（無料ベータ）。写真・動画・文章はこのスマホの中だけに保存され、バックアップファイルで安全に保管できます。","app_title":"わが子の「はじめて」日記","brand":"ルナムン キッズ · <b>保護者スペース</b>","brand_aria":"ルナムンの無料ハブに戻る","langbar_aria":"国・言語を選ぶ","lang_switched":"日本語に切り替えました","view_group_aria":"表示方法","view_timeline":"タイムライン","view_album":"アルバムブック","hero_sub":"生まれた日から今日まで、一枚ずつ。","beta_pill":"無料ベータ","hero_note":"写真・短い動画・ひとことは、このスマホの中だけに保存されます","guide_aria":"使い方","guide_title":"こうやって使います","guide_toggle":"3ステップ","step1_t":"カードをタップ","step1_d":"思い出を指でトン","step2_t":"写真・動画＋ひとこと","step2_d":"その日の気持ちをひとこと","step3_t":"アルバムで見る","step3_d":"本のようにめくって印刷","theme_title":"背景を選ぶ","theme_sub":"キャラクターで画面・アルバム・印刷本の背景を変えられます","theme_aria":"背景テーマを選ぶ","theme_linen":"リネン","theme_luna":"ルナムン","theme_hug":"ハグ","theme_horumi":"ホルミ","theme_stella":"ステラ","theme_name_linen":"クラシックリネン","theme_name_luna":"ルナムン","theme_name_hug":"ハグ","theme_name_horumi":"ホルミのなかまたち","theme_name_stella_nova":"ステラ・ノヴァ","theme_switched":"{name}の背景に変えました","must_title":"必ずお読みください・写真・動画の保管について","must_toggle_close":"閉じる","must_toggle_open":"開く","must1":"<b>どこに保存されますか？</b> 写真・文章・短い動画はすべて、サーバーではなく<b>このスマホの中だけ</b>に安全に保存されます。ログインも不要で、広告やほかの人に送られることもありません。","must2":"<b>短い動画の表示</b> 10〜30秒の短い動画（25MB以下推奨）は、再読み込みしてもそのまま残ります。アルバムと印刷では代表カット1枚と<b>▶ 動画</b>マークでかわいく表示され、ウェブアルバムではタップですぐ再生されます。","must3":"<b>機種変更・記録の整理のとき</b> 必ず<b>「全データをバックアップ保存（写真・文章・動画込み）」</b>を押してファイルに保管し、新しいスマホで<b>「バックアップファイルから読み込む」</b>を押すとそのまま復元されます。動画なしで軽く移したいときは<b>「軽いバックアップ（写真・文章のみ）」</b>を。","chap_birth_label":"誕生・1歳","chap_birth_full":"生まれた日・100日／初誕生","chap_first_label":"はじめて","chap_first_full":"はじめてできたこと","chap_school_label":"入園・入学","chap_school_full":"幼稚園・小学校入学","chap_grow_label":"すくすく","chap_grow_full":"年ごとに育つ日","chap_note_label":"家族ノート","chap_note_full":"わが家のノート","tab_all":"すべて","tabs_aria":"引き出しを選ぶ","edit_btn":"✎ なおす","patch_aria":"子どもの情報をなおす","our_child":"わが子","kid_nick":"愛称 {nick}","born_on":"{date} 生まれ","chip_age":"{n}歳","chip_days":"{name}と{n}日","today_line":"{name}と一緒に <b>{days}日</b>","today_line_nodays":"{name}と一緒に <b>—</b>","day_plus":"{n}日目","badge_video":"▶ 動画","badge_video_15":"15秒の動画","badge_voice_12":"12秒の声","badge_photo_n":"写真{n}枚","badge_photo":"写真","art_footprints":"赤ちゃんの足型イラスト","art_cake":"100日ケーキのイラスト","art_shoes":"赤ちゃんの靴と足あとのイラスト","art_words":"はじめてのひとこと吹き出しイラスト","art_words_main":"ママ、パパ","art_words_sub":"（その日はじめて）","art_backpack":"通園かばんのイラスト","art_backpack_name":"ソユン","art_gate":"小学校の門と桜のイラスト","art_gate_text":"入学式","art_video_alt":"保存された動画","art_video_text":"動画は保存されています","art_empty_alt":"まだ写真がありません","art_empty_text":"写真を入れてみよう","alt_title_photo":"{title}の写真","alt_photo_n":"{title}の写真{n}","alt_video_thumb":"{title}の動画の1コマ目","foot_edit":"タップして編集","foot_edit_photo":"タップして編集・写真も追加できます","foot_add":"＋ 写真・動画を入れる・タップして記録","aria_edit_moment":"{title} — タップして編集","slot_hint_tap":"タップして記録","slot_bike_t":"はじめて自転車に乗った日","slot_bike_h":"補助輪を外した日","slot_tooth_t":"はじめて抜けた前歯","slot_tooth_h":"すき間から笑う顔","slot_sports_t":"はじめての運動会・発表会","slot_sports_h":"応援席から撮った一枚","slot_bday7_t":"7歳の誕生日","slot_bday7_h":"毎年同じ場所で一枚","empty_note_t":"ここは家族ノートです","empty_note_d":"家族に残したい言葉を<br>一枚ずつ、しまってみましょう。","empty_t":"ここはまだ空っぽです","empty_d":"下の<b>＋ タップして記録</b>を押すと<br>写真1枚とひとことで埋められます。","book_teaser_t":"一冊の本のようにめくって見る","book_teaser_d":"これまで集めた{n}の思い出","cover_kicker":"わが子の「はじめて」","cover_title":"ちいさく輝いていた日々を<br>一冊にまとめました。","cover_nick":"愛称 <b>{nick}</b>","cover_days":"一緒に{n}日","cover_count":"{n}の思い出・{m}の引き出し","kid_label":"{name}の「はじめて」","page_drawer_first":"はじめて","page_empty":"まだ思い出が入っていません。<br>タイムラインから最初の記録をつけてみましょう。","album_tip":"▶動画カードをタップすると再生されます・印刷には代表カット1枚が入ります","print_btn":"紙の本のように印刷する","album_prompt_1":"卒業式や20歳の記念に<b>本物の本</b>として贈りたいなら","album_prompt_link":"YouTubeのコメントで教えてください","nudge_aria":"バックアップのご案内","nudge_text_default":"大切な記録をファイルに一度保管しておきましょうか？","nudge_added":"新しい思い出が{n}つ増えました・バックアップファイルに保管しておきましょうか？","nudge_days":"前回のバックアップから{n}日たちました・その間の記録をファイルに保管しておきましょうか？","nudge_never":"まだバックアップしていません・大切な記録をファイルに保管しておきましょうか？","nudge_btn":"全データをバックアップ","nudge_later":"あとで","nudge_later_aria":"今は閉じる","keep_title":"記録を守る","keep_toggle":"バックアップ・読み込み","keep_last_none":"まだバックアップしていません・大切な記録をファイルに一度保存しておきましょう","keep_last_at":"前回のバックアップ：<b>{date}</b>","keep_last_at_cnt":"（思い出{n}つ）","kd_title":"必ずお読みください・バックアップのご案内","kd_aria":"必ずお読みください：バックアップのご案内","kd_p1":"この日記の写真・動画・文章はすべて<b>お使いの端末のブラウザにのみ保存</b>され、運営者（ルナムン スタジオ）のサーバーには保存されません。","kd_warn":"<b>ブラウザのデータ削除、機種変更・紛失、プログラムや端末の不具合などで記録が消えた場合、復元や責任を負うことができません。</b>","kd_p3":"大切な記録を失わないよう、<b>定期的に下の「全データをバックアップ」からファイルをダウンロードし、メッセージアプリの自分宛て・Googleドライブ・クラウドなどに必ず別に保管</b>してください。紙の本のPDF保存もおすすめです！","keep_note_first":"写真・文章・短い動画は<b>このスマホのブラウザにのみ</b>保存されます。ブラウザの履歴を消したり、機種変更したりする前にバックアップファイルを保存しておきましょう。","backup_full_btn":"動画まで全部バックアップ","backup_light_btn":"軽いバックアップ（写真・文章のみ）","backup_light_btn_only":"記録のバックアップファイルを保存","paren_about":"（約{size}）","keep_hint_videos":"「動画まで全部バックアップ」は写真・文章・短い動画がすべて1つのファイルに入ります。「軽いバックアップ」は動画が省かれ、動画の場所には1コマ目の写真だけが残ります。今このスマホにあるほかの記録はそのまま残り、同じ思い出はバックアップの内容に置き換わります。","keep_hint_light":"バックアップファイル（.json）1つに、子どもの情報・写真・文章がすべて入ります。今このスマホにあるほかの記録はそのまま残り、同じ思い出はバックアップの内容に置き換わります。","restore_btn_label":"バックアップファイルから読み込む","backup_input_aria":"バックアップファイル（.json）を選ぶ","restore_confirm_d":"今このスマホにあるほかの記録はそのまま残ります。「読み込む」を押すと、同じ思い出はバックアップの内容に置き換わります。","cancel_restore":"やめる","yes_restore":"読み込む","voice_title":"次のアップデートを一緒につくりましょう","voice_desc":"ご意見・直したい点・あったらいいなと思う機能は、<b>YouTubeのコメント</b>でお気軽にどうぞ。<br>ひとつずつ読んで、次のアップデートに活かします 😊","voice_cta":"YouTubeのコメントで意見・アイデアを送る","voice_like":"お役に立てたら、チャンネル登録と高評価もお願いします！ 💛","voice_alt":"非公開で伝えたい方はこちら（匿名フォーム）","foot_lead":"<b>わが子の「はじめて」日記</b> · ルナムン スタジオ","foot_p1":"写真・動画・文章は<b>このスマホのブラウザにのみ</b>保存されます。ブラウザの履歴を消したり、機種変更したりする前に、「記録を守る」からバックアップファイルを保存しておきましょう。<br>動画は10〜30秒の短いもの（25MBまで）がおすすめです。アルバム・印刷には代表カット1枚と▶ 動画マークで入ります。","foot_p2":"初めて開くと、見本の記録（ソユン）が入っています。名前タグを押して、ご自身のお子さんに変えてみてください。<br>広告・追跡スクリプトなしで無料でつくっています。","foot_warn":"<b>端末・ブラウザの不具合や削除で消えた記録の復元・責任は負えません。</b> 定期的にバックアップファイルを別に保管してください。","foot_link_keep":"記録を守る","foot_link_feedback":"💬 YouTubeのコメントで意見を送る","foot_link_hub":"← 無料ハブ","add_new":"新しい思い出を記録","print_like_book":"紙の本のように印刷する","sheet_new_title":"新しい思い出を残す","sheet_edit_title":"この思い出をなおす","sheet_new_sub":"写真は最大4枚、短い動画は1本まで・ひとことで十分です","sheet_edit_sample_sub":"見本として入れてある記録です・写真や動画を入れて、お子さんの記録に変えてみましょう","sheet_edit_sub":"書いた内容を気軽に変えてみてください","sheet_close_aria":"閉じる","upload_t":"写真・動画を入れる","upload_d":"タップしてスマホのギャラリーから選びます（写真最大4枚）","upload_input_aria":"写真（最大4枚）か短い動画を選ぶ","photo_add":"写真を追加","photo_add_aria":"写真を追加、または動画を入れる","media_count":"今{n} / 4枚","media_count_video":"・動画1本","upload_tip":"写真は最大4枚、短い動画は1本まで一緒に入れられます・動画の代表カットはアルバムに入ります","label_title":"どんな日ですか？","ph_title":"例：はじめて自転車に乗った日","label_date":"いつのことですか？","label_chapter":"どの引き出しに入れますか？","growth_toggle":"身長・体重も書く <span class=\"opt\">（任意）</span>","ph_height":"身長","ph_weight":"体重","label_note":"その日の気持ちをひとこと <span class=\"opt\">（書かなくてもOK）</span>","ph_note":"例：転んでもずっと笑ってたね。","delete_moment":"この記録を削除","confirm_delete":"本当に消しますか？消した記録は元に戻せません。","yes_delete":"削除する","save_moment":"この思い出を保存","profile_title":"お子さんの情報","profile_sub":"一度書いておくと、日付ごとに何日目かを数えて表示します","label_name":"名前","ph_name":"例：さくら","label_nick":"愛称 <span class=\"opt\">（任意）</span>","ph_nick":"例：ぴかり","label_birth":"生まれた日","label_birth_growth":"生まれたとき <span class=\"opt\">（任意）</span>","save_profile":"保存する","video_default_title":"わが子の動画","short_video":"短い動画","video_hint":"動画はこのスマホにのみ保管されます・印刷には代表カット1枚が入ります","video_loading":"動画を読み込んでいます…","video_missing":"この動画ファイルがこのスマホで見つかりませんでした。<br>「記録を守る」の全データバックアップに動画が入っていれば、読み込むとまた見られます。","video_browser_err":"このブラウザでは動画を読み込めません。少し時間をおいてもう一度押してください。","video_play_aria":"{title}の動画を再生","alt_photo_preview":"写真{n}のプレビュー","aria_remove_photo":"写真{n}を外す","video_loading_short":"動画を開いています…","video_thumb_fail":"動画の1コマ目を読み込めませんでした","alt_video_first":"動画の1コマ目","remove_video":"× 動画を外す","aria_remove_video":"動画を外す","video_missing_note":"この思い出の動画ファイルがこのスマホで見つかりませんでした。新しい動画を入れるか、全データバックアップから読み込むとまた見られます。","video_name":"動画","toast_photo_fail":"開けない写真{n}枚は外して入れました","toast_only_media":"写真か短い動画だけ入れられます","toast_one_video":"動画は1つの思い出につき1本までです","toast_max_photos":"写真は1つの思い出につき最大4枚までです","video_too_big_note":"この動画は{size}で25MBを超えています。スマホで10〜30秒に切ってから入れてください。1本あたり25MBまで入れられます。","toast_video_25":"動画は25MBまで入れられます","video_nosave_note":"この画面では動画を保存できません（ブラウザのセキュリティ設定や、アプリ内プレビューの可能性があります）。SafariやChromeなどのブラウザで開くか、写真として入れてください。","toast_video_nosave":"この画面では動画を保存できません","video_long_note":"動画が{sec}秒と少し長めです。10〜30秒くらいの短い動画が見るのにも保管にもおすすめです。このままでも保存できます。","video_ready_note":"動画の保存準備ができました。「この思い出を保存」を押すとこのスマホに保管されます。","video_nothumb_note":"1コマ目の画像は作れませんでした。動画はそのまま保存されます。","video_space_note":"このスマホの空き容量が足りません（残り約{size}）。少し空けてから保存するか、もっと短い動画に変えてください。","toast_video_ready":"動画の準備完了・「保存」を押すと保管されます","video_open_err":"この動画は開けません。別の動画（MP4など）を選んでください。","toast_video_open_err":"この動画は開けません","date_help":"<b>{date}</b>（{wd}）","today_tag":"・今日","toast_saved_video":"保存しました・動画はこのスマホに保管されます","toast_saved_photos":"保存しました・写真{n}枚を入れました","toast_saved":"保存しました","toast_need_title":"どんな日かひとこと書いてください","toast_video_loading":"動画を開いています。少しお待ちください","toast_quota_photos":"写真が多くて保存容量がいっぱいです。写真を1枚減らすか、小さい写真に変えてください。","err_video_quota":"スマホの空き容量がいっぱいで動画を保存できませんでした。写真や動画を減らすか、「軽いバックアップ」で残してください。","err_video_save":"動画を保存できませんでした。シークレットモードやアプリ内プレビューだと保存が止められることがあります。通常のブラウザで開き直すか、写真として入れてください。","toast_quota":"空き容量が足りません","toast_video_save_fail":"動画を保存できませんでした","toast_deleted":"削除しました","toast_need_name":"お子さんの名前を書いてください","toast_profile_fail":"保存できませんでした。少し時間をおいてもう一度押してください。","toast_profile_saved":"お子さんの情報を保存しました","toast_print_blocked":"この画面では印刷がすぐ開きません・下の「本の作り方」を押してください","bk_light_done":"バックアップファイルを保存しました・思い出{n}個・写真{p}枚","bk_light_video_tail":"・動画{v}本は1コマ目の写真として残ります","bk_size_tail":"・約{size}","bk_light_fail":"バックアップファイルを作れませんでした。少し時間をおいてもう一度押してください。","toast_backup_saved":"バックアップファイルを保存しました","bk_full_prep":"動画を準備しています… ファイルが大きいので少し時間がかかることがあります。","bk_full_prep_n":"動画を準備しています…（{i}/{n}）","bk_full_done":"全データバックアップを保存しました・思い出{n}個・写真{p}枚・動画{v}本・約{size}","bk_full_missed":"・動画ファイル{n}本は見つからず外して保存しました","toast_full_backup_saved":"全データバックアップを保存しました","bk_full_fail":"全データバックアップを作れませんでした。ファイルが大きすぎる場合は動画を減らすか「軽いバックアップ」を押してください。","bk_filename_light":"はじめてダイアリー-バックアップ-{date}.json","bk_filename_full":"はじめてダイアリー-全バックアップ-{date}.json","bk_restoring":"読み込んでいます… 少しお待ちください。","bk_restored_base":"読み込みました・新しい記録{n}件","bk_restored_updated":"・更新{n}件","bk_restored_videos":"・動画{n}本","bk_restored_converted":"・動画{n}本は1コマ目の写真として読み込みました","bk_restored_skipped":"・読めずに飛ばした項目{n}件","bk_restored_failed":"・空き容量不足で{n}件保存できませんでした","bk_restored_newer":"（新しいバージョンのバックアップのため、わかる内容だけ読み込みました）","toast_restored_partial":"一部だけ読み込みました","toast_restored":"バックアップファイルから読み込みました","bk_restore_fail":"バックアップファイルを読み込めませんでした。ファイルが大きすぎるか形式が違います。少し時間をおいてもう一度押してください。","toast_restore_fail":"読み込めませんでした","bk_too_big":"バックアップファイルが大きすぎます（150MB超）。動画を減らすか、「軽いバックアップ」で分けて保管してください。","bk_reading":"バックアップファイルを読んでいます… ファイルが大きいので少し時間がかかることがあります。","bk_bad_json":"このファイルはバックアップファイルとして読めません。「記録のバックアップファイルを保存」で作った.jsonファイルを選んでください。","bk_not_backup":"このファイルはこの日記のバックアップファイルではありません。","bk_saved_when":"{date} 保存","bk_summary_base":"バックアップファイルを見つけました・「{name}」の思い出{n}個（写真{p}枚{vt}）{when}","bk_summary_vt_meta":"・動画{n}本","bk_summary_vt_meta_nofile":" — 1コマ目の写真として読み込みます","bk_summary_vt_file":"・動画{n}本","bk_here_now":"このスマホには今、思い出が{n}個あります。下の「読み込む」を押すとまとめます。","bk_read_fail":"ファイルを読めませんでした。もう一度選んでください。","bk_restore_cancel":"読み込みをやめました。","keep_space_line":"このスマホに保管中・思い出{n}個・写真{p}枚・動画{v}本{vsize}","keep_space_vsize":"（約{size}）","keep_space_browser":"・このブラウザの使用量 約{used}（空き容量 約{remain}）","sample_child_name":"ソユン","sample_child_nick":"ぴかり","sample_s1_title":"生まれた日","sample_s1_note":"生まれてきてくれてありがとう、ぴかり。小さな指がわたしの親指をぎゅっと握ったとき、時間が止まったみたいだったよ。","sample_s1_growth":"3.2kg · 51cm","sample_s2_title":"100日目の奇跡","sample_s2_note":"100日のあいだ、夜通しミルクをあたためて、あなたの寝息を確かめた時間が、少しも惜しくなかったんだ。今日、あなたが笑ってくれたから、全部忘れちゃった。","sample_s3_title":"はじめてひとりで歩いた日","sample_s3_note":"自分の足で三歩。転ばないかと両手を伸ばしていたけれど、あなたが先に笑ったね。その日のわが家は、ちいさなお祭りだったよ。","sample_s4_title":"はじめて「ママ、パパ」と呼んだ日","sample_s4_note":"最初は「ママ」だったのに、次は「パパも！」って言ったんだよ。そのひとことに、パパはトイレでこっそり泣いたんだ。","sample_s5_title":"保育園・幼稚園のはじめての登園","sample_s5_note":"名札をつけてドアの前に立つあなたがあまりに小さく見えて、二度も抱き直したよ。足の先までぎゅっと力を入れていたね。","sample_s6_title":"小学校のはじめての入学式","sample_s6_note":"ランドセルがあなたの体の半分もある。校門へ入っていく後ろ姿をいつまでも見ていたくて、先に背を向けられなかったよ。","sample_s6_growth":"身長 122cm"},"zh":{"meta_desc":"用一张照片、一段短视频和一句话，记录宝贝第一次的免费日记（免费测试版）。照片、视频和文字只保存在这部手机里，还可以用备份文件安全保存。","app_title":"宝贝的第一次日记","brand":"露娜萌儿童 · <b>家长空间</b>","brand_aria":"返回露娜萌免费中心","langbar_aria":"选择国家·语言","lang_switched":"已切换为中文","view_group_aria":"查看方式","view_timeline":"时间线","view_album":"相册书","hero_sub":"从出生的那一天到今天，一张一张留下。","beta_pill":"免费测试版","hero_note":"照片、短视频和一句话，只保存在这部手机里","guide_aria":"使用方法","guide_title":"这样用就好","guide_toggle":"3步","step1_t":"点一下卡片","step1_d":"手指轻点那个瞬间","step2_t":"照片·视频 + 一句话","step2_d":"写下那天的心情","step3_t":"翻看相册书","step3_d":"像书一样翻页打印","theme_title":"选择背景","theme_sub":"用我们的角色更换屏幕、相册书和纸质书背景","theme_aria":"选择背景主题","theme_linen":"亚麻","theme_luna":"露娜萌","theme_hug":"抱抱","theme_horumi":"呼噜米","theme_stella":"斯特拉·诺瓦","theme_name_linen":"经典亚麻","theme_name_luna":"露娜萌","theme_name_hug":"抱抱","theme_name_horumi":"呼噜米朋友们","theme_name_stella_nova":"斯特拉&诺瓦","theme_switched":"已换成{name}背景","must_title":"请务必阅读 · 照片·视频保存说明","must_toggle_close":"收起","must_toggle_open":"展开","must1":"<b>保存在哪里？</b> 所有照片、文字和短视频都不上传服务器，<b>只保存在这部手机里</b>。无需登录，也不会发给广告或其他人。","must2":"<b>短视频这样显示</b> 10~30秒的短视频（建议25MB以下）刷新后也会保留。相册书和打印中会以一张代表画面加 <b>▶ 视频</b> 标记呈现，在网页相册里点一下就能播放。","must3":"<b>换手机时 · 整理记录时</b> 一定要点<b>「保存完整备份（含照片、文字、视频）」</b>把文件存好，在新手机上点<b>「从备份文件读取」</b>就能原样恢复。想不带视频轻量迁移时，请选择<b>「轻量备份（仅照片、文字）」</b>。","chap_birth_label":"出生·周岁","chap_birth_full":"出生那天 · 100天/周岁","chap_first_label":"第一次","chap_first_full":"第一次做到的事","chap_school_label":"入园·入学","chap_school_full":"幼儿园 · 小学入学","chap_grow_label":"成长","chap_grow_full":"一年年长大的日子","chap_note_label":"家庭笔记","chap_note_full":"我们的家庭笔记","tab_all":"全部","tabs_aria":"选择抽屉","edit_btn":"✎ 修改","patch_aria":"修改宝贝信息","our_child":"宝贝","kid_nick":"小名 {nick}","born_on":"{date} 出生","chip_age":"{n}岁","chip_days":"和{name}一起的{n}天","today_line":"和{name}一起走过了 <b>{days}天</b>","today_line_nodays":"和{name}一起 <b>—</b>","day_plus":"第{n}天","badge_video":"▶ 视频","badge_video_15":"15秒视频","badge_voice_12":"12秒语音","badge_photo_n":"照片{n}张","badge_photo":"照片","art_footprints":"宝宝小脚印插画","art_cake":"百天蛋糕插画","art_shoes":"宝宝小鞋和脚印插画","art_words":"第一句话气泡插画","art_words_main":"妈妈，爸爸","art_words_sub":"（那天第一次）","art_backpack":"幼儿园书包插画","art_backpack_name":"瑞允","art_gate":"小学大门和樱花插画","art_gate_text":"开学啦","art_video_alt":"已保存的视频","art_video_text":"视频已保存","art_empty_alt":"还没有照片","art_empty_text":"来加张照片吧","alt_title_photo":"{title}照片","alt_photo_n":"{title}照片{n}","alt_video_thumb":"{title}视频首帧","foot_edit":"点击修改","foot_edit_photo":"点击修改 · 也可以加照片","foot_add":"＋ 添加照片·视频 · 点击记录","aria_edit_moment":"{title} — 点击修改","slot_hint_tap":"点击记录","slot_bike_t":"第一次骑自行车","slot_bike_h":"拆掉辅助轮的那天","slot_tooth_t":"第一颗掉的门牙","slot_tooth_h":"漏着风的笑脸","slot_sports_t":"第一次运动会 · 汇演","slot_sports_h":"在看台上拍的照片","slot_bday7_t":"七岁生日","slot_bday7_h":"每年在同一个位置拍一张","empty_note_t":"这里是我们的家庭笔记","empty_note_d":"想对家人说的话，<br>一页一页慢慢写下来吧。","empty_t":"这里还空着","empty_d":"点下面的<b>＋ 点击记录</b>，<br>用一张照片和一句话填满它吧。","book_teaser_t":"当成一本书来翻看","book_teaser_d":"至今收藏的{n}个瞬间","cover_kicker":"宝贝的第一次","cover_title":"那些小小又闪亮的日子，<br>都收进了这一本书。","cover_nick":"小名 <b>{nick}</b>","cover_days":"一起走过{n}天","cover_count":"{n}个瞬间 · {m}个抽屉","kid_label":"{name}的第一次","page_drawer_first":"第一次","page_empty":"还没有收藏的瞬间。<br>去时间线写下第一条记录吧。","album_tip":"点 ▶ 视频卡片即可播放 · 打印时放入一张代表画面","print_btn":"像纸质书一样打印","album_prompt_1":"想在毕业典礼或二十岁生日时做成<b>真正的书</b>送给他","album_prompt_link":"请在 YouTube 评论里告诉我们","nudge_aria":"备份提示","nudge_text_default":"要把珍贵的记录存一份文件备份吗？","nudge_added":"新增了{n}个瞬间 · 存一份备份文件更安心吧？","nudge_days":"距上次备份已经过了{n}天 · 把这期间的记录存一份吧？","nudge_never":"还没有备份 · 把珍贵的记录存一份文件吧？","nudge_btn":"保存完整备份","nudge_later":"以后","nudge_later_aria":"这次先关闭","keep_title":"守护我的记录","keep_toggle":"备份 · 读取","keep_last_none":"还没有备份 · 把珍贵的记录保存成文件吧","keep_last_at":"上次备份：<b>{date}</b>","keep_last_at_cnt":"（{n}个瞬间）","kd_title":"请务必阅读 · 备份说明","kd_aria":"请务必阅读：备份说明","kd_p1":"本日记的所有照片、视频和文字<b>只保存在您设备的浏览器中</b>，不会存入运营方（露娜萌工作室）的服务器。","kd_warn":"<b>因清除浏览器数据、更换或遗失设备、程序或设备故障等导致记录丢失时，无法为您恢复，也难以承担责任。</b>","kd_p3":"为了让珍贵的记录不丢失，<b>请定期点下面的「保存完整备份」下载文件，并另存到聊天软件发给自己、Google 云端硬盘、网盘等地方</b>。也推荐同时保存纸质书 PDF！","keep_note_first":"照片、文字和短视频<b>只保存在这部手机的浏览器里</b>。清除浏览器记录或换手机之前，请先保存备份文件。","backup_full_btn":"保存含视频的完整备份","backup_light_btn":"轻量备份（仅照片·文字）","backup_light_btn_only":"保存我的记录备份文件","paren_about":"（约{size}）","keep_hint_videos":"「含视频的完整备份」会把照片、文字和短视频都放进一个文件。「轻量备份」不含视频，视频的位置只保留首帧照片。手机里的其他记录会原样保留，同一个瞬间会替换为备份文件的内容。","keep_hint_light":"一个备份文件（.json）里包含宝贝信息、照片和文字。手机里的其他记录会原样保留，同一个瞬间会替换为备份文件的内容。","restore_btn_label":"从备份文件读取","backup_input_aria":"选择备份文件（.json）","restore_confirm_d":"这部手机里的其他记录会原样保留。点「读取」后，同一个瞬间会替换为备份文件的内容。","cancel_restore":"取消","yes_restore":"读取","voice_title":"下一次更新，我们一起做","voice_desc":"有建议、想修改的地方，或希望增加的功能，欢迎在 <b>YouTube 视频评论</b>里留言。<br>我们会一条条看，并放进下一次更新 😊","voice_cta":"在 YouTube 评论里留下建议·点子","voice_like":"如果对您有帮助，也请订阅和点赞！ 💛","voice_alt":"想匿名告诉我们？（匿名问卷）","foot_lead":"<b>宝贝的第一次日记</b> · 露娜萌工作室","foot_p1":"照片、视频和文字<b>只保存在这部手机的浏览器里</b>。清除浏览器记录或换手机之前，请在「守护我的记录」里保存备份文件。<br>视频建议使用10~30秒的短视频（最大25MB）。相册书和打印中会以一张代表画面加 ▶ 视频标记呈现。","foot_p2":"第一次打开时会带有示例记录（瑞允）。点一下名牌就能换成您的宝贝。<br>没有广告和追踪脚本，免费制作。","foot_warn":"<b>因设备、浏览器故障或删除而丢失的记录，无法恢复，也难以负责。</b> 请定期把备份文件另存一份。","foot_link_keep":"守护我的记录","foot_link_feedback":"💬 在 YouTube 评论里留言","foot_link_hub":"← 免费中心","add_new":"记录新瞬间","print_like_book":"像纸质书一样打印","sheet_new_title":"留下新瞬间","sheet_edit_title":"修改这个瞬间","sheet_new_sub":"照片最多4张，短视频1个 · 写一句话就够了","sheet_edit_sample_sub":"这是填好的示例记录 · 加上照片或视频，换成宝贝自己的记录吧","sheet_edit_sub":"随意修改写下的内容吧","sheet_close_aria":"关闭","upload_t":"添加照片 · 视频","upload_d":"点一下从手机相册选择（照片最多4张）","upload_input_aria":"选择照片（最多4张）或短视频","photo_add":"添加照片","photo_add_aria":"再加照片或放入视频","media_count":"现在 {n} / 4张","media_count_video":" · 视频1个","upload_tip":"照片最多4张、短视频1个可以放在一起 · 视频代表画面会进入相册书","label_title":"是什么日子呢？","ph_title":"例：第一次骑自行车","label_date":"是什么时候？","label_chapter":"放进哪个抽屉呢？","growth_toggle":"也记下身高·体重 <span class=\"opt\">（可选）</span>","ph_height":"身高","ph_weight":"体重","label_note":"那天的心情一句话 <span class=\"opt\">（可以不写）</span>","ph_note":"例：摔倒了也一直在笑。","delete_moment":"删除这条记录","confirm_delete":"真的要删除吗？删掉的记录无法恢复。","yes_delete":"删除","save_moment":"保存这个瞬间","profile_title":"宝贝信息","profile_sub":"只需填一次，每个日期都会自动算出第几天","label_name":"名字","ph_name":"例：小雨","label_nick":"小名 <span class=\"opt\">（可不填）</span>","ph_nick":"例：闪闪","label_birth":"出生日期","label_birth_growth":"出生时 <span class=\"opt\">（可不填）</span>","save_profile":"保存","video_default_title":"宝贝的视频","short_video":"短视频","video_hint":"视频只保存在这部手机里 · 打印时放入一张代表画面","video_loading":"正在加载视频…","video_missing":"在这部手机里找不到这个视频文件。<br>如果「守护我的记录」的完整备份里有视频，读取后就能再次观看。","video_browser_err":"这个浏览器无法加载视频。请稍后再点一次。","video_play_aria":"播放{title}视频","alt_photo_preview":"照片{n}预览","aria_remove_photo":"移除照片{n}","video_loading_short":"正在打开视频…","video_thumb_fail":"没能加载视频首帧","alt_video_first":"视频首帧","remove_video":"× 移除视频","aria_remove_video":"移除视频","video_missing_note":"在这部手机里找不到这个瞬间的视频文件。可以放入新视频，或从完整备份文件读取后再次观看。","video_name":"视频","toast_photo_fail":"有{n}张照片打不开，已跳过","toast_only_media":"只能添加照片或短视频","toast_one_video":"每个瞬间只能放1个视频","toast_max_photos":"每个瞬间最多放4张照片","video_too_big_note":"这个视频有{size}，超过了25MB。请在手机上剪成10~30秒再放入。每个视频最大25MB。","toast_video_25":"视频最大25MB","video_nosave_note":"在这个页面无法保存视频（可能是浏览器安全设置或应用内预览）。请用 Safari、Chrome 等浏览器打开，或改用照片。","toast_video_nosave":"这个页面无法保存视频","video_long_note":"视频有{sec}秒，稍微有点长。10~30秒的短视频更方便观看和保存，不过也可以保存。","video_ready_note":"视频已准备好。点「保存这个瞬间」就会保存在这部手机里。","video_nothumb_note":"没能生成首帧图片。视频依然可以正常保存。","video_space_note":"这部手机存储空间不太够（剩余约{size}）。请清理一点空间再保存，或换成更短的视频。","toast_video_ready":"视频已就绪 · 点「保存」即可收藏","video_open_err":"无法打开这个视频。请选择其他视频（MP4 等）。","toast_video_open_err":"无法打开这个视频","date_help":"<b>{date}</b> {wd}","today_tag":" · 今天","toast_saved_video":"已保存 · 视频保存在这部手机里","toast_saved_photos":"已保存 · 放入了{n}张照片","toast_saved":"已保存","toast_need_title":"请写一句话说明是什么日子","toast_video_loading":"正在打开视频，请稍等","toast_quota_photos":"照片太多，存储空间满了。请删掉一张照片或换张小一点的。","err_video_quota":"手机存储空间已满，视频保存失败。请减少照片或视频，或用「轻量备份」保存。","err_video_save":"视频保存失败。私密模式或应用内预览可能会限制保存。请用普通浏览器重新打开，或改用照片。","toast_quota":"存储空间不足","toast_video_save_fail":"视频保存失败","toast_deleted":"已删除","toast_need_name":"请写下宝贝的名字","toast_profile_fail":"保存失败。请稍后再试。","toast_profile_saved":"已保存宝贝信息","toast_print_blocked":"这个页面无法直接打开打印 · 请点下面的“如何做成书”","bk_light_done":"已保存备份文件 · {n}个瞬间 · {p}张照片","bk_light_video_tail":" · {v}个视频以首帧照片保留","bk_size_tail":" · 约 {size}","bk_light_fail":"没能生成备份文件。请稍后再试。","toast_backup_saved":"已保存备份文件","bk_full_prep":"正在准备视频… 文件较大，可能需要一点时间。","bk_full_prep_n":"正在准备视频…（{i}/{n}）","bk_full_done":"已保存完整备份 · {n}个瞬间 · {p}张照片 · {v}个视频 · 约 {size}","bk_full_missed":" · 有{n}个视频文件没找到，已跳过","toast_full_backup_saved":"已保存完整备份","bk_full_fail":"没能生成完整备份。如果文件太大，请减少视频或点「轻量备份」。","bk_filename_light":"宝贝第一次日记-备份-{date}.json","bk_filename_full":"宝贝第一次日记-完整备份-{date}.json","bk_restoring":"正在读取… 请稍候。","bk_restored_base":"已读取 · 新增{n}条记录","bk_restored_updated":" · 更新{n}条","bk_restored_videos":" · {n}个视频","bk_restored_converted":" · {n}个视频以首帧照片读取","bk_restored_skipped":" · 跳过{n}个无法读取的项目","bk_restored_failed":" · 因存储空间不足，{n}项未能保存","bk_restored_newer":"（备份来自更新版本，只读取了当前版本认识的内容）","toast_restored_partial":"只读取了一部分","toast_restored":"已从备份文件读取","bk_restore_fail":"没能读取备份文件。文件可能太大或格式不同。请稍后再试。","toast_restore_fail":"读取失败","bk_too_big":"备份文件太大（超过150MB）。请减少视频，或用「轻量备份」分开保存。","bk_reading":"正在读取备份文件… 文件较大，可能需要一点时间。","bk_bad_json":"无法读取这个备份文件。请选择用「保存我的记录备份文件」生成的 .json 文件。","bk_not_backup":"这个文件不是本日记的备份文件。","bk_saved_when":"{date} 保存","bk_summary_base":"找到了备份文件 · 「{name}」的{n}个瞬间（{p}张照片{vt}）{when}","bk_summary_vt_meta":" · {n}个视频","bk_summary_vt_meta_nofile":" — 以首帧照片读取","bk_summary_vt_file":" · {n}个视频","bk_here_now":"这部手机目前有{n}个瞬间。点下面的「读取」就会合并。","bk_read_fail":"无法读取文件。请再选择一次。","bk_restore_cancel":"已取消读取。","keep_space_line":"目前保存在这部手机 · {n}个瞬间 · {p}张照片 · {v}个视频{vsize}","keep_space_vsize":"（约{size}）","keep_space_browser":" · 浏览器占用约{used}（剩余约{remain}）","sample_child_name":"瑞允","sample_child_nick":"闪闪","sample_s1_title":"你出生的那天","sample_s1_note":"谢谢你来到这个世界，闪闪。你小小的手指紧紧抓住我的大拇指时，时间好像停住了一样。","sample_s1_growth":"3.2kg · 51cm","sample_s2_title":"百天的奇迹","sample_s2_note":"一百天里，半夜热奶、一遍遍确认你的呼吸，一点都不觉得辛苦。今天你对我笑了，那些全都忘了。","sample_s3_title":"第一次自己走路的那天","sample_s3_note":"你自己走了三小步。怕你摔倒，我两只手都伸着，结果你先笑了。那天我们家像过了一个小小的节日。","sample_s4_title":"第一次叫“妈妈、爸爸”的那天","sample_s4_note":"一开始是“妈妈”，后来又喊“爸爸也！”就这一句话，爸爸在卫生间里悄悄地哭了。","sample_s5_title":"第一次去幼儿园","sample_s5_note":"戴着名牌站在门口的你看起来那么小，我又抱了你两次。你的小脚趾都在使劲呢。","sample_s6_title":"小学的第一场入学典礼","sample_s6_note":"书包有你半个身子那么大。想多看你一会儿走进校门的背影，怎么也舍不得先回头。","sample_s6_growth":"身高 122cm"}};
+  var LANG_CODES = ['ko','en','ja','zh'];
+  var LANG_NAMES = {ko:'한국어', en:'English', ja:'日本語', zh:'中文'};
+  var lang = 'ko';
+  var MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var WEEKDAYS = {
+    ko:['일','월','화','수','목','금','토'],
+    en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    ja:['日','月','火','水','木','金','土'],
+    zh:['星期日','星期一','星期二','星期三','星期四','星期五','星期六']
+  };
+  function validLang(c){return LANG_CODES.indexOf(c)>=0;}
+  function normLang(v){v=String(v==null?'':v).toLowerCase();var m=v.match(/^(ko|en|ja|zh)/);return m?m[1]:'';}
+  function enPluralFix(s){
+    return String(s)
+      .replace(/\b1 (moments|photos|videos|days|records|files)\b/g,function(m,w){return '1 '+w.slice(0,-1);})
+      .replace(/\b1 new (moments|records)\b/g,function(m,w){return '1 new '+w.slice(0,-1);});
+  }
+  function t(key,vars){
+    var d=(I18N[lang]&&I18N[lang][key]);
+    if(d==null)d=(I18N.ko&&I18N.ko[key]);
+    if(d==null)return String(key);
+    if(vars){
+      if(Number(vars.n)===1&&I18N[lang]&&I18N[lang][key+'_one']!=null)d=I18N[lang][key+'_one'];
+      d=String(d).replace(/\{(\w+)\}/g,function(m,k){return vars[k]!=null?vars[k]:'';});
+    }
+    if(lang==='en')d=enPluralFix(d);
+    return d;
+  }
+  function fmtNum(n){var loc=lang==='ko'?'ko-KR':(lang==='en'?'en-US':(lang==='ja'?'ja-JP':'zh-CN'));try{return Number(n).toLocaleString(loc);}catch(e){return String(n);}}
+  function fmtDate(s){
+    var d=parseDate(String(s||'').slice(0,10));if(!d)return '';
+    var y=d.getFullYear(),m=d.getMonth()+1,day=d.getDate();
+    if(lang==='en')return MONTHS_EN[d.getMonth()]+' '+day+', '+y;
+    if(lang==='ja'||lang==='zh')return y+'年'+m+'月'+day+'日';
+    return y+'년 '+m+'월 '+day+'일';
+  }
+  function dateHelpHTML(iso){
+    var d=parseDate(iso);if(!d)return '';
+    var wd=(WEEKDAYS[lang]||WEEKDAYS.ko)[d.getDay()];
+    return t('date_help',{date:fmtDate(iso),wd:wd});
+  }
+  function chapLabel(c){return t('chap_'+c.id+'_label');}
+  function chapFull(c){return t('chap_'+c.id+'_full');}
+
+  /* 예시 기록(샘플)은 아직 수정하지 않았으면 고른 언어로 보여 준다. 사용자가 고친 제목·메모는 절대 바꾸지 않는다. */
+  var SAMPLE_KO = {};
+  SAMPLES.forEach(function(m){SAMPLE_KO[m.id]={title:m.title,note:m.note||'',growth:m.growth||''};});
+  function sampleLookup(m,field,val){
+    if(!m||!m.sample)return val;
+    if(!SAMPLE_KO[m.id])return val;
+    var key='sample_'+m.id+'_'+field;
+    for(var i=0;i<LANG_CODES.length;i++){
+      var dv=I18N[LANG_CODES[i]][key];
+      if(dv!=null&&dv===val)return t(key);
+    }
+    return val;
+  }
+  function dispTitle(m){return sampleLookup(m,'title',m?m.title:'');}
+  function dispNote(m){return sampleLookup(m,'note',(m&&m.note)?m.note:'');}
+  function dispGrowth(m){return sampleLookup(m,'growth',(m&&m.growth)?m.growth:'');}
+  function sampleChildLookup(field,val){
+    var key='sample_child_'+field;
+    for(var i=0;i<LANG_CODES.length;i++){var dv=I18N[LANG_CODES[i]][key];if(dv!=null&&dv===val)return t(key);}
+    return val;
+  }
+  function dispChild(){
+    var c=child||{};
+    return {name:sampleChildLookup('name',c.name||''),nick:sampleChildLookup('nick',c.nick||''),
+      birth:c.birth||'',weight:c.weight||'',height:c.height||''};
+  }
+
+  /* ── 언어 전환 ── */
+  function detectLang(){
+    var q='';try{q=new URLSearchParams(location.search).get('lang')||'';}catch(e){}
+    var fromUrl=normLang(q);
+    if(fromUrl){save(K_LANG,fromUrl);return fromUrl;}
+    var saved=normLang(load(K_LANG));
+    return saved||'ko';
+  }
+  function applyStaticI18n(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'),function(el){el.textContent=t(el.getAttribute('data-i18n'));});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'),function(el){el.innerHTML=t(el.getAttribute('data-i18n-html'));});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'),function(el){el.setAttribute('placeholder',t(el.getAttribute('data-i18n-ph')));});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'),function(el){el.setAttribute('aria-label',t(el.getAttribute('data-i18n-aria')));});
+    var lb=$('langBar');if(lb)lb.setAttribute('aria-label',t('langbar_aria'));
+  }
+  function syncMustToggleLabel(){
+    var lbl=$('mustToggleLabel');if(!lbl)return;
+    var head=$('mustHead');
+    var open=!head||head.getAttribute('aria-expanded')==='true';
+    lbl.textContent=t(open?'must_toggle_close':'must_toggle_open');
+  }
+  function syncLangUI(){
+    document.documentElement.setAttribute('lang',lang);
+    document.title=t('app_title');
+    var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',t('meta_desc'));
+    Array.prototype.forEach.call(document.querySelectorAll('#langBar .lang-btn'),function(b){
+      b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang));
+    });
+    applyStaticI18n();
+    syncMustToggleLabel();
+  }
+  function refreshMomentSheetTexts(){
+    if(!editing&&!$('momentSheet').classList.contains('open'))return;
+    $('momentSheetTitle').textContent=editing?t('sheet_edit_title'):t('sheet_new_title');
+    $('momentSheetSub').textContent=editing?(editing.sample?t('sheet_edit_sample_sub'):t('sheet_edit_sub')):t('sheet_new_sub');
+  }
+  function setLang(code){
+    if(!validLang(code)||code===lang)return;
+    lang=code;save(K_LANG,lang);
+    try{
+      var u=new URL(location.href);
+      if(lang==='ko')u.searchParams.delete('lang');else u.searchParams.set('lang',lang);
+      history.replaceState(null,'',u.pathname+u.search+u.hash);
+    }catch(e){}
+    syncLangUI();
+    child=getChild();
+    render();
+    setView(view);
+    var keepOpen=$('keepBody')&&!$('keepBody').hidden;
+    updateKeepUI(keepOpen);
+    if(keepOpen)refreshStorageLine();
+    updateDateHelp();
+    if($('pBirth').value)updateBirthHelp();
+    chapPickRender(draftChapter);
+    renderMediaPreview();
+    refreshMomentSheetTexts();
+    toast(t('lang_switched'));
+  }
 
   /* ── 사진 여러 장(한 순간에 최대 4장) 호환 도우미 ──
      · 예전에 저장한 m.photo (글자 하나)는 그대로 [m.photo]처럼 읽는다.
@@ -1394,7 +1571,7 @@ body[data-mode="album"] .must{display:none}
   function parseDate(s){var p=String(s||'').split('-');if(p.length!==3)return null;
     var d=new Date(+p[0], +p[1]-1, +p[2]);return isNaN(d.getTime())?null:d;}
   function todayISO(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-  function dotDate(s){var d=parseDate(s);if(!d)return '';return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');}
+  function dotDate(s){return fmtDate(s);}   /* 나라별 날짜 형식: ko 2026년 12월 28일 · en Dec 28, 2026 · ja/zh 2026年12月28日 */
   function daysBetween(a,b){var d1=parseDate(a),d2=parseDate(b);if(!d1||!d2)return null;
     return Math.round((new Date(d2.getFullYear(),d2.getMonth(),d2.getDate())-new Date(d1.getFullYear(),d1.getMonth(),d1.getDate()))/86400000);}
   function ageYears(birth){var d=parseDate(birth);if(!d)return null;var n=new Date();
@@ -1611,7 +1788,7 @@ body[data-mode="album"] .must{display:none}
   /* ── 그림(모두 페이지 안에서 그린 그림) ── */
   var ART = {
     footprints: function(){return ''
-      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="아기 발도장 그림">'
+      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(t('art_footprints'))+'">'
       +'<defs><linearGradient id="bgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE9DF"/><stop offset="1" stop-color="#F6DCCF"/></linearGradient></defs>'
       +'<rect width="400" height="260" fill="url(#bgF)"/>'
       +'<ellipse cx="200" cy="222" rx="150" ry="26" fill="#F0CDBF" opacity=".55"/>'
@@ -1629,7 +1806,7 @@ body[data-mode="album"] .must{display:none}
       +'<g fill="#FFFDF8" opacity=".85"><circle cx="120" cy="150" r="3"/><circle cx="330" cy="160" r="2.6"/><circle cx="294" cy="60" r="2.2"/></g>'
       +'</svg>';},
     cake: function(){return ''
-      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="백일 케이크 그림">'
+      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(t('art_cake'))+'">'
       +'<defs><linearGradient id="bgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF1DA"/><stop offset="1" stop-color="#F7E4D2"/></linearGradient></defs>'
       +'<rect width="400" height="260" fill="url(#bgC)"/>'
       +'<path d="M40 34q60 34 120 0t120 0" fill="none" stroke="#C6B7A6" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>'
@@ -1649,7 +1826,7 @@ body[data-mode="album"] .must{display:none}
       +'<g stroke="#C97A63" stroke-width="1.8" stroke-linecap="round" opacity=".5"><path d="M86 186v9M81.5 190.5h9"/><path d="M316 66v9M311.5 70.5h9"/></g>'
       +'</svg>';},
     shoes: function(){return ''
-      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="아기 운동화와 발자국 그림">'
+      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(t('art_shoes'))+'">'
       +'<defs><linearGradient id="bgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDF3EC"/><stop offset="1" stop-color="#DDE9DF"/></linearGradient></defs>'
       +'<rect width="400" height="260" fill="url(#bgS)"/>'
       +'<path d="M56 196c34-6 44-30 32-52s-8-44 22-50 58 6 66 30 30 30 52 34 34 12 34 30" fill="none" stroke="#B9CFC1" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 20" opacity=".9"/>'
@@ -1673,19 +1850,19 @@ body[data-mode="album"] .must{display:none}
       +'<g fill="#FFFDF8" opacity=".9"><circle cx="330" cy="86" r="3"/><circle cx="94" cy="60" r="2.4"/></g>'
       +'</svg>';},
     words: function(){return ''
-      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="첫 마디 말풍선 그림">'
+      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(t('art_words'))+'">'
       +'<defs><linearGradient id="bgW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDEBE2"/><stop offset="1" stop-color="#F7DED6"/></linearGradient></defs>'
       +'<rect width="400" height="260" fill="url(#bgW)"/>'
       +'<path d="M96 56h208c14 0 24 10 24 24v74c0 14-10 24-24 24h-96l-34 28 4-28H96c-14 0-24-10-24-24V80c0-14 10-24 24-24z" fill="#FFFDF8"/>'
       +'<path d="M96 56h208c14 0 24 10 24 24v74c0 14-10 24-24 24h-96l-34 28 4-28H96c-14 0-24-10-24-24V80c0-14 10-24 24-24z" fill="none" stroke="#E7B8A6" stroke-width="2.4"/>'
-      +'<text x="200" y="126" text-anchor="middle" font-family="Gaegu, Jua, sans-serif" font-size="40" fill="#8A4632">엄마, 아빠</text>'
-      +'<text x="200" y="158" text-anchor="middle" font-family="Gaegu, Jua, sans-serif" font-size="19" fill="#B0796A">(그날 처음)</text>'
+      +'<text x="200" y="126" text-anchor="middle" font-family="Gaegu, Jua, sans-serif" font-size="40" fill="#8A4632">'+esc(t('art_words_main'))+'</text>'
+      +'<text x="200" y="158" text-anchor="middle" font-family="Gaegu, Jua, sans-serif" font-size="19" fill="#B0796A">'+esc(t('art_words_sub'))+'</text>'
       +'<g fill="#E79C86"><path d="M318 178c-9-7-16-14-16-22 0-6 5-11 11-11 4 0 8 2 10 6 2-4 6-6 10-6 6 0 11 5 11 11 0 8-7 15-16 22l-5 4z"/></g>'
       +'<g fill="#E79C86" opacity=".6"><path d="M70 96c-6-5-11-10-11-15 0-4 3-7 7-7 3 0 5 1 7 4 1-3 4-4 6-4 4 0 7 3 7 7 0 5-5 10-11 15l-2.5 2z"/></g>'
       +'<g stroke="#C97A63" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M56 190c8-4 14-4 20 0M56 200c8-4 14-4 20 0"/></g>'
       +'</svg>';},
     backpack: function(){return ''
-      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="어린이집 가방 그림">'
+      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(t('art_backpack'))+'">'
       +'<defs><linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF1D6"/><stop offset="1" stop-color="#F5E7CC"/></linearGradient></defs>'
       +'<rect width="400" height="260" fill="url(#bgB)"/>'
       +'<ellipse cx="200" cy="228" rx="112" ry="16" fill="#E8D7B6" opacity=".8"/>'
@@ -1696,7 +1873,7 @@ body[data-mode="album"] .must{display:none}
       +'<rect x="158" y="140" width="84" height="52" rx="14" fill="#F7D98F"/>'
       +'<path d="M158 158c8 6 14-2 22 2s14 6 22 2 14-6 22-2 9 4 12 3" fill="none" stroke="#FBF1D6" stroke-width="4" stroke-linecap="round"/>'
       +'<rect x="184" y="112" width="32" height="22" rx="6" fill="#C97A63"/>'
-      +'<text x="200" y="129" text-anchor="middle" font-family="Gaegu, Jua, sans-serif" font-size="14" fill="#FFF7EF">서윤</text>'
+      +'<text x="200" y="129" text-anchor="middle" font-family="Gaegu, Jua, sans-serif" font-size="'+(t('art_backpack_name').length>4?9:(t('art_backpack_name').length>2?11:14))+'" fill="#FFF7EF">'+esc(t('art_backpack_name'))+'</text>'
       +'<path d="M138 96c-14 2-22 14-22 28v22" fill="none" stroke="#DDA748" stroke-width="6" stroke-linecap="round"/>'
       +'<path d="M262 96c14 2 22 14 22 28v22" fill="none" stroke="#DDA748" stroke-width="6" stroke-linecap="round"/>'
       +'<g transform="translate(288,206)"><path d="M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#B9CFC1"/></g>'
@@ -1704,7 +1881,7 @@ body[data-mode="album"] .must{display:none}
       +'<circle cx="108" cy="196" r="3" fill="#FFFDF8" opacity=".9"/><circle cx="308" cy="152" r="2.4" fill="#FFFDF8" opacity=".9"/>'
       +'</svg>';},
     gate: function(){return ''
-      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="초등학교 교문과 벚꽃 그림">'
+      +'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(t('art_gate'))+'">'
       +'<defs><linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDF0F1"/><stop offset="1" stop-color="#F6E6DF"/></linearGradient></defs>'
       +'<rect width="400" height="260" fill="url(#bgG)"/>'
       +'<ellipse cx="200" cy="224" rx="150" ry="16" fill="#EAD8CA" opacity=".7"/>'
@@ -1717,7 +1894,7 @@ body[data-mode="album"] .must{display:none}
       +'<g stroke="#C6B2A1" stroke-width="3" stroke-linecap="round" opacity=".85">'
       +'<path d="M146 84v128M166 84v128M186 84v128M206 84v128M226 84v128M246 84v128"/></g>'
       +'<rect x="140" y="84" width="120" height="34" rx="7" fill="#FFFDF8" stroke="#B08A79" stroke-width="2.2"/>'
-      +'<text x="200" y="107" text-anchor="middle" font-family="Jua, Gaegu, sans-serif" font-size="19" fill="#7C4A38">입학식</text>'
+      +'<text x="200" y="107" text-anchor="middle" font-family="Jua, Gaegu, sans-serif" font-size="19" fill="#7C4A38">'+esc(t('art_gate_text'))+'</text>'
       +'<path d="M96 218h208" stroke="#B08A79" stroke-width="3" stroke-linecap="round"/>'
       +'<g stroke="#9C7A66" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8">'
       +'<path d="M352 34c-24 8-42 26-48 52"/><path d="M330 52c-8-4-16-4-22 0M318 66c-8-2-14 0-19 4"/></g>'
@@ -1804,7 +1981,7 @@ body[data-mode="album"] .must{display:none}
     horumi: ['assets/themes/horumi_hodam.webp','assets/themes/horumi_guseul.webp','assets/themes/horumi_byeori.webp'],
     stella_nova: ['assets/themes/stella.webp','assets/themes/nova.webp']
   };
-  var THEME_NAME = {linen:'기본 리넨', luna:'루나멍', hug:'허그', horumi:'호루미 친구들', stella_nova:'스텔라달·노바구리'};
+  function themeName(id){return t('theme_name_'+id);}
   var THEME_ORDER = ['linen','luna','hug','horumi','stella_nova'];
   var THEME_COLOR = {linen:'#FBF5EC', luna:'#FFF4E8', hug:'#EFF7F3', horumi:'#F6F2FA', stella_nova:'#FDF8E9'};
   var theme = 'linen';
@@ -1826,7 +2003,7 @@ body[data-mode="album"] .must{display:none}
   function setTheme(id){
     if(!validTheme(id))id='linen';
     theme=id; save(K_THEME,id); syncThemeUI(id); renderAlbum();
-    toast(id==='linen'?'기본 리넨 바탕으로 바꿨어요':THEME_NAME[id]+' 바탕으로 바꿨어요');
+    toast(t('theme_switched',{name:themeName(id)}));
   }
   function themeWatermarkHTML(){
     var art=themeArt(theme);
@@ -1842,16 +2019,17 @@ body[data-mode="album"] .must{display:none}
 
   /* ── 그리기: 프로필 ── */
   function renderProfile(){
-    $('kidName').innerHTML=esc(child.name||'우리 아이')+' <span class="kid-edit">✎ 고치기</span>';
+    var ch=dispChild();
+    $('kidName').innerHTML=esc(ch.name||t('our_child'))+' <span class="kid-edit">'+esc(t('edit_btn'))+'</span>';
     var bits=[];
-    if(child.nick)bits.push('태명 '+esc(child.nick));
-    if(child.birth)bits.push(dotDate(child.birth)+' 태어남');
+    if(ch.nick)bits.push(t('kid_nick',{nick:ch.nick}));
+    if(ch.birth)bits.push(t('born_on',{date:dotDate(ch.birth)}));
     $('kidMeta').textContent=bits.join(' · ');
     var chips=[];
     var a=ageYears(child.birth);
-    if(a!==null)chips.push('<span class="chip soft">만 '+a+'살</span>');
+    if(a!==null)chips.push('<span class="chip soft">'+esc(t('chip_age',{n:a}))+'</span>');
     var d=daysBetween(child.birth,todayISO());
-    if(d!==null&&d>=0)chips.push('<span class="chip">'+esc(child.nick||child.name)+'와 '+d.toLocaleString('ko-KR')+'일</span>');
+    if(d!==null&&d>=0)chips.push('<span class="chip">'+esc(t('chip_days',{name:ch.nick||ch.name,n:fmtNum(d)}))+'</span>');
     $('kidChips').innerHTML=chips.join('');
   }
 
@@ -1860,10 +2038,10 @@ body[data-mode="album"] .must{display:none}
     var counts={all:list.length};
     list.forEach(function(m){counts[m.chapter]=(counts[m.chapter]||0)+1;});
     var html='<button class="tab" type="button" data-filter="all" aria-pressed="'+(filter==='all')+'">'
-      +'<i style="background:#E4D4C4"></i>전체<span class="n">'+list.length+'</span></button>';
+      +'<i style="background:#E4D4C4"></i>'+esc(t('tab_all'))+'<span class="n">'+list.length+'</span></button>';
     CHAPTERS.forEach(function(c){
       html+='<button class="tab" type="button" data-filter="'+c.id+'" aria-pressed="'+(filter===c.id)+'">'
-        +'<i style="background:'+c.color+'"></i>'+esc(c.label)
+        +'<i style="background:'+c.color+'"></i>'+esc(chapLabel(c))
         +'<span class="n">'+(counts[c.id]||0)+'</span></button>';
     });
     $('tabs').innerHTML=html;
@@ -1873,81 +2051,87 @@ body[data-mode="album"] .must{display:none}
   function mediaBadge(m){
     var ph=photosOf(m), html='';
     if(m.video&&m.video.id){
-      html+='<span class="medal medal-video">▶ 영상'+(m.video.dur?' '+fmtDur(m.video.dur):'')+'</span>';
+      html+='<span class="medal medal-video">'+esc(t('badge_video'))+(m.video.dur?' '+fmtDur(m.video.dur):'')+'</span>';
     }else if(m.media==='video'){
-      html+='<span class="medal"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l10-6.5-10-6.5z" fill="#7C4A38"/></svg>15초 영상</span>';
+      html+='<span class="medal"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l10-6.5-10-6.5z" fill="#7C4A38"/></svg>'+esc(t('badge_video_15'))+'</span>';
     }else if(m.media==='voice'){
-      html+='<span class="medal"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M8 8v8M16 9v6" stroke="#7C4A38" stroke-width="2.2" stroke-linecap="round"/></svg>목소리 12초</span>';
+      html+='<span class="medal"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M8 8v8M16 9v6" stroke="#7C4A38" stroke-width="2.2" stroke-linecap="round"/></svg>'+esc(t('badge_voice_12'))+'</span>';
     }
     if(ph.length>=2){
-      html+='<span class="medal medal-count">사진 '+ph.length+'장</span>';
+      html+='<span class="medal medal-count">'+esc(t('badge_photo_n',{n:ph.length}))+'</span>';
     }else if(ph.length===1&&!(m.video&&m.video.id)&&m.media!=='video'&&m.media!=='voice'){
-      html+='<span class="medal"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6h3l1.5-2h5L16 6h3v12H5z" stroke="#7C4A38" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#7C4A38" stroke-width="1.8"/></svg>사진</span>';
+      html+='<span class="medal"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6h3l1.5-2h5L16 6h3v12H5z" stroke="#7C4A38" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#7C4A38" stroke-width="1.8"/></svg>'+esc(t('badge_photo'))+'</span>';
     }
     return html;
   }
   function dayLabel(m){
-    if(m.day && child.birth===SAMPLE_BIRTH)return m.day;
-    if(!child.birth)return '';
-    var d=daysBetween(child.birth,m.date);
-    return d===null?'':('D+'+d);
+    var d=child.birth?daysBetween(child.birth,m.date):null;
+    if(lang==='ko'){
+      if(m.day && child.birth===SAMPLE_BIRTH)return m.day;
+      if(!child.birth)return '';
+      return d===null?'':('D+'+d);
+    }
+    return d===null?'':t('day_plus',{n:d});
   }
   function videoArt(m){
-    if(m.video&&m.video.thumb)return '<img src="'+esc(m.video.thumb)+'" alt="'+esc(m.title)+' 영상 첫 장면">';
-    return '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="저장된 영상">'
+    if(m.video&&m.video.thumb)return '<img src="'+esc(m.video.thumb)+'" alt="'+esc(t('alt_video_thumb',{title:dispTitle(m)}))+'">';
+    return '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(t('art_video_alt'))+'">'
       +'<rect width="400" height="260" fill="#3B2F28"/>'
       +'<circle cx="200" cy="122" r="34" fill="rgba(255,253,248,.92)"/><path d="M190 104v36l30-18-30-18z" fill="#7C4A38"/>'
-      +'<text x="200" y="206" text-anchor="middle" font-family="Gaegu, sans-serif" font-size="18" fill="#F8DFD4">영상이 저장돼 있어요</text></svg>';
+      +'<text x="200" y="206" text-anchor="middle" font-family="Gaegu, sans-serif" font-size="18" fill="#F8DFD4">'+esc(t('art_video_text'))+'</text></svg>';
   }
   function artFor(m){
     var ph=photosOf(m);
-    if(ph.length)return '<img src="'+esc(ph[0])+'" alt="'+esc(m.title)+' 사진">';
-    if(m.video&&m.video.thumb)return '<img src="'+esc(m.video.thumb)+'" alt="'+esc(m.title)+' 영상 첫 장면">';
+    var ttl=dispTitle(m);
+    if(ph.length)return '<img src="'+esc(ph[0])+'" alt="'+esc(t('alt_title_photo',{title:ttl}))+'">';
+    if(m.video&&m.video.thumb)return '<img src="'+esc(m.video.thumb)+'" alt="'+esc(t('alt_video_thumb',{title:ttl}))+'">';
     if(m.art&&ART[m.art])return ART[m.art]();
     if(m.video&&m.video.id)return videoArt(m);
-    return '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="아직 사진이 없어요">'
+    return '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(t('art_empty_alt'))+'">'
       +'<rect width="400" height="260" fill="#F4EEE2"/>'
       +'<g stroke="#C6B7A6" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8">'
       +'<rect x="150" y="86" width="100" height="80" rx="10"/><path d="M150 146l26-22 20 16 18-14 36 30"/><circle cx="226" cy="108" r="7"/></g>'
-      +'<text x="200" y="196" text-anchor="middle" font-family="Gaegu, sans-serif" font-size="18" fill="#8C7A6B">사진을 넣어 보세요</text></svg>';
+      +'<text x="200" y="196" text-anchor="middle" font-family="Gaegu, sans-serif" font-size="18" fill="#8C7A6B">'+esc(t('art_empty_text'))+'</text></svg>';
   }
   function collageHTML(photos, title, cls){
     var html='<div class="collage'+(cls?' '+cls:'')+'" data-count="'+photos.length+'">';
     for(var i=0;i<photos.length;i++){
-      html+='<figure><img src="'+esc(photos[i])+'" alt="'+esc(title)+' 사진 '+(i+1)+'"></figure>';
+      html+='<figure><img src="'+esc(photos[i])+'" alt="'+esc(t('alt_photo_n',{title:title,n:i+1}))+'"></figure>';
     }
     return html+'</div>';
   }
   function timelineMediaHTML(m){
     var ph=photosOf(m);
-    if(ph.length)return collageHTML(ph,m.title);
+    if(ph.length)return collageHTML(ph,dispTitle(m));
     return artFor(m);
   }
   function momentHTML(m){
     var c=chapOf(m.chapter);
-    var foot = (photosOf(m).length||(m.video&&m.video.id)) ? '눌러서 고치기' : (m.media ? '눌러서 고치기 · 사진도 넣을 수 있어요' : '＋ 사진·영상 넣기 · 눌러서 기록');
+    var ti=dispTitle(m), no=dispNote(m), gr=dispGrowth(m);
+    var foot = (photosOf(m).length||(m.video&&m.video.id)) ? t('foot_edit') : (m.media ? t('foot_edit_photo') : t('foot_add'));
     var grow='';
-    if(m.growth){grow='<div class="mom-grow"><span>'+esc(m.growth)+'</span></div>';}
-    return '<div class="mom" role="button" tabindex="0" data-open-moment="'+esc(m.id)+'" aria-label="'+esc(m.title)+' — 눌러서 고치기">'
+    if(gr){grow='<div class="mom-grow"><span>'+esc(gr)+'</span></div>';}
+    return '<div class="mom" role="button" tabindex="0" data-open-moment="'+esc(m.id)+'" aria-label="'+esc(t('aria_edit_moment',{title:ti}))+'">'
       +'<span class="tape" aria-hidden="true"></span>'
       +'<div class="mom-photo">'+timelineMediaHTML(m)+mediaBadge(m)+'</div>'
       +'<div class="mom-hand">'+dotDate(m.date)+'</div>'
       +'<div class="mom-body">'
-      +'<div class="mom-top"><i style="background:'+c.color+'"></i>'+esc(c.label)
-      +'<span class="dplus">'+esc(dayLabel(m)||c.label)+'</span></div>'
-      +'<h3 class="mom-title">'+esc(m.title)+'</h3>'
-      +(m.note?'<p class="mom-note">'+esc(m.note)+'</p>':'')
+      +'<div class="mom-top"><i style="background:'+c.color+'"></i>'+esc(chapLabel(c))
+      +'<span class="dplus">'+esc(dayLabel(m)||chapLabel(c))+'</span></div>'
+      +'<h3 class="mom-title">'+esc(ti)+'</h3>'
+      +(no?'<p class="mom-note">'+esc(no)+'</p>':'')
       +grow
       +'<div class="mom-foot"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16.5V20h3.5L19 8.5 15.5 5 4 16.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
       +esc(foot)
       +'</div></div></div>';
   }
   function slotHTML(s){
-    return '<button type="button" class="slot" data-add-slot="'+esc(s.title)+'" data-slot-chapter="'+s.chapter+'">'
+    var st=t('slot_'+s.key+'_t'), sh=t('slot_'+s.key+'_h');
+    return '<button type="button" class="slot" data-add-slot="'+esc(s.key)+'" data-slot-chapter="'+s.chapter+'">'
       +'<span class="plus" aria-hidden="true">＋</span>'
-      +'<span><span class="slot-t">'+esc(s.title)+'</span>'
-      +'<span class="slot-d">'+esc(s.hint)+'</span>'
-      +'<span class="slot-hint">눌러서 기록하기</span></span></button>';
+      +'<span><span class="slot-t">'+esc(st)+'</span>'
+      +'<span class="slot-d">'+esc(sh)+'</span>'
+      +'<span class="slot-hint">'+esc(t('slot_hint_tap'))+'</span></span></button>';
   }
 
   function renderTimeline(){
@@ -1962,14 +2146,17 @@ body[data-mode="album"] .must{display:none}
         html+=momentHTML(m);
       });
     }else if(filter==='note'){
-      html+='<div class="empty"><p class="empty-t">여기는 우리 가족 노트예요</p>'
-        +'<p class="empty-d">가족에게 남기고 싶은 말을<br>한 장씩 담아 보세요.</p></div>';
+      html+='<div class="empty"><p class="empty-t">'+esc(t('empty_note_t'))+'</p>'
+        +'<p class="empty-d">'+t('empty_note_d')+'</p></div>';
     }else{
-      html+='<div class="empty"><p class="empty-t">여기는 아직 비어 있어요</p>'
-        +'<p class="empty-d">아래 <b>＋ 눌러서 기록하기</b>를 누르면<br>사진 한 장과 한 줄로 채울 수 있어요.</p></div>';
+      html+='<div class="empty"><p class="empty-t">'+esc(t('empty_t'))+'</p>'
+        +'<p class="empty-d">'+t('empty_d')+'</p></div>';
     }
     var slots=SLOTS.filter(function(s){return filter==='all'||s.chapter===filter;})
-      .filter(function(s){return !all.some(function(m){return m.title===s.title;});})
+      .filter(function(s){
+        var st=t('slot_'+s.key+'_t');
+        return !all.some(function(m){return m.title===st||dispTitle(m)===st;});
+      })
       .slice(0,filter==='all'?3:2);
     if(slots.length){
       html+='<div class="thread" aria-hidden="true"><i></i></div>';
@@ -1977,24 +2164,25 @@ body[data-mode="album"] .must{display:none}
     }
     html+='<button type="button" class="book-teaser" data-go-album>'
       +'<span class="bt-art" aria-hidden="true"></span>'
-      +'<span><span class="bt-t">한 권의 책으로 넘겨 보기</span>'
-      +'<span class="bt-d">지금까지 담은 '+all.length+'개의 순간</span></span>'
+      +'<span><span class="bt-t">'+esc(t('book_teaser_t'))+'</span>'
+      +'<span class="bt-d">'+esc(t('book_teaser_d',{n:all.length}))+'</span></span>'
       +'<svg class="bt-go" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
       +'</button>';
     box.innerHTML=html;
 
     var d=daysBetween(child.birth,todayISO());
-    $('todayLine').innerHTML='<span>'+(child.nick?esc(child.nick):esc(child.name))+'와 함께한 지 <b>'
-      +(d!==null&&d>=0?d.toLocaleString('ko-KR')+'일</b>':'—</b>')+'</span><span class="rule"></span>'
+    var ch=dispChild();
+    var nm=esc(ch.nick||ch.name||t('our_child'));
+    $('todayLine').innerHTML='<span>'+(d!==null&&d>=0?t('today_line',{name:nm,days:fmtNum(d)}):t('today_line_nodays',{name:nm}))+'</span><span class="rule"></span>'
       +'<span>'+dotDate(todayISO())+'</span>';
   }
 
   /* ── 그리기: 앨범 책 ── */
   var VIDEO_PLAY_SVG='<span class="vid-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l10-6.5-10-6.5z" fill="#7C4A38"/></svg></span>';
   function videoCardHTML(m){
-    return '<div class="page-photo page-video" role="button" tabindex="0" data-play-video="'+esc(m.video.id)+'" aria-label="'+esc(m.title)+' 영상 재생">'
+    return '<div class="page-photo page-video" role="button" tabindex="0" data-play-video="'+esc(m.video.id)+'" aria-label="'+esc(t('video_play_aria',{title:dispTitle(m)}))+'">'
       +videoArt(m)
-      +'<span class="vid-badge">▶ 영상</span>'
+      +'<span class="vid-badge">'+esc(t('badge_video'))+'</span>'
       +VIDEO_PLAY_SVG
       +'</div>';
   }
@@ -2002,10 +2190,10 @@ body[data-mode="album"] .must{display:none}
     var ph=photosOf(m);
     var isVid=!!(m.video&&m.video.id);
     if(isVid&&ph.length){
-      return '<div class="page-media has-video">'+collageHTML(ph,m.title)+videoCardHTML(m)+'</div>';
+      return '<div class="page-media has-video">'+collageHTML(ph,dispTitle(m))+videoCardHTML(m)+'</div>';
     }
     if(ph.length){
-      return '<div class="page-media">'+collageHTML(ph,m.title)+'</div>';
+      return '<div class="page-media">'+collageHTML(ph,dispTitle(m))+'</div>';
     }
     if(isVid){
       return '<div class="page-media">'+videoCardHTML(m)+'</div>';
@@ -2036,6 +2224,7 @@ body[data-mode="album"] .must{display:none}
   window.kfmFitPrint=fitPrintPages;
   function renderAlbum(){
     var all=allMoments();
+    var ch=dispChild();
     var a=ageYears(child.birth), d=daysBetween(child.birth,todayISO());
     var firstDate=(all.length&&all[0].date)?all[0].date:(child.birth||'');
     var p1=dotDate(firstDate)||dotDate(child.birth)||'';
@@ -2043,44 +2232,45 @@ body[data-mode="album"] .must{display:none}
     var drawers=CHAPTERS.filter(function(c){return all.some(function(m){return m.chapter===c.id;});}).length;
     $('albumCover').innerHTML='<span class="cover-frame" aria-hidden="true"></span>'
       +'<div class="cover-inner">'
-      +'<p class="cover-kicker">우리 아이의 첫 순간들</p>'
-      +'<h2 class="cover-title">작고 반짝이던 날들을<br>한 권에 담았어요</h2>'
-      +'<p class="cover-name">'+esc(child.name||'우리 아이')+'</p>'
-      +(child.nick?'<p class="cover-nick">태명 <b>'+esc(child.nick)+'</b></p>':'')
-      +'<p class="cover-meta">'+(child.birth?dotDate(child.birth)+' 태어남 · ':'')
-      +(a!==null?'만 '+a+'살':'')+(d!==null&&d>=0?' · 함께한 지 '+d.toLocaleString('ko-KR')+'일':'')+'</p>'
-      +'<p class="cover-period">'+period+'</p>'
-      +'<span class="cover-count">'+all.length+'개의 순간 · '+drawers+'개의 서랍</span>'
+      +'<p class="cover-kicker">'+esc(t('cover_kicker'))+'</p>'
+      +'<h2 class="cover-title">'+t('cover_title')+'</h2>'
+      +'<p class="cover-name">'+esc(ch.name||t('our_child'))+'</p>'
+      +(ch.nick?'<p class="cover-nick">'+t('cover_nick',{nick:esc(ch.nick)})+'</p>':'')
+      +'<p class="cover-meta">'+(child.birth?esc(t('born_on',{date:dotDate(child.birth)}))+' · ':'')
+      +(a!==null?esc(t('chip_age',{n:a})):'')+(d!==null&&d>=0?' · '+esc(t('cover_days',{n:fmtNum(d)})):'')+'</p>'
+      +'<p class="cover-period">'+esc(period)+'</p>'
+      +'<span class="cover-count">'+esc(t('cover_count',{n:all.length,m:drawers}))+'</span>'
       +coverArtHTML()
       +'</div>';
 
     var html='', hasVideo=false;
     var total=all.length+1;
     var wm=themeWatermarkHTML();
-    var kidLabel=esc(child.name||'우리 아이')+'의 첫 순간';
+    var kidLabel=esc(t('kid_label',{name:ch.name||t('our_child')}));
     all.forEach(function(m,i){
       var c=chapOf(m.chapter);
       var isVid=!!(m.video&&m.video.id);
+      var ti=dispTitle(m), no=dispNote(m), gr=dispGrowth(m);
       if(isVid)hasVideo=true;
-      html+='<article class="page book-page" data-fit="'+autoFitByLength(m.note)+'">'
+      html+='<article class="page book-page" data-fit="'+autoFitByLength(no)+'">'
         +'<span class="page-gutter" aria-hidden="true"></span>'
-        +'<header class="page-head"><span class="ph-chap"><i style="background:'+c.color+'"></i>'+esc(c.label)+' · '+dotDate(m.date)+'</span><span class="ph-kid">'+kidLabel+'</span></header>'
+        +'<header class="page-head"><span class="ph-chap"><i style="background:'+c.color+'"></i>'+esc(chapLabel(c))+' · '+dotDate(m.date)+'</span><span class="ph-kid">'+kidLabel+'</span></header>'
         +pageMediaHTML(m)
         +'<div class="page-body">'
-        +'<div class="page-date">'+dotDate(m.date)+'<span class="dp">'+esc(dayLabel(m)||c.label)+'</span></div>'
-        +'<h3 class="page-title">'+esc(m.title)+'</h3>'
-        +(m.note?'<p class="page-note">'+esc(m.note)+'</p>':'')
-        +(m.growth?'<p class="page-grow">'+esc(m.growth)+'</p>':'')
+        +'<div class="page-date">'+dotDate(m.date)+'<span class="dp">'+esc(dayLabel(m)||chapLabel(c))+'</span></div>'
+        +'<h3 class="page-title">'+esc(ti)+'</h3>'
+        +(no?'<p class="page-note">'+esc(no)+'</p>':'')
+        +(gr?'<p class="page-grow">'+esc(gr)+'</p>':'')
         +'</div>'
-        +'<footer class="page-foot"><span class="pf-brand">우리 아이 첫 순간 다이어리</span><span class="pf-num">'+(i+2)+' / '+total+'</span></footer>'
+        +'<footer class="page-foot"><span class="pf-brand">'+esc(t('app_title'))+'</span><span class="pf-num">'+(i+2)+' / '+total+'</span></footer>'
         +wm
         +'</article>';
     });
     if(!all.length){
       html+='<article class="page book-page" data-fit="0">'
-        +'<header class="page-head"><span class="ph-chap"><i style="background:#E4D4C4"></i>첫 순간</span><span class="ph-kid">'+kidLabel+'</span></header>'
-        +'<p class="page-empty">아직 담긴 순간이 없어요.<br>타임라인에서 첫 기록을 남겨 보세요.</p>'
-        +'<footer class="page-foot"><span class="pf-brand">우리 아이 첫 순간 다이어리</span><span class="pf-num">2 / 2</span></footer>'
+        +'<header class="page-head"><span class="ph-chap"><i style="background:#E4D4C4"></i>'+esc(t('page_drawer_first'))+'</span><span class="ph-kid">'+kidLabel+'</span></header>'
+        +'<p class="page-empty">'+t('page_empty')+'</p>'
+        +'<footer class="page-foot"><span class="pf-brand">'+esc(t('app_title'))+'</span><span class="pf-num">2 / 2</span></footer>'
         +wm+'</article>';
     }
     $('pages').innerHTML=html;
@@ -2097,6 +2287,11 @@ body[data-mode="album"] .must{display:none}
   }
 
   /* ── 보기 전환 ── */
+  function addBtnInner(v){
+    return (v==='album')
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V4h10v4M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6" rx="1.2" stroke="currentColor" stroke-width="1.8"/></svg> '+esc(t('print_like_book'))
+      : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> '+esc(t('add_new'));
+  }
   function setView(v){
     view=v;
     saveS(S_VIEW,v);
@@ -2106,9 +2301,7 @@ body[data-mode="album"] .must{display:none}
     Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){
       b.setAttribute('aria-pressed', String(b.getAttribute('data-view')===v));
     });
-    $('addBtn').innerHTML=(v==='album')
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V4h10v4M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6" rx="1.2" stroke="currentColor" stroke-width="1.8"/></svg> 종이 책처럼 인쇄하기'
-      : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> 새 순간 기록하기';
+    $('addBtn').innerHTML=addBtnInner(v);
     if(view==='album')window.scrollTo({top:0,behavior:'smooth'});
   }
 
@@ -2143,25 +2336,25 @@ body[data-mode="album"] .must{display:none}
     for(var i=0;i<all.length;i++){if(all[i].video&&all[i].video.id===videoId){m=all[i];break;}}
     if(!m)return;
     closeSheets();
-    $('videoSheetTitle').textContent=m.title||'우리 아이 영상';
-    $('videoSheetSub').textContent=(dotDate(m.date)?dotDate(m.date)+' · ':'')+'짧은 영상'+(m.video.dur?' '+fmtDur(m.video.dur):'');
+    $('videoSheetTitle').textContent=m.title||t('video_default_title');
+    $('videoSheetSub').textContent=(dotDate(m.date)?dotDate(m.date)+' · ':'')+t('short_video')+(m.video.dur?' '+fmtDur(m.video.dur):'');
     $('videoHint').textContent='';
     openSheet('videoSheet');
     var stage=$('videoStage');
-    stage.innerHTML='<p class="video-msg">영상을 불러오는 중이에요…</p>';
+    stage.innerHTML='<p class="video-msg">'+esc(t('video_loading'))+'</p>';
     var vid=m.video.id;
     idbGet(vid).then(function(blob){
       if(!$('videoSheet').classList.contains('open'))return;
       if(!blob){
-        stage.innerHTML='<p class="video-msg">이 영상 파일을 이 휴대폰에서 찾지 못했어요.<br>「내 기록 지키기」의 전체 백업 파일에 영상이 들어 있다면 불러오기로 다시 볼 수 있어요.</p>';
+        stage.innerHTML='<p class="video-msg">'+t('video_missing')+'</p>';
         return;
       }
       var url=URL.createObjectURL(blob);
       playerUrl=url;
       stage.innerHTML='<video id="videoPlayer" controls playsinline preload="metadata" src="'+url+'"></video>';
-      $('videoHint').textContent='영상은 이 휴대폰에만 보관돼요 · 앨범 인쇄에는 대표 장면 1장이 들어가요';
+      $('videoHint').textContent=t('video_hint');
     }).catch(function(){
-      stage.innerHTML='<p class="video-msg">이 브라우저에서는 영상을 불러올 수 없어요. 잠시 뒤 다시 눌러 주세요.</p>';
+      stage.innerHTML='<p class="video-msg">'+esc(t('video_browser_err'))+'</p>';
     });
   }
 
@@ -2203,9 +2396,9 @@ body[data-mode="album"] .must{display:none}
     if(grid){
       var th='';
       pendingPhotos.forEach(function(src,i){
-        th+='<div class="pthumb"><img src="'+esc(src)+'" alt="사진 '+(i+1)+' 미리보기">'
+        th+='<div class="pthumb"><img src="'+esc(src)+'" alt="'+esc(t('alt_photo_preview',{n:i+1}))+'">'
           +'<span class="pthumb-n">'+(i+1)+'</span>'
-          +'<button type="button" class="pthumb-x" data-remove-photo="'+i+'" aria-label="사진 '+(i+1)+' 빼기">×</button></div>';
+          +'<button type="button" class="pthumb-x" data-remove-photo="'+i+'" aria-label="'+esc(t('aria_remove_photo',{n:i+1}))+'">×</button></div>';
       });
       grid.innerHTML=th;
     }
@@ -2215,22 +2408,22 @@ body[data-mode="album"] .must{display:none}
       if(hasV){
         var pv=pendingVideo, vh='';
         if(pv.loading){
-          vh='<span class="upload-loading">영상을 여는 중이에요…</span>';
+          vh='<span class="upload-loading">'+esc(t('video_loading_short'))+'</span>';
         }else if(pv.url){
           vh='<video src="'+pv.url+'" controls playsinline muted preload="metadata"'+(pv.thumb?' poster="'+esc(pv.thumb)+'"':'')+'></video>';
         }else{
-          vh=pv.thumb?'<img src="'+esc(pv.thumb)+'" alt="영상 첫 장면">':'<span class="upload-loading">영상 첫 장면을 불러오지 못했어요</span>';
+          vh=pv.thumb?'<img src="'+esc(pv.thumb)+'" alt="'+esc(t('alt_video_first'))+'">':'<span class="upload-loading">'+esc(t('video_thumb_fail'))+'</span>';
         }
-        slot.innerHTML=vh+'<span class="vid-badge">▶ 영상'+(pv.dur?' '+fmtDur(pv.dur):'')+'</span>'
-          +'<button type="button" class="video-x" data-remove-video aria-label="영상 빼기">× 영상 빼기</button>';
+        slot.innerHTML=vh+'<span class="vid-badge">'+esc(t('badge_video'))+(pv.dur?' '+fmtDur(pv.dur):'')+'</span>'
+          +'<button type="button" class="video-x" data-remove-video aria-label="'+esc(t('aria_remove_video'))+'">'+esc(t('remove_video'))+'</button>';
         slot.hidden=false;
-        if(pv.missing&&!pv.loading)showMediaNote('이 순간의 영상 파일을 이 휴대폰에서 찾지 못했어요. 새 영상을 넣거나, 전체 백업 파일에서 불러오면 다시 볼 수 있어요.','warn');
+        if(pv.missing&&!pv.loading)showMediaNote(t('video_missing_note'),'warn');
       }else{
         slot.innerHTML='';slot.hidden=true;
       }
     }
-    if($('mediaCount'))$('mediaCount').textContent='지금 '+pendingPhotos.length+' / 4장'+(hasV?' · 영상 1개':'');
-    if($('uploadTip'))$('uploadTip').textContent='사진은 최대 4장, 짧은 영상은 1개까지 함께 담을 수 있어요 · 영상 대표 장면이 앨범 책에 들어가요';
+    if($('mediaCount'))$('mediaCount').textContent=t('media_count',{n:pendingPhotos.length})+(hasV?t('media_count_video'):'');
+    if($('uploadTip'))$('uploadTip').textContent=t('upload_tip');
   }
 
   /* ── 사진·영상 여러 개 고르기 ── */
@@ -2246,7 +2439,7 @@ body[data-mode="album"] .must{display:none}
       });
     });
     return chain.then(function(){
-      if(fail)toast('열 수 없는 사진 '+fail+'장은 빼고 담았어요');
+      if(fail)toast(t('toast_photo_fail',{n:fail}));
       renderMediaPreview();
     });
   }
@@ -2260,12 +2453,12 @@ body[data-mode="album"] .must{display:none}
       else if(/^image\//.test(f.type||''))imgs.push(f);
       else bad++;
     });
-    if(bad)toast('사진이나 짧은 영상만 넣을 수 있어요');
-    if(vids.length){handleVideoFile(vids[0]);if(vids.length>1)toast('영상은 한 순간에 1개까지 담을 수 있어요');}
+    if(bad)toast(t('toast_only_media'));
+    if(vids.length){handleVideoFile(vids[0]);if(vids.length>1)toast(t('toast_one_video'));}
     if(imgs.length){
       var room=4-pendingPhotos.length;
-      if(room<=0){toast('사진은 한 순간에 최대 4장까지 담을 수 있어요');return;}
-      if(imgs.length>room)toast('사진은 한 순간에 최대 4장까지 담을 수 있어요');
+      if(room<=0){toast(t('toast_max_photos'));return;}
+      if(imgs.length>room)toast(t('toast_max_photos'));
       addPhotos(imgs.slice(0,room));
     }
   }
@@ -2281,23 +2474,23 @@ body[data-mode="album"] .must{display:none}
   function handleVideoFile(file){
     var type=videoTypeOf(file);
     if(file.size>VIDEO_MAX_BYTES){
-      showMediaNote('이 영상은 '+fmtBytes(file.size)+'라서 25MB를 넘어요. 휴대폰에서 10~30초로 잘라서 넣어 주세요. 한 영상은 25MB까지 넣을 수 있어요.','warn');
-      toast('영상은 25MB까지 넣을 수 있어요');
+      showMediaNote(t('video_too_big_note',{size:fmtBytes(file.size)}),'warn');
+      toast(t('toast_video_25'));
       return;
     }
     var job=++videoJobSeq;
     hideMediaNote();
     releasePendingVideoUrl();
     pendingVideo={id:null,existing:false,loading:true,missing:false,blob:null,url:null,
-      name:file.name||'영상',size:file.size,dur:0,w:0,h:0,thumb:null,type:type||'video/mp4'};
+      name:file.name||t('video_name'),size:file.size,dur:0,w:0,h:0,thumb:null,type:type||'video/mp4'};
     renderMediaPreview();
     idbProbe().then(function(ok){
       if(job!==videoJobSeq)return null;
       if(!ok){
         pendingVideo=null;
         renderMediaPreview();
-        showMediaNote('이 화면에서는 영상을 저장할 수 없어요(브라우저 보안 설정이나 앱 안 미리보기 화면일 수 있어요). 사파리·크롬 같은 브라우저에서 열거나, 사진으로 넣어 주세요.','warn');
-        toast('이 화면에서는 영상을 저장할 수 없어요');
+        showMediaNote(t('video_nosave_note'),'warn');
+        toast(t('toast_video_nosave'));
         return null;
       }
       var estP=(navigator.storage&&navigator.storage.estimate)
@@ -2313,32 +2506,32 @@ body[data-mode="album"] .must{display:none}
       var vtype=type||'video/mp4';
       pendingVideo={id:null,existing:false,
         blob:new Blob([file],{type:vtype}),
-        url:out.info.url,name:file.name||'영상',size:file.size,dur:out.info.dur||0,
+        url:out.info.url,name:file.name||t('video_name'),size:file.size,dur:out.info.dur||0,
         w:out.info.w||0,h:out.info.h||0,thumb:out.info.thumb||null,type:vtype};
       renderMediaPreview();
       var notes=[],warn=false;
       if(out.info.dur>VIDEO_LONG_SEC){
-        notes.push('영상이 '+Math.round(out.info.dur)+'초로 조금 길어요. 10~30초 정도 짧은 영상이 보기와 보관에 좋아요. 그래도 저장할 수 있어요.');
+        notes.push(t('video_long_note',{sec:Math.round(out.info.dur)}));
         warn=true;
       }else{
-        notes.push('영상 저장 준비가 됐어요. 「이 순간 저장하기」를 누르면 이 휴대폰에 보관돼요.');
+        notes.push(t('video_ready_note'));
       }
-      if(!out.info.thumb)notes.push('첫 장면 그림은 만들지 못했어요. 영상은 그대로 저장돼요.');
+      if(!out.info.thumb)notes.push(t('video_nothumb_note'));
       if(out.est&&out.est.quota&&out.est.usage!=null){
         var remain=out.est.quota-out.est.usage;
         if(remain<file.size*2.5){
-          notes.push('이 휴대폰 저장 공간이 넉넉하지 않아요(남은 공간 약 '+fmtBytes(remain)+'). 공간을 조금 비운 뒤 저장하거나 더 짧은 영상으로 바꿔 주세요.');
+          notes.push(t('video_space_note',{size:fmtBytes(remain)}));
           warn=true;
         }
       }
       showMediaNote(notes.join(' '),warn?'warn':'info');
-      toast('영상 준비 완료 · 「저장」을 누르면 보관돼요');
+      toast(t('toast_video_ready'));
     }).catch(function(){
       if(job!==videoJobSeq)return;
       pendingVideo=null;
       renderMediaPreview();
-      showMediaNote('이 영상은 열 수 없어요. 다른 영상(MP4 등)을 골라 주세요.','warn');
-      toast('이 영상은 열 수 없어요');
+      showMediaNote(t('video_open_err'),'warn');
+      toast(t('toast_video_open_err'));
     });
   }
 
@@ -2356,17 +2549,15 @@ body[data-mode="album"] .must{display:none}
   function chapPickRender(selected){
     $('chapPick').innerHTML=CHAPTERS.map(function(c){
       return '<button type="button" class="chap" data-chap="'+c.id+'" aria-pressed="'+(selected===c.id)+'">'
-        +'<i style="background:'+c.color+'"></i>'+esc(c.label)+'</button>';
+        +'<i style="background:'+c.color+'"></i>'+esc(chapLabel(c))+'</button>';
     }).join('');
   }
   function updateDateHelp(){
     var v=$('fDate').value;
     var d=parseDate(v);
     if(!d){$('dateHelp').textContent='';return;}
-    var wd=['일','월','화','수','목','금','토'][d.getDay()];
-    var extra='';
-    if(v===todayISO())extra=' · 오늘';
-    $('dateHelp').innerHTML='<b>'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일</b> '+wd+'요일'+extra;
+    var extra=(v===todayISO())?t('today_tag'):'';
+    $('dateHelp').innerHTML=dateHelpHTML(v)+extra;
   }
 
   function openMoment(moment, preset){
@@ -2396,14 +2587,14 @@ body[data-mode="album"] .must{display:none}
     }
     renderMediaPreview();
 
-    $('momentSheetTitle').textContent=moment?'이 순간 고치기':'새 순간 남기기';
+    $('momentSheetTitle').textContent=moment?t('sheet_edit_title'):t('sheet_new_title');
     $('momentSheetSub').textContent=moment
-      ? (moment.sample?'예시로 채워 둔 기록이에요 · 사진·영상을 넣어 우리 아이 기록으로 바꿔 보세요':'적어 둔 내용을 편하게 바꿔 보세요')
-      : '사진은 최대 4장, 짧은 영상은 1개까지 · 한 줄이면 충분해요';
-    $('fTitle').value=moment?moment.title:(preset&&preset.title?preset.title:'');
+      ? (moment.sample?t('sheet_edit_sample_sub'):t('sheet_edit_sub'))
+      : t('sheet_new_sub');
+    $('fTitle').value=moment?dispTitle(moment):(preset&&preset.title?preset.title:'');
     $('fDate').value=moment?moment.date:todayISO();
     updateDateHelp();
-    $('fNote').value=moment&&moment.note?moment.note:'';
+    $('fNote').value=moment&&moment.note?dispNote(moment):'';
     var gh='',gw='';
     if(moment&&moment.growth){
       var mt=moment.growth.match(/([\d.]+)\s*cm/);if(mt)gh=mt[1];
@@ -2436,7 +2627,7 @@ body[data-mode="album"] .must{display:none}
     render();
     updateKeepUI(false);
     var pc=photosOf(obj).length;
-    toast(hadVideo?'저장했어요 · 영상은 이 휴대폰에 보관돼요':(pc>=2?'저장했어요 · 사진 '+pc+'장을 담았어요':'저장했어요'));
+    toast(hadVideo?t('toast_saved_video'):(pc>=2?t('toast_saved_photos',{n:pc}):t('toast_saved')));
     setTimeout(function(){
       var el=document.querySelector('[data-open-moment="'+obj.id+'"]');
       if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'smooth'});
@@ -2453,10 +2644,10 @@ body[data-mode="album"] .must{display:none}
     if(h)growth.push(h+'cm');
     if(!title){
       $('fTitle').focus();
-      toast('무슨 날인지 한 줄만 적어 주세요');
+      toast(t('toast_need_title'));
       return;
     }
-    if(pendingVideo&&pendingVideo.loading){toast('영상을 여는 중이에요. 잠시만 기다려 주세요');return;}
+    if(pendingVideo&&pendingVideo.loading){toast(t('toast_video_loading'));return;}
     var photos=pendingPhotos.slice(0,4);
     var obj;
     var newVid=(pendingVideo&&!pendingVideo.existing&&pendingVideo.blob)?pendingVideo:null;
@@ -2483,7 +2674,7 @@ body[data-mode="album"] .must{display:none}
       if(!save(K_MOM+obj.id,JSON.stringify(obj))){
         if(newBlobId){try{idbDelete(newBlobId).catch(function(){});}catch(e){}}
         saving=false;$('saveMoment').disabled=false;
-        toast('사진이 많아 저장 공간이 꽉 찼어요. 사진 하나를 지우거나 작은 사진으로 바꿔 주세요.');
+        toast(t('toast_quota_photos'));
         return;
       }
       if(oldVid&&(!obj.video||obj.video.id!==oldVid)){
@@ -2496,17 +2687,15 @@ body[data-mode="album"] .must{display:none}
       saving=true;$('saveMoment').disabled=true;
       var vid='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
       idbPut(vid,newVid.blob,{name:newVid.name,type:newVid.type,size:newVid.size}).then(function(){
-        var meta={id:vid,name:newVid.name||'영상',size:newVid.size||0,dur:newVid.dur||0,
+        var meta={id:vid,name:newVid.name||t('video_name'),size:newVid.size||0,dur:newVid.dur||0,
           w:newVid.w||0,h:newVid.h||0,type:newVid.type||'video/mp4',thumb:newVid.thumb||null};
         commit(meta,vid);
       }).catch(function(err){
         saving=false;$('saveMoment').disabled=false;
         var q=isQuotaError(err);
-        var msg=q
-          ?'휴대폰 저장 공간이 가득 차서 영상을 저장하지 못했어요. 사진이나 영상을 줄이거나, 「가벼운 백업」으로 남겨 주세요.'
-          :'영상을 저장하지 못했어요. 시크릿(비공개) 모드이거나 앱 안 미리보기 화면이면 저장이 막힐 수 있어요. 일반 브라우저에서 다시 열어 보거나 사진으로 넣어 주세요.';
+        var msg=q?t('err_video_quota'):t('err_video_save');
         showMediaNote(msg,'warn');
-        toast(q?'저장 공간이 부족해요':'영상을 저장하지 못했어요');
+        toast(q?t('toast_quota'):t('toast_video_save_fail'));
       });
       return;
     }
@@ -2532,14 +2721,15 @@ body[data-mode="album"] .must{display:none}
     pendingVideo=null;pendingPhotos=[];editing=null;originalVideoId=null;
     render();
     updateKeepUI(false);
-    toast('지웠어요');
+    toast(t('toast_deleted'));
   });
 
   /* ── 아이 정보 ── */
   function openProfile(){
     closeSheets();
-    $('pName').value=child.name||'';
-    $('pNick').value=child.nick||'';
+    var ch=dispChild();
+    $('pName').value=ch.name||'';
+    $('pNick').value=ch.nick||'';
     $('pBirth').value=child.birth||'';
     $('pWeight').value=child.weight||'';
     $('pHeight').value=child.height||'';
@@ -2549,28 +2739,30 @@ body[data-mode="album"] .must{display:none}
   function updateBirthHelp(){
     var d=parseDate($('pBirth').value);
     if(!d){$('birthHelp').textContent='';return;}
-    var wd=['일','월','화','수','목','금','토'][d.getDay()];
-    $('birthHelp').innerHTML='<b>'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일</b> '+wd+'요일';
+    $('birthHelp').innerHTML=dateHelpHTML($('pBirth').value);
   }
   $('pBirth').addEventListener('change',updateBirthHelp);
   $('pBirth').addEventListener('input',updateBirthHelp);
 
   $('saveProfile').addEventListener('click',function(){
     var name=$('pName').value.trim();
-    if(!name){$('pName').focus();toast('아이 이름을 적어 주세요');return;}
+    if(!name){$('pName').focus();toast(t('toast_need_name'));return;}
     child={name:name,nick:$('pNick').value.trim(),birth:$('pBirth').value||'',
       weight:$('pWeight').value.trim(),height:$('pHeight').value.trim()};
     if(!save(K_CHILD,JSON.stringify(child))){
-      toast('저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.');return;
+      toast(t('toast_profile_fail'));return;
     }
     closeSheets();
     render();
-    toast('아이 정보를 저장했어요');
+    toast(t('toast_profile_saved'));
   });
 
   /* ── 이벤트 ── */
   document.addEventListener('click',function(e){
     var t=e.target;
+
+    var lbtn=t.closest?t.closest('#langBar .lang-btn'):null;
+    if(lbtn){var lc=lbtn.getAttribute('data-lang');if(lc&&lc!==lang)setLang(lc);return;}
 
     var seg=t.closest?t.closest('.seg button'):null;
     if(seg){setView(seg.getAttribute('data-view'));return;}
@@ -2612,7 +2804,8 @@ body[data-mode="album"] .must{display:none}
 
     var slot=t.closest?t.closest('[data-add-slot]'):null;
     if(slot){
-      openMoment(null,{title:slot.getAttribute('data-add-slot'),chapter:slot.getAttribute('data-slot-chapter')});
+      var sk=slot.getAttribute('data-add-slot');
+      openMoment(null,{title:t('slot_'+sk+'_t'),chapter:slot.getAttribute('data-slot-chapter')});
       return;
     }
 
@@ -2667,7 +2860,7 @@ body[data-mode="album"] .must{display:none}
     try{window.print();}catch(e){}
     setTimeout(function(){
       if(Date.now()-t0 < 900){
-        toast('이 화면에서는 인쇄가 바로 열리지 않아요 · 아래 "책으로 만드는 방법"을 눌러 주세요');
+        toast(t('toast_print_blocked'));
       }
     },800);
   }
@@ -2702,13 +2895,13 @@ body[data-mode="album"] .must{display:none}
     $('mustHead').addEventListener('click',function(){
       var open=this.getAttribute('aria-expanded')==='true';
       this.setAttribute('aria-expanded',open?'false':'true');
-      var lbl=$('mustToggleLabel');if(lbl)lbl.textContent=open?'펼쳐 보기':'접기';
+      syncMustToggleLabel();
       saveS(S_MUST,open?'closed':'open');
     });
     if(loadS(S_MUST)==='closed'){
       $('mustHead').setAttribute('aria-expanded','false');
-      var lbl=$('mustToggleLabel');if(lbl)lbl.textContent='펼쳐 보기';
     }
+    syncMustToggleLabel();
   }
 
   /* ── 내 기록 지키기: 백업(가벼운/전체) · 불러오기 ── */
@@ -2802,17 +2995,17 @@ body[data-mode="album"] .must{display:none}
     if(vids.length){
       var vsize=vids.reduce(function(a,v){return a+(Number(v.size)||0);},0);
       full.hidden=false;
-      fullLabel.textContent='영상까지 전부 백업 저장'+(withSizes&&lightBytes?' (약 '+fmtBytes(lightBytes+vsize*1.37)+')':'');
+      fullLabel.textContent=t('backup_full_btn')+(withSizes&&lightBytes?t('paren_about',{size:fmtBytes(lightBytes+vsize*1.37)}):'');
       $('backupBtn').classList.remove('keep-btn--primary');
       $('backupBtn').classList.add('keep-btn--ghost');
-      lightLabel.textContent='가벼운 백업 (사진·글만)'+(withSizes&&lightBytes?' (약 '+fmtBytes(lightBytes)+')':'');
-      hint.textContent='「영상까지 전부 백업」은 사진·글·짧은 영상이 모두 한 파일에 담겨요. 「가벼운 백업」은 영상이 빠지고 영상 자리에는 첫 장면 사진만 남아요. 지금 폰에 있는 다른 기록은 그대로 남고, 같은 순간은 백업 파일 내용으로 바뀌어요.';
+      lightLabel.textContent=t('backup_light_btn')+(withSizes&&lightBytes?t('paren_about',{size:fmtBytes(lightBytes)}):'');
+      hint.textContent=t('keep_hint_videos');
     }else{
       full.hidden=true;
       $('backupBtn').classList.add('keep-btn--primary');
       $('backupBtn').classList.remove('keep-btn--ghost');
-      lightLabel.textContent='내 기록 백업 파일 저장'+(withSizes&&lightBytes?' (약 '+fmtBytes(lightBytes)+')':'');
-      hint.textContent='백업 파일(.json) 하나에 아이 정보·사진·글이 모두 담겨요. 지금 폰에 있는 다른 기록은 그대로 남고, 같은 순간은 백업 파일 내용으로 바뀌어요.';
+      lightLabel.textContent=t('backup_light_btn_only')+(withSizes&&lightBytes?t('paren_about',{size:fmtBytes(lightBytes)}):'');
+      hint.textContent=t('keep_hint_light');
     }
     renderLastBackupLine();
   }
@@ -2827,9 +3020,9 @@ body[data-mode="album"] .must{display:none}
     if(at){
       var dd=dotDate(at.slice(0,10));
       var cnt=parseInt(load(K_LAST_CNT)||'',10);
-      el.innerHTML='마지막 백업: <b>'+esc(dd)+'</b>'+(isNaN(cnt)?'':' (순간 '+cnt+'개)');
+      el.innerHTML=t('keep_last_at',{date:esc(dd)})+(isNaN(cnt)?'':esc(t('keep_last_at_cnt',{n:cnt})));
     }else{
-      el.textContent='아직 백업 전이에요 · 소중한 기록을 파일로 한 번 저장해 두세요';
+      el.textContent=t('keep_last_none');
     }
   }
   function updateBackupNudge(){
@@ -2837,22 +3030,22 @@ body[data-mode="album"] .must{display:none}
     var all=allMoments();
     var nonSample=all.filter(function(m){return !m.sample;}).length;
     var at=load(K_LAST_AT)||'';
-    var t=at?new Date(at).getTime():NaN;
-    var hasBackup=!isNaN(t);
+    var tm=at?new Date(at).getTime():NaN;
+    var hasBackup=!isNaN(tm);
     var reason='';
     if(hasBackup){
       var cnt=parseInt(load(K_LAST_CNT)||'',10);
       var added=isNaN(cnt)?0:(all.length-cnt);
-      var days=Math.floor((Date.now()-t)/86400000);
-      if(added>=3)reason='새 순간 '+added+'개가 추가됐어요 · 안전하게 백업 파일로 한 번 보관해 둘까요?';
-      else if(days>=7)reason='마지막 백업에서 '+days+'일이 지났어요 · 그동안의 기록을 파일로 한 번 보관해 둘까요?';
+      var days=Math.floor((Date.now()-tm)/86400000);
+      if(added>=3)reason=t('nudge_added',{n:added});
+      else if(days>=7)reason=t('nudge_days',{n:days});
     }else{
       /* 예시만 있는 첫 방문에는 조용히, 직접 남긴 기록이 있을 때만 부드럽게 안내 */
-      if(nonSample>=1)reason='아직 백업 전이에요 · 소중한 기록을 파일로 한 번 보관해 둘까요?';
+      if(nonSample>=1)reason=t('nudge_never');
     }
     if(!reason||loadS(S_NUDGE)==='1'){el.hidden=true;return;}
     $('backupNudgeText').textContent=reason;
-    if($('nudgeBackupLabel'))$('nudgeBackupLabel').textContent='전체 백업 저장';
+    if($('nudgeBackupLabel'))$('nudgeBackupLabel').textContent=t('nudge_btn');
     el.hidden=false;
   }
   function refreshStorageLine(){
@@ -2860,13 +3053,13 @@ body[data-mode="album"] .must{display:none}
     var all=allMoments();
     var vids=videoListOf(all);
     var vsize=vids.reduce(function(a,v){return a+(Number(v.size)||0);},0);
-    var s='지금 이 휴대폰에 보관 중 · 순간 '+all.length+'개 · 사진 '+photoCountOf(all)+'장 · 영상 '+vids.length+'개'+(vids.length?'(약 '+fmtBytes(vsize)+')':'');
+    var s=t('keep_space_line',{n:all.length,p:photoCountOf(all),v:vids.length,vsize:vids.length?t('keep_space_vsize',{size:fmtBytes(vsize)}):''});
     el.textContent=s;
     if(navigator.storage&&navigator.storage.estimate){
       navigator.storage.estimate().then(function(est){
         if(!est||!est.quota)return;
         var remain=est.quota-(est.usage||0);
-        el.textContent=s+' · 이 브라우저가 쓰는 공간 약 '+fmtBytes(est.usage||0)+' (남은 공간 약 '+fmtBytes(remain)+')';
+        el.textContent=s+t('keep_space_browser',{used:fmtBytes(est.usage||0),remain:fmtBytes(remain)});
       }).catch(function(){});
     }
   }
@@ -2876,34 +3069,34 @@ body[data-mode="album"] .must{display:none}
     if(!isFull){
       try{
         var data=buildLightPayload();
-        var size=writeJSONFile(data,'우리-아이-첫-순간-다이어리-백업-'+todayISO()+'.json');
+        var size=writeJSONFile(data,t('bk_filename_light',{date:todayISO()}));
         var photoCount=photoCountOf(data.moments);
         var vidCount=videoListOf(data.moments).length;
-        backupStatus('백업 파일을 저장했어요 · 순간 '+data.moments.length+'개 · 사진 '+photoCount+'장'
-          +(vidCount?' · 영상 '+vidCount+'개는 첫 장면 사진으로 남아요':'')+' · 약 '+fmtBytes(size));
+        backupStatus(t('bk_light_done',{n:data.moments.length,p:photoCount})
+          +(vidCount?t('bk_light_video_tail',{v:vidCount}):'')+t('bk_size_tail',{size:fmtBytes(size)}));
         markBackupDone(data.moments.length);
-        toast('백업 파일을 저장했어요');
+        toast(t('toast_backup_saved'));
       }catch(e){
-        backupStatus('백업 파일을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+        backupStatus(t('bk_light_fail'));
       }
       return;
     }
     backupBusy=true;setBackupBusy(true);
-    backupStatus('영상을 준비하고 있어요… 파일이 커서 잠시 걸릴 수 있어요.');
+    backupStatus(t('bk_full_prep'));
     setTimeout(function(){
-      buildFullPayload(function(i,n){backupStatus('영상을 준비하고 있어요… ('+(i+1)+'/'+n+')');})
+      buildFullPayload(function(i,n){backupStatus(t('bk_full_prep_n',{i:i+1,n:n}));})
         .then(function(data){
-          var size=writeJSONFile(data,'우리-아이-첫-순간-다이어리-전체백업-'+todayISO()+'.json');
+          var size=writeJSONFile(data,t('bk_filename_full',{date:todayISO()}));
           var photoCount=photoCountOf(data.moments);
           var savedVids=Object.keys(data.videos||{}).length;
           var missed=videoListOf(data.moments).length-savedVids;
-          var msg='전체 백업 파일을 저장했어요 · 순간 '+data.moments.length+'개 · 사진 '+photoCount+'장 · 영상 '+savedVids+'개 · 약 '+fmtBytes(size);
-          if(missed)msg+=' · 영상 파일 '+missed+'개는 찾지 못해 빼고 저장했어요';
+          var msg=t('bk_full_done',{n:data.moments.length,p:photoCount,v:savedVids,size:fmtBytes(size)});
+          if(missed)msg+=t('bk_full_missed',{n:missed});
           backupStatus(msg);
           markBackupDone(data.moments.length);
-          toast('전체 백업 파일을 저장했어요');
+          toast(t('toast_full_backup_saved'));
         }).catch(function(){
-          backupStatus('전체 백업 파일을 만들지 못했어요. 파일이 너무 크면 영상을 줄이거나 「가벼운 백업」을 눌러 주세요.');
+          backupStatus(t('bk_full_fail'));
         }).then(function(){backupBusy=false;setBackupBusy(false);});
     },80);
   }
@@ -2989,7 +3182,7 @@ body[data-mode="album"] .must{display:none}
     restoreBusy=true;
     $('restoreConfirm').hidden=true;
     $('yesRestore').disabled=true;
-    backupStatus('불러오는 중이에요… 잠시만 기다려 주세요.');
+    backupStatus(t('bk_restoring'));
     var vids=data.videos||{};
     var vkeys=Object.keys(vids);
     var vOk=0,vFail=0,vConverted=0,vKept=0;
@@ -3033,20 +3226,20 @@ body[data-mode="album"] .must{display:none}
       if(data.theme){theme=data.theme;save(K_THEME,theme);syncThemeUI(theme);}
       render();
       updateKeepUI(false);
-      var msg='불러왔어요 · 새 기록 '+added+'개'+(updated?' · 바뀐 기록 '+updated+'개':'');
-      if(vOk)msg+=' · 영상 '+vOk+'개';
-      if(vConverted)msg+=' · 영상 '+vConverted+'개는 첫 장면 사진으로 불러왔어요';
-      if(data.skipped)msg+=' · 읽을 수 없어 건너뛴 항목 '+data.skipped+'개';
-      if(vFail||fail)msg+=' · 저장 공간이 부족해 '+(vFail+fail)+'개는 저장하지 못했어요';
-      if(data.schemaVersion>SCHEMA_VERSION)msg+=' (더 새로운 버전에서 만든 백업이라 아는 내용만 불러왔어요)';
+      var msg=t('bk_restored_base',{n:added})+(updated?t('bk_restored_updated',{n:updated}):'');
+      if(vOk)msg+=t('bk_restored_videos',{n:vOk});
+      if(vConverted)msg+=t('bk_restored_converted',{n:vConverted});
+      if(data.skipped)msg+=t('bk_restored_skipped',{n:data.skipped});
+      if(vFail||fail)msg+=t('bk_restored_failed',{n:(vFail+fail)});
+      if(data.schemaVersion>SCHEMA_VERSION)msg+=t('bk_restored_newer');
       backupStatus(msg);
       refreshStorageLine();
-      toast((vFail||fail)?'일부만 불러왔어요':'백업 파일에서 불러왔어요');
+      toast((vFail||fail)?t('toast_restored_partial'):t('toast_restored'));
       restoreBusy=false;$('yesRestore').disabled=false;
     }).catch(function(){
       restoreBusy=false;$('yesRestore').disabled=false;
-      backupStatus('백업 파일을 불러오지 못했어요. 파일이 너무 크거나 형식이 달라요. 잠시 뒤 다시 눌러 주세요.');
-      toast('불러오지 못했어요');
+      backupStatus(t('bk_restore_fail'));
+      toast(t('toast_restore_fail'));
     });
   }
   $('backupBtn').addEventListener('click',function(){downloadBackup('light');});
@@ -3064,35 +3257,33 @@ body[data-mode="album"] .must{display:none}
     e.target.value='';
     if(!file||restoreBusy)return;
     pendingRestore=null;$('restoreConfirm').hidden=true;
-    if(file.size>MAX_BACKUP_READ){backupStatus('백업 파일이 너무 커요(150MB 넘음). 영상을 줄이거나 「가벼운 백업」으로 나눠 보관해 주세요.');return;}
-    if(file.size>40*1024*1024)backupStatus('백업 파일을 읽는 중이에요… 파일이 커서 잠시 걸릴 수 있어요.');
+    if(file.size>MAX_BACKUP_READ){backupStatus(t('bk_too_big'));return;}
+    if(file.size>40*1024*1024)backupStatus(t('bk_reading'));
     var reader=new FileReader();
     reader.onload=function(){
       var parsed=parseBackup(String(reader.result||''));
       if(!parsed.ok){
-        backupStatus(parsed.reason==='json'
-          ?'이 파일은 백업 파일을 읽을 수 없어요. 「내 기록 백업 파일 저장」으로 만든 .json 파일을 골라 주세요.'
-          :'이 파일은 우리 아이 다이어리 백업 파일이 아니에요.');
+        backupStatus(parsed.reason==='json'?t('bk_bad_json'):t('bk_not_backup'));
         return;
       }
       pendingRestore=parsed;
       var photos=photoCountOf(parsed.moments);
       var vMeta=parsed.moments.filter(function(m){return m.video&&m.video.id;}).length;
       var vIn=Object.keys(parsed.videos||{}).length;
-      var when=parsed.exportedAt?(parsed.exportedAt.slice(0,10).replace(/-/g,'.')+' 저장'):'';
+      var when=parsed.exportedAt?t('bk_saved_when',{date:dotDate(parsed.exportedAt.slice(0,10))}):'';
       var vtxt='';
-      if(vMeta)vtxt=' · 영상 '+vMeta+'개'+(vIn?'':' — 첫 장면 사진으로 불러와요');
-      else if(vIn)vtxt=' · 영상 '+vIn+'개';
-      $('restoreSummary').textContent='백업 파일을 찾았어요 · 「'+(parsed.child&&parsed.child.name?parsed.child.name:'우리 아이')+'」의 순간 '
-        +parsed.moments.length+'개(사진 '+photos+'장'+vtxt+')'+(when?' · '+when:'');
+      if(vMeta)vtxt=t('bk_summary_vt_meta',{n:vMeta})+(vIn?'':t('bk_summary_vt_meta_nofile'));
+      else if(vIn)vtxt=t('bk_summary_vt_file',{n:vIn});
+      var bname=(parsed.child&&parsed.child.name)?sampleChildLookup('name',parsed.child.name):t('our_child');
+      $('restoreSummary').textContent=t('bk_summary_base',{name:bname,n:parsed.moments.length,p:photos,vt:vtxt,when:when?' · '+when:''});
       $('restoreConfirm').hidden=false;
-      backupStatus('지금 이 폰에는 순간 '+allMoments().length+'개가 있어요. 아래 「불러오기」를 누르면 합쳐요.');
+      backupStatus(t('bk_here_now',{n:allMoments().length}));
     };
-    reader.onerror=function(){backupStatus('파일을 읽지 못했어요. 다시 한 번 골라 주세요.');};
+    reader.onerror=function(){backupStatus(t('bk_read_fail'));};
     reader.readAsText(file);
   });
   $('cancelRestore').addEventListener('click',function(){
-    pendingRestore=null;$('restoreConfirm').hidden=true;backupStatus('불러오기를 그만뒀어요.');
+    pendingRestore=null;$('restoreConfirm').hidden=true;backupStatus(t('bk_restore_cancel'));
   });
   $('yesRestore').addEventListener('click',applyRestore);
   $('keepHead').addEventListener('click',function(){
@@ -3103,6 +3294,8 @@ body[data-mode="album"] .must{display:none}
   });
 
   /* ── 시작 ── */
+  lang=detectLang();   /* ?lang= → kfm_lang → 기본 ko (기록 키는 건드리지 않음) */
+  syncLangUI();
   migrate();     /* 먼저 버전 이름표만 확인·기록 (기존 기록은 절대 건드리지 않음) */
   seedOnce();    /* 처음 방문에만 예시 채움 */
   child=getChild();
@@ -3120,9 +3313,7 @@ body[data-mode="album"] .must{display:none}
     }catch(e){}
   }
   idbProbe();    /* 영상 보관함을 쓸 수 있는지 미리 확인 (못 쓰면 영상 고를 때 안내) */
-  $('addBtn').innerHTML=(view==='album')
-    ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V4h10v4M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6" rx="1.2" stroke="currentColor" stroke-width="1.8"/></svg> 종이 책처럼 인쇄하기'
-    : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> 새 순간 기록하기';
+  $('addBtn').innerHTML=addBtnInner(view);
 })();
 </script>
 </body>
