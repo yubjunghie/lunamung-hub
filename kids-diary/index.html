@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>우리 아이 첫 순간 다이어리</title>
-<meta name="description" content="우리 아이의 처음 순간을 사진 한 장, 한 줄로 담는 무료 다이어리(무료 베타). 사진과 글은 이 휴대폰 브라우저에만 저장되고, 백업 파일로 안전하게 보관할 수 있어요.">
+<meta name="description" content="우리 아이의 처음 순간을 사진 한 장, 짧은 영상 한 개, 한 줄로 담는 무료 다이어리(무료 베타). 사진·영상·글은 이 휴대폰 안에만 저장되고, 백업 파일로 안전하게 보관할 수 있어요.">
 <meta name="theme-color" content="#FBF5EC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LUNA MUNG Studio">
@@ -272,9 +272,19 @@ body[data-mode="album"] .guide{display:none}
 .page:nth-child(even){background:linear-gradient(180deg,#FFFDF8,#FDF6EA)}
 .page-gutter{position:absolute;top:0;bottom:0;left:0;width:14px;
   background:linear-gradient(90deg,rgba(123,106,94,.09),rgba(123,106,94,0));pointer-events:none}
-.page-photo{border-radius:2px;overflow:hidden;background:#F3EADC;aspect-ratio:20/13;
+.page-photo{position:relative;border-radius:2px;overflow:hidden;background:#F3EADC;aspect-ratio:20/13;
   box-shadow:0 1px 0 rgba(67,54,46,.08)}
 .page-photo>svg,.page-photo>img,.page-photo>video{width:100%;height:100%;display:block;object-fit:cover}
+.page-video{cursor:pointer;-webkit-user-select:none;user-select:none}
+.page-video:active{transform:scale(.997)}
+.vid-badge{position:absolute;left:9px;bottom:9px;display:inline-flex;align-items:center;gap:4px;z-index:2;
+  font-size:11.5px;font-weight:700;color:#FFF7EF;background:rgba(67,54,46,.84);border-radius:999px;
+  padding:4px 10px;line-height:1.3;letter-spacing:.01em;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;
+  width:50px;height:50px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,253,248,.92);color:#7C4A38;box-shadow:0 4px 14px rgba(40,28,20,.38)}
+.album-tip{margin:0 2px;font-size:12px;line-height:1.6;color:var(--taupe);text-align:center;word-break:keep-all}
 .page-art-only{padding:2px}
 .page-date{font-family:var(--font-hand);font-size:16px;color:#7C4A38;margin-top:9px;display:flex;align-items:baseline;gap:8px}
 .page-date .dp{font-family:var(--font-body);font-size:10.5px;font-weight:700;color:#3F4A42;background:rgba(220,231,223,.9);
@@ -418,8 +428,12 @@ body[data-mode="album"] .guide{display:none}
 .upload input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .upload-has input[type=file]{inset:auto;left:50%;bottom:8px;transform:translateX(-50%);
   width:190px;height:44px;border-radius:999px}
-.media-note{margin-top:7px;font-size:11.5px;line-height:1.6;color:var(--rose-ink);display:none}
+.upload-tip{margin:8px 2px 0;font-size:11.5px;line-height:1.55;color:var(--taupe);text-align:center;word-break:keep-all}
+.upload-loading{display:grid;place-items:center;width:100%;height:100%;padding:18px;text-align:center;
+  font-size:13px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.media-note{margin-top:7px;font-size:11.5px;line-height:1.6;color:var(--rose-ink);display:none;word-break:keep-all}
 .media-note.show{display:block}
+.media-note.info{color:var(--ink-2)}
 
 .field{margin-top:10px}
 .label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
@@ -475,6 +489,41 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 .confirm-yes{background:#8C3A28;color:#FFF6F0}
 .confirm-no{background:rgba(255,253,248,.9);color:var(--ink);box-shadow:inset 0 0 0 1.2px rgba(123,106,94,.3)}
 
+/* ── 꼭 읽어 보세요 (사진·영상 보관 안내) ── */
+.must{max-width:620px;margin:0 0 16px;border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(180deg,rgba(249,235,200,.6),rgba(255,253,248,.86));
+  box-shadow:inset 0 0 0 1.4px var(--stitch-soft)}
+.must-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;min-height:52px;text-align:left}
+.must-title{display:flex;align-items:center;gap:8px;font-family:var(--font-label);font-size:16.5px;color:var(--ink);line-height:1.3}
+.must-title .mr-ico{display:inline-flex;color:#8A4632;flex:0 0 auto}
+.must-toggle{font-size:12.5px;color:var(--taupe);display:flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
+.must-toggle svg{transition:transform .2s}
+.must-head[aria-expanded="true"] .must-toggle svg{transform:rotate(180deg)}
+.must-body{padding:0 14px 14px}
+.must-head[aria-expanded="false"] + .must-body{display:none}
+.must-list{list-style:none;margin:0;padding:11px 0 0;border-top:1.4px dashed var(--stitch-soft);
+  display:flex;flex-direction:column;gap:11px}
+.must-list li{display:flex;gap:9px;font-size:13px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.must-list li b{color:var(--ink);font-weight:700}
+.must-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;margin-top:1px;
+  font-family:var(--font-label);font-size:12.5px;color:#6E3F2E;background:var(--butter);
+  box-shadow:inset 0 0 0 1.2px rgba(138,70,50,.18)}
+.must-list li:nth-child(2) .must-num{background:var(--sage);color:#38463D}
+.must-list li:nth-child(3) .must-num{background:var(--blush);color:#6E3F2E}
+body[data-mode="album"] .must{display:none}
+
+/* ── 영상 보기 창 ── */
+.video-stage{position:relative;border-radius:14px;overflow:hidden;background:#2A211C;aspect-ratio:16/10;
+  display:grid;place-items:center;margin-top:4px;box-shadow:var(--shadow-card)}
+.video-stage video{width:100%;height:100%;max-height:70vh;object-fit:contain;background:#2A211C;display:block}
+.video-stage .video-msg{margin:0;padding:22px 18px;color:#FFF7EF;font-size:13.5px;line-height:1.7;text-align:center;word-break:keep-all}
+.video-hint{margin:10px 2px 0;font-size:12px;line-height:1.6;color:var(--taupe);text-align:center;word-break:keep-all}
+#videoSheet .sheet-inner{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+.keep-space{margin:9px 1px 0;font-size:11.5px;line-height:1.6;color:var(--taupe);word-break:keep-all}
+.keep-space:empty{display:none}
+.keep-btn[disabled]{opacity:.55;pointer-events:none}
+
 /* ── 토스트 ── */
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
   z-index:60;background:rgba(58,45,38,.95);color:#FFF8F0;border-radius:12px;padding:11px 16px;
@@ -522,8 +571,9 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 /* ── 인쇄 ── */
 @media print{
   body{background:#fff}
-  .motes,.topbar,.hero,.patch,.guide,.tabs-wrap,.today-line,.list,.bottombar,.foot,.keep,.album-actions,
+  .motes,.topbar,.hero,.patch,.guide,.must,.tabs-wrap,.today-line,.list,.bottombar,.foot,.keep,.album-actions,
   .prompt-line,.toast,.backdrop,.sheet{display:none!important}
+  .vid-play{display:none!important}
   .app{max-width:none;padding:0}
   .album-cover{box-shadow:none;border:1px solid #ddd;margin-bottom:0;
     min-height:246mm;display:flex;flex-direction:column;justify-content:center;break-after:page;page-break-after:always}
@@ -562,7 +612,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     <h1>우리 아이 첫 순간 다이어리</h1>
     <p>처음 태어난 날부터 오늘까지, 한 장씩.</p>
     <span class="thread-orn" aria-hidden="true"></span>
-    <p class="beta-note"><span class="beta-pill">무료 베타</span> 영상은 미리보기만 되고 저장되지 않아요</p>
+    <p class="beta-note"><span class="beta-pill">무료 베타</span> 사진·짧은 영상·한 줄이 이 휴대폰 안에만 저장돼요</p>
   </div>
 
   <div class="top-grid">
@@ -610,6 +660,31 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     </section>
   </div>
 
+  <!-- 꼭 읽어 보세요: 사진·영상 보관 안내 -->
+  <section class="must" id="mustRead" aria-labelledby="mustTitle">
+    <button type="button" class="must-head" id="mustHead" aria-expanded="true" aria-controls="mustBody">
+      <span class="must-title" id="mustTitle">
+        <span class="mr-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.6v5.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg>
+        </span>
+        꼭 읽어 보세요 · 사진·영상 보관 안내
+      </span>
+      <span class="must-toggle"><span id="mustToggleLabel">접기</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+    <div class="must-body" id="mustBody">
+      <ul class="must-list">
+        <li><span class="must-num" aria-hidden="true">1</span>
+          <span><b>어디에 저장되나요?</b> 모든 사진·글·짧은 영상은 서버가 아니라 <b>이 휴대폰 안에만</b> 안전하게 저장돼요. 로그인도 필요 없고, 광고나 다른 사람에게 보내지지 않아요.</span></li>
+        <li><span class="must-num" aria-hidden="true">2</span>
+          <span><b>짧은 영상은 이렇게 보여요</b> 10~30초 짧은 영상(25MB 이하 권장)은 새로고침해도 그대로 남아 있어요. 앨범 책과 인쇄에서는 대표 장면 1장과 <b>▶ 영상</b> 표시로 예쁘게 보이고, 웹 앨범에서는 누르면 바로 재생돼요.</span></li>
+        <li><span class="must-num" aria-hidden="true">3</span>
+          <span><b>폰을 바꿀 때 · 기록을 정리할 때</b> 꼭 <b>「전체 백업 저장(사진·글·영상 포함)」</b>을 눌러 파일로 보관해 두고, 새 폰에서 <b>「백업 파일에서 불러오기」</b>를 누르면 그대로 복원돼요. 영상 없이 가볍게 옮기고 싶을 땐 <b>「가벼운 백업(사진·글만)」</b>을 고르세요.</span></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- 타임라인 -->
   <section id="timelineView">
     <div class="tabs-wrap">
@@ -624,6 +699,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     <div class="album-cover" id="albumCover"></div>
     <div class="pages" id="pages"></div>
     <div class="album-actions">
+      <p class="album-tip" id="albumTip" hidden>▶ 영상 카드를 누르면 재생돼요 · 인쇄에는 대표 장면 1장이 들어가요</p>
       <button type="button" class="btn-print" id="printBtn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V4h10v4M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6" rx="1.2" stroke="currentColor" stroke-width="1.7"/></svg>
         종이 책처럼 인쇄하기
@@ -648,11 +724,15 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
       </span>
     </button>
     <div class="keep-body" id="keepBody" hidden>
-      <p class="keep-note">사진과 글은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 백업 파일을 저장해 두세요.</p>
+      <p class="keep-note">사진·글·짧은 영상은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 백업 파일을 저장해 두세요.</p>
       <div class="keep-actions">
+        <button type="button" class="keep-btn keep-btn--primary" id="backupFullBtn" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="backupFullLabel">영상까지 전부 백업 저장</span>
+        </button>
         <button type="button" class="keep-btn keep-btn--primary" id="backupBtn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          내 기록 백업 파일 저장
+          <span id="backupBtnLabel">내 기록 백업 파일 저장</span>
         </button>
         <label class="keep-btn keep-btn--ghost" for="backupInput">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V5m0 0L8 9m4-4l4 4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -660,7 +740,8 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
           <input type="file" id="backupInput" accept=".json,application/json" aria-label="백업 파일(.json) 고르기">
         </label>
       </div>
-      <p class="keep-hint">백업 파일(.json) 하나에 아이 정보·사진·글이 모두 담겨요. 지금 폰에 있는 다른 기록은 그대로 남고, 같은 순간은 백업 파일 내용으로 바뀌어요.</p>
+      <p class="keep-hint" id="keepHint">백업 파일(.json) 하나에 아이 정보·사진·글이 모두 담겨요. 지금 폰에 있는 다른 기록은 그대로 남고, 같은 순간은 백업 파일 내용으로 바뀌어요.</p>
+      <p class="keep-space" id="keepSpace"></p>
       <p class="keep-status" id="backupStatus" role="status" aria-live="polite"></p>
       <div class="keep-confirm" id="restoreConfirm" hidden>
         <p class="keep-confirm-t" id="restoreSummary"></p>
@@ -675,8 +756,8 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 
   <footer class="foot">
     <p class="foot-lead"><span class="beta-pill">무료 베타</span> <b>우리 아이 첫 순간 다이어리</b> · 루나멍 스튜디오</p>
-    <p>사진과 글은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 백업 파일을 저장해 두세요.<br>
-    영상은 지금 이 화면에서 미리보기만 되고 저장되지 않아요.</p>
+    <p>사진·영상·글은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 「내 기록 지키기」에서 백업 파일을 저장해 두세요.<br>
+    영상은 10~30초 짧은 영상(25MB까지)을 권해요. 앨범 책·인쇄에는 대표 장면 1장과 ▶ 영상 표시로 들어가요.</p>
     <p>처음 열면 예시 기록(서윤이)이 들어 있어요. 이름표를 눌러 우리 아이로 바꿔 보세요.<br>
     광고·추적 스크립트 없이 무료로 만들어요.</p>
     <div class="foot-links">
@@ -704,7 +785,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     <div class="sheet-head">
       <div>
         <h2 class="sheet-title" id="momentSheetTitle">새 순간 남기기</h2>
-        <p class="sheet-sub" id="momentSheetSub">사진 한 장, 한 줄이면 충분해요</p>
+        <p class="sheet-sub" id="momentSheetSub">사진·짧은 영상 한 개, 한 줄이면 충분해요</p>
       </div>
       <button type="button" class="sheet-close" data-close="moment" aria-label="닫기">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -722,9 +803,10 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
         <span class="upload-d">눌러서 휴대폰 갤러리에서 고르세요</span>
       </span>
       <span class="upload-media" id="uploadMedia" hidden></span>
-      <span class="upload-edit" id="uploadEdit" hidden>다른 사진으로 바꾸기</span>
+      <span class="upload-edit" id="uploadEdit" hidden>다른 사진·영상으로 바꾸기</span>
     </label>
-    <p class="media-note" id="mediaNote">영상은 지금 이 화면에서만 볼 수 있어요. 앱을 닫으면 사라지고, 사진은 저장돼요.</p>
+    <p class="upload-tip" id="uploadTip">10~30초 짧은 영상 권장 · 대표 장면이 앨범 책에 자동으로 들어가요</p>
+    <p class="media-note" id="mediaNote" role="status" aria-live="polite"></p>
 
     <!-- 2. 무슨 날인가요 -->
     <div class="field">
@@ -821,6 +903,24 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   </div>
 </div>
 
+<!-- 영상 보기 시트 -->
+<div class="sheet" id="videoSheet" role="dialog" aria-modal="true" aria-labelledby="videoSheetTitle">
+  <div class="sheet-inner">
+    <div class="sheet-grip" aria-hidden="true"><i></i></div>
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="videoSheetTitle">우리 아이 영상</h2>
+        <p class="sheet-sub" id="videoSheetSub">누르면 재생돼요</p>
+      </div>
+      <button type="button" class="sheet-close" data-close="video" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="video-stage" id="videoStage"></div>
+    <p class="video-hint" id="videoHint"></p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -832,12 +932,16 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   var K_SEED  = 'kfm.seed';
   var K_MOM   = 'kfm.moment.';
   var K_SCHEMA = 'kfm.schema_version';
-  var SCHEMA_VERSION = 1;
+  var SCHEMA_VERSION = 2;
   var BACKUP_APP  = 'luna-mung-kids-diary';
   var BACKUP_TYPE = 'kfm-backup';
   var S_VIEW  = 'kfm.session.view';
   var S_FILTER= 'kfm.session.filter';
   var S_GUIDE = 'kfm.session.guide';
+  var S_MUST  = 'kfm.session.must';
+  var VIDEO_MAX_BYTES = 25*1024*1024;   /* 짧은 영상 한 개 권장 상한 */
+  var VIDEO_LONG_SEC  = 30;             /* 이보다 길면 짧은 영상 권장 안내 */
+  var MAX_BACKUP_READ = 150*1024*1024;  /* 백업 파일 불러오기 상한 */
 
   var CHAPTERS = [
     {id:'birth',  label:'탄생·돌',   full:'태어난 날 · 100일/돌', color:'#F2C9B8'},
@@ -899,6 +1003,184 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   function allKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k)a.push(k);}}catch(e){}return a;}
   function loadS(key){try{return sessionStorage.getItem(key);}catch(e){return null;}}
   function saveS(key,val){try{sessionStorage.setItem(key,val);}catch(e){}}
+
+  /* ── 화면 안내 문구 (영상 칸 아래) ── */
+  function showMediaNote(msg,kind){
+    var n=$('mediaNote');if(!n)return;
+    n.textContent=msg||'';
+    n.classList.toggle('show',!!msg);
+    n.classList.toggle('info',kind==='info');
+  }
+  function hideMediaNote(){showMediaNote('');}
+
+  /* ── 크기·시간 표기 ── */
+  function fmtBytes(b){
+    b=Number(b)||0;
+    if(b<1024)return Math.round(b)+'B';
+    if(b<1024*1024)return Math.max(1,Math.round(b/1024))+'KB';
+    if(b<1024*1024*1024){var mb=b/(1024*1024);return (mb>=100?Math.round(mb):mb.toFixed(mb>=10?0:1))+'MB';}
+    return (b/(1024*1024*1024)).toFixed(1)+'GB';
+  }
+  function fmtDur(sec){
+    sec=Math.max(0,Math.round(Number(sec)||0));
+    var m=Math.floor(sec/60),s=sec%60;
+    return m+':'+String(s).padStart(2,'0');
+  }
+  function isQuotaError(err){
+    if(!err)return false;
+    var n=String(err.name||''),m=String(err.message||'');
+    return /quota/i.test(n)||/quota/i.test(m)||n==='NS_ERROR_DOM_QUOTA_REACHED';
+  }
+
+  /* ── 영상 보관함 (IndexedDB · 이 휴대폰 브라우저 안)
+     글·사진(localStorage)은 그대로 두고, 영상 파일만 여기에 따로 보관한다.
+     새로고침해도 남고, 서버로는 아무것도 보내지 않는다. */
+  var IDB_NAME='kfm_videos', IDB_STORE='videos';
+  var idbDbPromise=null, idbReady=null;
+  function idbOpen(){
+    if(idbDbPromise)return idbDbPromise;
+    idbDbPromise=new Promise(function(resolve,reject){
+      if(!window.indexedDB){reject(new Error('unsupported'));return;}
+      var req;
+      try{req=window.indexedDB.open(IDB_NAME,1);}catch(e){reject(e);return;}
+      req.onupgradeneeded=function(){
+        var db=req.result;
+        try{ if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE,{keyPath:'id'}); }catch(e){}
+      };
+      req.onsuccess=function(){resolve(req.result);};
+      req.onerror=function(){idbDbPromise=null;reject(req.error||new Error('idb_open'));};
+      req.onblocked=function(){reject(new Error('idb_blocked'));};
+    });
+    return idbDbPromise;
+  }
+  function idbTx(mode,work){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve,reject){
+        var tx;
+        try{tx=db.transaction(IDB_STORE,mode);}catch(e){reject(e);return;}
+        var out;
+        tx.oncomplete=function(){resolve(out);};
+        tx.onabort=function(){reject(tx.error||new Error('idb_abort'));};
+        tx.onerror=function(){reject(tx.error||new Error('idb_error'));};
+        try{out=work(tx.objectStore(IDB_STORE));}catch(e){try{tx.abort();}catch(_){}reject(e);}
+      });
+    });
+  }
+  function idbPut(id,blob,meta){
+    meta=meta||{};
+    return idbTx('readwrite',function(s){
+      return s.put({id:id,blob:blob,type:meta.type||blob.type||'',name:meta.name||'',size:meta.size||blob.size||0,added:Date.now()});
+    });
+  }
+  function idbGet(id){
+    return idbTx('readonly',function(s){return s.get(id);}).then(function(req){
+      var rec=req&&req.result;
+      if(!rec||!rec.blob)return null;
+      var blob=rec.blob;
+      if(!blob.type&&rec.type){try{blob=blob.slice(0,blob.size,rec.type);}catch(e){}}
+      return blob;
+    });
+  }
+  function idbDelete(id){
+    return idbTx('readwrite',function(s){return s.delete(id);});
+  }
+  function idbHas(id){
+    return idbTx('readonly',function(s){return s.count(id);}).then(function(req){return !!(req&&req.result>0);});
+  }
+  function idbGetURL(id){
+    return idbGet(id).then(function(blob){return blob?URL.createObjectURL(blob):null;});
+  }
+  function idbProbe(){
+    if(idbReady)return idbReady;
+    idbReady=idbOpen().then(function(db){
+      return new Promise(function(resolve){
+        try{
+          var tx=db.transaction(IDB_STORE,'readonly');
+          tx.oncomplete=function(){resolve(true);};
+          tx.onerror=function(){resolve(false);};
+          tx.onabort=function(){resolve(false);};
+          tx.objectStore(IDB_STORE).count();
+        }catch(e){resolve(false);}
+      });
+    }).catch(function(){idbReady=null;return false;});
+    return idbReady;
+  }
+
+  /* ── 영상 파일 알아보기 · 첫 장면 썸네일 만들기 ── */
+  function videoTypeOf(file){
+    if(file.type&&/^video\//.test(file.type))return file.type;
+    var n=String(file.name||'').toLowerCase();
+    if(/\.(mp4|m4v)$/.test(n))return 'video/mp4';
+    if(/\.mov$/.test(n))return 'video/quicktime';
+    if(/\.webm$/.test(n))return 'video/webm';
+    if(/\.ogv$/.test(n))return 'video/ogg';
+    if(/\.3gp$/.test(n))return 'video/3gpp';
+    return '';
+  }
+  function isVideoFile(file){
+    if(file.type&&/^video\//.test(file.type))return true;
+    if(file.type&&/^image\//.test(file.type))return false;
+    return !!videoTypeOf(file);
+  }
+  /* <video>+<canvas>로 0.4초 무렵(검은 화면 피해) 첫 장면을 JPEG 썸네일로 뽑는다.
+     실패하거나 오래 걸리면 썸네일 없이 영상 정보만 돌려준다(영상 자체는 저장 가능). */
+  function captureVideo(file,type){
+    return new Promise(function(resolve,reject){
+      var url=URL.createObjectURL(file);
+      var v=document.createElement('video');
+      v.preload='auto';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');
+      v.style.cssText='position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+      document.body.appendChild(v);
+      var done=false,hardTimer=null,seekTimer=null;
+      function cleanup(){
+        clearTimeout(hardTimer);clearTimeout(seekTimer);
+        try{v.removeAttribute('src');v.load();}catch(e){}
+        if(v.parentNode)v.parentNode.removeChild(v);
+      }
+      function finish(err,out){
+        if(done)return;done=true;
+        cleanup();
+        if(err){try{URL.revokeObjectURL(url);}catch(e){}reject(err);}
+        else resolve(out);
+      }
+      function grab(dur,w,h){
+        if(done)return;
+        var thumb=null;
+        try{
+          w=w||v.videoWidth||0;h=h||v.videoHeight||0;
+          if(w>0&&h>0){
+            var ratio=Math.min(1,640/Math.max(w,h));
+            var c=document.createElement('canvas');
+            c.width=Math.max(1,Math.round(w*ratio));
+            c.height=Math.max(1,Math.round(h*ratio));
+            var ctx=c.getContext('2d');
+            ctx.drawImage(v,0,0,c.width,c.height);
+            var out=c.toDataURL('image/jpeg',0.7);
+            if(out&&out.length>200&&/^data:image\/jpeg;base64,/.test(out))thumb=out;
+          }
+        }catch(e){thumb=null;}
+        finish(null,{url:url,dur:dur,w:v.videoWidth||0,h:v.videoHeight||0,thumb:thumb});
+      }
+      hardTimer=setTimeout(function(){
+        var dur=isFinite(v.duration)?v.duration:0;
+        grab(dur,v.videoWidth||0,v.videoHeight||0);
+      },9000);
+      v.addEventListener('loadedmetadata',function(){
+        var dur=isFinite(v.duration)?v.duration:0;
+        var w=v.videoWidth||0,h=v.videoHeight||0;
+        /* 첫 0.4초 부근 — 시작이 검은 화면인 영상도 대표 장면이 나오게 */
+        var t=(dur>0&&dur<1)?dur*0.5:0.4;
+        try{v.currentTime=Math.max(0,Math.min(t,dur>0?Math.max(0,dur-0.05):t));}catch(e){grab(dur,w,h);return;}
+        seekTimer=setTimeout(function(){grab(dur,w,h);},1800);
+      });
+      v.addEventListener('seeked',function(){
+        grab(isFinite(v.duration)?v.duration:0,v.videoWidth||0,v.videoHeight||0);
+      });
+      v.addEventListener('error',function(){finish(new Error('video_decode'));});
+      v.src=url;
+      try{v.load();}catch(e){}
+    });
+  }
 
   var toastTimer=null;
   function toast(msg){
@@ -1055,10 +1337,10 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     var v=readSchemaVersion();
     if(v<SCHEMA_VERSION){
       // v0 → v1: 바꾸는 내용 없음. 버전 이름표만 새로 붙인다(기존 기록·모르는 키는 그대로).
+      // v1 → v2: 기존 글·사진 기록은 하나도 건드리지 않는다. 영상은 새 기록부터 따로 보관(IndexedDB)된다.
       save(K_SCHEMA,String(SCHEMA_VERSION));
     }
     // 저장된 버전이 이 화면보다 높으면(새 버전이 먼저 저장한 경우) 되돌리지 않고 그대로 둔다.
-    // 다음 v2가 생기면 if(v<2){ ...추가만... } 형태로 이어 붙인다.
   }
   function getChild(){
     try{ var raw=load(K_CHILD); if(raw){var o=JSON.parse(raw); if(o&&o.name)return o;} }catch(e){}
@@ -1104,7 +1386,11 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   var editing=null;      /* 고치는 중인 순간 */
   var draftChapter='birth';
   var pendingPhoto=null; /* 저장할 사진(dataURL) */
-  var pendingVideo=null; /* 이 화면에서만 */
+  var pendingVideo=null; /* 저장할/고칠 영상 {id, blob, url, name, size, dur, w, h, thumb, type, existing} */
+  var originalVideoId=null; /* 고치기 전 원래 영상 id */
+  var videoJobSeq=0;     /* 늦게 끝난 영상 준비 작업 무시용 */
+  var saving=false, backupBusy=false, restoreBusy=false;
+  var playerUrl=null;
 
   /* ── 그리기: 프로필 ── */
   function renderProfile(){
@@ -1137,6 +1423,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 
   /* ── 그리기: 타임라인 ── */
   function mediaBadge(m){
+    if(m.video&&m.video.id)return '<span class="medal medal-video">▶ 영상'+(m.video.dur?' '+fmtDur(m.video.dur):'')+'</span>';
     if(m.media==='video')return '<span class="medal"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l10-6.5-10-6.5z" fill="#7C4A38"/></svg>15초 영상</span>';
     if(m.media==='voice')return '<span class="medal"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M8 8v8M16 9v6" stroke="#7C4A38" stroke-width="2.2" stroke-linecap="round"/></svg>목소리 12초</span>';
     if(m.photo)return '<span class="medal"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6h3l1.5-2h5L16 6h3v12H5z" stroke="#7C4A38" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#7C4A38" stroke-width="1.8"/></svg>사진</span>';
@@ -1149,8 +1436,13 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     return d===null?'':('D+'+d);
   }
   function artFor(m){
+    if(m.video&&m.video.thumb)return '<img src="'+esc(m.video.thumb)+'" alt="'+esc(m.title)+' 영상 첫 장면">';
     if(m.photo)return '<img src="'+esc(m.photo)+'" alt="'+esc(m.title)+' 사진">';
     if(m.art&&ART[m.art])return ART[m.art]();
+    if(m.video&&m.video.id)return '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="저장된 영상">'
+      +'<rect width="400" height="260" fill="#3B2F28"/>'
+      +'<circle cx="200" cy="122" r="34" fill="rgba(255,253,248,.92)"/><path d="M190 104v36l30-18-30-18z" fill="#7C4A38"/>'
+      +'<text x="200" y="206" text-anchor="middle" font-family="Gaegu, sans-serif" font-size="18" fill="#F8DFD4">영상이 저장돼 있어요</text></svg>';
     return '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="아직 사진이 없어요">'
       +'<rect width="400" height="260" fill="#F4EEE2"/>'
       +'<g stroke="#C6B7A6" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8">'
@@ -1159,7 +1451,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   }
   function momentHTML(m){
     var c=chapOf(m.chapter);
-    var foot = m.photo ? '눌러서 고치기' : (m.media ? '눌러서 고치기 · 사진도 넣을 수 있어요' : '＋ 사진·영상 넣기 · 눌러서 기록');
+    var foot = (m.photo||(m.video&&m.video.id)) ? '눌러서 고치기' : (m.media ? '눌러서 고치기 · 사진도 넣을 수 있어요' : '＋ 사진·영상 넣기 · 눌러서 기록');
     var grow='';
     if(m.growth){grow='<div class="mom-grow"><span>'+esc(m.growth)+'</span></div>';}
     return '<div class="mom" role="button" tabindex="0" data-open-moment="'+esc(m.id)+'" aria-label="'+esc(m.title)+' — 눌러서 고치기">'
@@ -1234,11 +1526,23 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
       +(a!==null?'만 '+a+'살':'')+(d!==null?' · 함께한 지 '+d.toLocaleString('ko-KR')+'일':'')+'</p>'
       +'<span class="cover-count">'+all.length+'개의 순간 · '+CHAPTERS.filter(function(c){return all.some(function(m){return m.chapter===c.id;});}).length+'개의 서랍</span>';
 
-    var html='';
+    var html='', hasVideo=false;
     all.forEach(function(m,i){
       var c=chapOf(m.chapter);
+      var isVid=!!(m.video&&m.video.id);
+      if(isVid)hasVideo=true;
+      var photoHTML;
+      if(isVid){
+        photoHTML='<div class="page-photo page-video" role="button" tabindex="0" data-play-video="'+esc(m.video.id)+'" aria-label="'+esc(m.title)+' 영상 재생">'
+          +artFor(m)
+          +'<span class="vid-badge">▶ 영상</span>'
+          +'<span class="vid-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l10-6.5-10-6.5z" fill="#7C4A38"/></svg></span>'
+          +'</div>';
+      }else{
+        photoHTML='<div class="page-photo">'+artFor(m)+'</div>';
+      }
       html+='<article class="page"><span class="page-gutter" aria-hidden="true"></span>'
-        +'<div class="page-photo">'+artFor(m)+'</div>'
+        +photoHTML
         +'<div class="page-date">'+dotDate(m.date)+'<span class="dp">'+esc(dayLabel(m)||c.label)+'</span></div>'
         +'<h3 class="page-title">'+esc(m.title)+'</h3>'
         +(m.note?'<p class="page-note">'+esc(m.note)+'</p>':'')
@@ -1249,6 +1553,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
       html+='<article class="page"><p class="page-empty">아직 담긴 순간이 없어요.<br>타임라인에서 첫 기록을 남겨 보세요.</p></article>';
     }
     $('pages').innerHTML=html;
+    if($('albumTip'))$('albumTip').hidden=!hasVideo;
   }
 
   function render(){
@@ -1290,6 +1595,41 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     document.body.classList.remove('locked');
     openSheetEl=null;
     $('confirmBox').classList.remove('show');
+    stopPlayer();
+  }
+
+  /* ── 영상 재생 창 ── */
+  function stopPlayer(){
+    var v=$('videoPlayer');
+    if(v){try{v.pause();v.removeAttribute('src');v.load();}catch(e){}}
+    if(playerUrl){try{URL.revokeObjectURL(playerUrl);}catch(e){}playerUrl=null;}
+    var stage=$('videoStage');if(stage)stage.innerHTML='';
+  }
+  function openVideoPlayer(videoId){
+    var all=allMoments(),m=null;
+    for(var i=0;i<all.length;i++){if(all[i].video&&all[i].video.id===videoId){m=all[i];break;}}
+    if(!m)return;
+    closeSheets();
+    $('videoSheetTitle').textContent=m.title||'우리 아이 영상';
+    $('videoSheetSub').textContent=(dotDate(m.date)?dotDate(m.date)+' · ':'')+'짧은 영상'+(m.video.dur?' '+fmtDur(m.video.dur):'');
+    $('videoHint').textContent='';
+    openSheet('videoSheet');
+    var stage=$('videoStage');
+    stage.innerHTML='<p class="video-msg">영상을 불러오는 중이에요…</p>';
+    var vid=m.video.id;
+    idbGet(vid).then(function(blob){
+      if(!$('videoSheet').classList.contains('open'))return;
+      if(!blob){
+        stage.innerHTML='<p class="video-msg">이 영상 파일을 이 휴대폰에서 찾지 못했어요.<br>「내 기록 지키기」의 전체 백업 파일에 영상이 들어 있다면 불러오기로 다시 볼 수 있어요.</p>';
+        return;
+      }
+      var url=URL.createObjectURL(blob);
+      playerUrl=url;
+      stage.innerHTML='<video id="videoPlayer" controls playsinline preload="metadata" src="'+url+'"></video>';
+      $('videoHint').textContent='영상은 이 휴대폰에만 보관돼요 · 앨범 인쇄에는 대표 장면 1장이 들어가요';
+    }).catch(function(){
+      stage.innerHTML='<p class="video-msg">이 브라우저에서는 영상을 불러올 수 없어요. 잠시 뒤 다시 눌러 주세요.</p>';
+    });
   }
 
   /* ── 사진 다루기 ── */
@@ -1320,40 +1660,117 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   }
 
   function renderMediaPreview(){
-    var box=$('uploadMedia'), idle=$('uploadIdle'), edit=$('uploadEdit'), note=$('mediaNote');
+    var box=$('uploadMedia'), idle=$('uploadIdle'), edit=$('uploadEdit');
     if(pendingPhoto){
       box.innerHTML='<img src="'+esc(pendingPhoto)+'" alt="넣을 사진 미리보기">';
       box.hidden=false;idle.style.display='none';edit.hidden=false;
-      note.classList.remove('show');
+      edit.textContent='다른 사진·영상으로 바꾸기';
       $('uploadBox').classList.add('upload-has');
     }else if(pendingVideo){
-      box.innerHTML='<video src="'+pendingVideo.url+'" controls playsinline muted></video>';
-      box.hidden=false;idle.style.display='none';edit.hidden=false;
-      note.classList.add('show');
+      var pv=pendingVideo;
+      if(pv.loading){
+        box.innerHTML='<span class="upload-loading">영상을 여는 중이에요…</span>';
+        edit.hidden=true;
+      }else if(pv.url){
+        box.innerHTML='<video src="'+pv.url+'" controls playsinline muted preload="metadata"'+(pv.thumb?' poster="'+esc(pv.thumb)+'"':'')+'></video>';
+        edit.hidden=false;edit.textContent='다른 사진·영상으로 바꾸기';
+      }else{
+        box.innerHTML=pv.thumb
+          ?'<img src="'+esc(pv.thumb)+'" alt="영상 첫 장면">'
+          :'<span class="upload-loading">영상 첫 장면을 불러오지 못했어요</span>';
+        edit.hidden=false;edit.textContent='다른 사진·영상으로 바꾸기';
+        if(pv.missing)showMediaNote('이 순간의 영상 파일을 이 휴대폰에서 찾지 못했어요. 새 영상을 넣거나, 전체 백업 파일에서 불러오면 다시 볼 수 있어요.','warn');
+      }
+      box.hidden=false;idle.style.display='none';
       $('uploadBox').classList.add('upload-has');
     }else{
       box.innerHTML='';box.hidden=true;idle.style.display='';edit.hidden=true;
-      note.classList.remove('show');
+      edit.textContent='다른 사진·영상으로 바꾸기';
       $('uploadBox').classList.remove('upload-has');
     }
+  }
+
+  function releasePendingVideoUrl(){
+    if(pendingVideo&&pendingVideo.url){
+      try{URL.revokeObjectURL(pendingVideo.url);}catch(e){}
+      pendingVideo.url=null;
+    }
+  }
+
+  /* ── 영상 고르기: 크기·저장 가능 여부 확인 → 첫 장면 썸네일 뽑기 → 미리보기 ── */
+  function handleVideoFile(file){
+    var type=videoTypeOf(file);
+    if(file.size>VIDEO_MAX_BYTES){
+      showMediaNote('이 영상은 '+fmtBytes(file.size)+'라서 25MB를 넘어요. 휴대폰에서 10~30초로 잘라서 넣어 주세요. 한 영상은 25MB까지 넣을 수 있어요.','warn');
+      toast('영상은 25MB까지 넣을 수 있어요');
+      return;
+    }
+    var job=++videoJobSeq;
+    hideMediaNote();
+    $('uploadMedia').hidden=false;$('uploadIdle').style.display='none';$('uploadEdit').hidden=true;
+    $('uploadMedia').innerHTML='<span class="upload-loading">영상 첫 장면을 가져오는 중이에요…</span>';
+    $('uploadBox').classList.add('upload-has');
+    idbProbe().then(function(ok){
+      if(job!==videoJobSeq)return null;
+      if(!ok){
+        renderMediaPreview();
+        showMediaNote('이 화면에서는 영상을 저장할 수 없어요(브라우저 보안 설정이나 앱 안 미리보기 화면일 수 있어요). 사파리·크롬 같은 브라우저에서 열거나, 사진으로 넣어 주세요.','warn');
+        toast('이 화면에서는 영상을 저장할 수 없어요');
+        return null;
+      }
+      var estP=(navigator.storage&&navigator.storage.estimate)
+        ?navigator.storage.estimate().catch(function(){return null;})
+        :Promise.resolve(null);
+      return estP.then(function(est){
+        return captureVideo(file,type).then(function(info){return {info:info,est:est};});
+      });
+    }).then(function(out){
+      if(!out)return;
+      if(job!==videoJobSeq){try{URL.revokeObjectURL(out.info.url);}catch(e){}return;}
+      releasePendingVideoUrl();
+      pendingPhoto=null;
+      var vtype=type||'video/mp4';
+      pendingVideo={id:null,existing:false,
+        blob:new Blob([file],{type:vtype}),
+        url:out.info.url,name:file.name||'영상',size:file.size,dur:out.info.dur||0,
+        w:out.info.w||0,h:out.info.h||0,thumb:out.info.thumb||null,type:vtype};
+      renderMediaPreview();
+      var notes=[],warn=false;
+      if(out.info.dur>VIDEO_LONG_SEC){
+        notes.push('영상이 '+Math.round(out.info.dur)+'초로 조금 길어요. 10~30초 정도 짧은 영상이 보기와 보관에 좋아요. 그래도 저장할 수 있어요.');
+        warn=true;
+      }else{
+        notes.push('영상 저장 준비가 됐어요. 「이 순간 저장하기」를 누르면 이 휴대폰에 보관돼요.');
+      }
+      if(!out.info.thumb)notes.push('첫 장면 그림은 만들지 못했어요. 영상은 그대로 저장돼요.');
+      if(out.est&&out.est.quota&&out.est.usage!=null){
+        var remain=out.est.quota-out.est.usage;
+        if(remain<file.size*2.5){
+          notes.push('이 휴대폰 저장 공간이 넉넉하지 않아요(남은 공간 약 '+fmtBytes(remain)+'). 공간을 조금 비운 뒤 저장하거나 더 짧은 영상으로 바꿔 주세요.');
+          warn=true;
+        }
+      }
+      showMediaNote(notes.join(' '),warn?'warn':'info');
+      toast('영상 준비 완료 · 「저장」을 누르면 보관돼요');
+    }).catch(function(){
+      if(job!==videoJobSeq)return;
+      renderMediaPreview();
+      showMediaNote('이 영상은 열 수 없어요. 다른 영상(MP4 등)을 골라 주세요.','warn');
+      toast('이 영상은 열 수 없어요');
+    });
   }
 
   $('fileInput').addEventListener('change',function(e){
     var file=e.target.files&&e.target.files[0];
     e.target.value='';
     if(!file)return;
-    if(/^video\//.test(file.type)){
-      if(pendingVideo&&pendingVideo.url)URL.revokeObjectURL(pendingVideo.url);
-      pendingVideo={url:URL.createObjectURL(file),name:file.name};
-      pendingPhoto=null;
-      renderMediaPreview();
-      toast('영상은 이 화면에서만 미리 볼 수 있어요');
-      return;
-    }
-    if(!/^image\//.test(file.type)){toast('사진이나 짧은 영상만 넣을 수 있어요');return;}
+    if(isVideoFile(file)){handleVideoFile(file);return;}
+    if(!/^image\//.test(file.type||'')){toast('사진이나 짧은 영상만 넣을 수 있어요');return;}
+    videoJobSeq++;
+    hideMediaNote();
     shrinkImage(file).then(function(dataUrl){
       pendingPhoto=dataUrl;
-      if(pendingVideo&&pendingVideo.url){URL.revokeObjectURL(pendingVideo.url);}
+      releasePendingVideoUrl();
       pendingVideo=null;
       renderMediaPreview();
     }).catch(function(){
@@ -1383,16 +1800,36 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   }
 
   function openMoment(moment, preset){
+    videoJobSeq++;
     closeSheets();
+    releasePendingVideoUrl();
     editing=moment||null;
     pendingPhoto=moment&&moment.photo?moment.photo:null;
     pendingVideo=null;
+    originalVideoId=moment&&moment.video&&moment.video.id?moment.video.id:null;
+    hideMediaNote();
+    if(moment&&moment.video&&moment.video.id){
+      var mv=moment.video;
+      var pv={existing:true,id:mv.id,blob:null,url:null,name:mv.name||'',size:mv.size||0,
+        dur:mv.dur||0,w:mv.w||0,h:mv.h||0,thumb:mv.thumb||null,type:mv.type||'video/mp4',
+        loading:true,missing:false};
+      pendingVideo=pv;
+      idbGetURL(mv.id).then(function(url){
+        if(pendingVideo!==pv){if(url){try{URL.revokeObjectURL(url);}catch(e){}}return;}
+        pv.loading=false;
+        if(url){pv.url=url;}else{pv.missing=true;}
+        renderMediaPreview();
+      }).catch(function(){
+        if(pendingVideo!==pv)return;
+        pv.loading=false;pv.missing=true;renderMediaPreview();
+      });
+    }
     renderMediaPreview();
 
     $('momentSheetTitle').textContent=moment?'이 순간 고치기':'새 순간 남기기';
     $('momentSheetSub').textContent=moment
-      ? (moment.sample?'예시로 채워 둔 기록이에요 · 사진을 넣어 우리 아이 기록으로 바꿔 보세요':'적어 둔 내용을 편하게 바꿔 보세요')
-      : '사진 한 장, 한 줄이면 충분해요';
+      ? (moment.sample?'예시로 채워 둔 기록이에요 · 사진·영상을 넣어 우리 아이 기록으로 바꿔 보세요':'적어 둔 내용을 편하게 바꿔 보세요')
+      : '사진·짧은 영상 한 개, 한 줄이면 충분해요';
     $('fTitle').value=moment?moment.title:(preset&&preset.title?preset.title:'');
     $('fDate').value=moment?moment.date:todayISO();
     updateDateHelp();
@@ -1422,7 +1859,20 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   });
 
   /* ── 저장 ── */
+  function finishMomentSave(obj,hadVideo){
+    closeSheets();
+    releasePendingVideoUrl();
+    pendingVideo=null;pendingPhoto=null;editing=null;originalVideoId=null;
+    render();
+    updateKeepUI(false);
+    toast(hadVideo?'저장했어요 · 영상은 이 휴대폰에 보관돼요':'저장했어요');
+    setTimeout(function(){
+      var el=document.querySelector('[data-open-moment="'+obj.id+'"]');
+      if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'smooth'});
+    },120);
+  }
   $('saveMoment').addEventListener('click',function(){
+    if(saving||backupBusy)return;
     var title=$('fTitle').value.trim();
     var date=$('fDate').value||todayISO();
     var note=$('fNote').value.trim();
@@ -1435,31 +1885,66 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
       toast('무슨 날인지 한 줄만 적어 주세요');
       return;
     }
+    if(pendingVideo&&pendingVideo.loading){toast('영상을 여는 중이에요. 잠시만 기다려 주세요');return;}
     var obj;
+    var newVid=(pendingVideo&&!pendingVideo.existing&&pendingVideo.blob)?pendingVideo:null;
     if(editing){
       obj={};for(var k in editing)obj[k]=editing[k];
       obj.title=title;obj.date=date;obj.note=note;obj.chapter=draftChapter;
       obj.growth=growth.join(' · ');
-      if(pendingPhoto)obj.photo=pendingPhoto; else delete obj.photo;
-      if(editing.media)delete obj.media; /* 사진을 새로 넣으면 배지 정리 */
+      if(pendingPhoto){
+        obj.photo=pendingPhoto; delete obj.video;
+      }else if(pendingVideo){
+        if(pendingVideo.existing&&editing.video&&editing.video.id===pendingVideo.id){
+          /* 고치기 전 그 영상 그대로 — obj.video 유지 */
+        }else{
+          delete obj.photo; delete obj.video;
+        }
+      }else{
+        delete obj.photo; delete obj.video;
+      }
+      if(editing.media)delete obj.media; /* 사진·영상을 새로 넣으면 배지 정리 */
       obj.updated=Date.now();
     }else{
       obj={id:uid(),title:title,date:date,note:note,chapter:draftChapter,
         growth:growth.join(' · '),created:Date.now(),order:Date.now()};
       if(pendingPhoto)obj.photo=pendingPhoto;
     }
-    if(!save(K_MOM+obj.id,JSON.stringify(obj))){
-      toast('사진이 많아 저장 공간이 꽉 찼어요. 사진 하나를 지우거나 작은 사진으로 바꿔 주세요.');
+    var oldVid=originalVideoId;
+    var hadVideo=!!(pendingVideo||(editing&&editing.video));
+    function commit(videoMeta,newBlobId){
+      if(videoMeta)obj.video=videoMeta;
+      if(!save(K_MOM+obj.id,JSON.stringify(obj))){
+        if(newBlobId){try{idbDelete(newBlobId).catch(function(){});}catch(e){}}
+        saving=false;$('saveMoment').disabled=false;
+        toast('사진이 많아 저장 공간이 꽉 찼어요. 사진 하나를 지우거나 작은 사진으로 바꿔 주세요.');
+        return;
+      }
+      if(oldVid&&(!obj.video||obj.video.id!==oldVid)){
+        try{idbDelete(oldVid).catch(function(){});}catch(e){}
+      }
+      saving=false;$('saveMoment').disabled=false;
+      finishMomentSave(obj,hadVideo);
+    }
+    if(newVid){
+      saving=true;$('saveMoment').disabled=true;
+      var vid='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      idbPut(vid,newVid.blob,{name:newVid.name,type:newVid.type,size:newVid.size}).then(function(){
+        var meta={id:vid,name:newVid.name||'영상',size:newVid.size||0,dur:newVid.dur||0,
+          w:newVid.w||0,h:newVid.h||0,type:newVid.type||'video/mp4',thumb:newVid.thumb||null};
+        commit(meta,vid);
+      }).catch(function(err){
+        saving=false;$('saveMoment').disabled=false;
+        var q=isQuotaError(err);
+        var msg=q
+          ?'휴대폰 저장 공간이 가득 차서 영상을 저장하지 못했어요. 사진이나 영상을 줄이거나, 「가벼운 백업」으로 남겨 주세요.'
+          :'영상을 저장하지 못했어요. 시크릿(비공개) 모드이거나 앱 안 미리보기 화면이면 저장이 막힐 수 있어요. 일반 브라우저에서 다시 열어 보거나 사진으로 넣어 주세요.';
+        showMediaNote(msg,'warn');
+        toast(q?'저장 공간이 부족해요':'영상을 저장하지 못했어요');
+      });
       return;
     }
-    var hadVideo=!!pendingVideo;
-    closeSheets();
-    render();
-    toast(hadVideo?'저장했어요 · 영상은 이번 화면에서만 보여요':'저장했어요');
-    setTimeout(function(){
-      var el=document.querySelector('[data-open-moment="'+obj.id+'"]');
-      if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'smooth'});
-    },120);
+    commit(null,null);
   });
 
   /* ── 지우기 ── */
@@ -1473,9 +1958,14 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   });
   $('yesDelete').addEventListener('click',function(){
     if(!editing)return;
+    var dv=editing.video&&editing.video.id?editing.video.id:null;
     try{remove(K_MOM+editing.id);}catch(e){}
+    if(dv){try{idbDelete(dv).catch(function(){});}catch(e){}}
     closeSheets();
+    releasePendingVideoUrl();
+    pendingVideo=null;pendingPhoto=null;editing=null;originalVideoId=null;
     render();
+    updateKeepUI(false);
     toast('지웠어요');
   });
 
@@ -1551,10 +2041,14 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     var closer=t.closest?t.closest('[data-close]'):null;
     if(closer){closeSheets();return;}
 
+    var playVid=t.closest?t.closest('[data-play-video]'):null;
+    if(playVid){openVideoPlayer(playVid.getAttribute('data-play-video'));return;}
+
     var openKeep=t.closest?t.closest('[data-open-keep]'):null;
     if(openKeep){
       $('keepBody').hidden=false;
       $('keepHead').setAttribute('aria-expanded','true');
+      updateKeepUI(true);refreshStorageLine();
       if($('keepSection').scrollIntoView)$('keepSection').scrollIntoView({behavior:'smooth',block:'center'});
       return;
     }
@@ -1568,6 +2062,12 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 
   document.addEventListener('keydown',function(e){
     if(e.key!=='Enter'&&e.key!==' ')return;
+    var playV=e.target.closest?e.target.closest('[data-play-video]'):null;
+    if(playV&&e.target===playV){
+      e.preventDefault();
+      openVideoPlayer(playV.getAttribute('data-play-video'));
+      return;
+    }
     var card=e.target.closest?e.target.closest('[data-open-moment]'):null;
     if(card&&e.target===card){
       e.preventDefault();
@@ -1612,36 +2112,171 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     $('guideHead').setAttribute('aria-expanded','false');
   }
 
-  /* ── 내 기록 지키기: 백업 파일 저장 · 백업 파일에서 불러오기 ── */
+  /* 보관 안내 접기 */
+  if($('mustHead')){
+    $('mustHead').addEventListener('click',function(){
+      var open=this.getAttribute('aria-expanded')==='true';
+      this.setAttribute('aria-expanded',open?'false':'true');
+      var lbl=$('mustToggleLabel');if(lbl)lbl.textContent=open?'펼쳐 보기':'접기';
+      saveS(S_MUST,open?'closed':'open');
+    });
+    if(loadS(S_MUST)==='closed'){
+      $('mustHead').setAttribute('aria-expanded','false');
+      var lbl=$('mustToggleLabel');if(lbl)lbl.textContent='펼쳐 보기';
+    }
+  }
+
+  /* ── 내 기록 지키기: 백업(가벼운/전체) · 불러오기 ── */
   var pendingRestore=null;
   function backupStatus(msg){ $('backupStatus').textContent=msg||''; }
-  function backupPayload(){
-    var moments=allMoments();
+  function videoListOf(moments){
+    return moments.filter(function(m){return m.video&&m.video.id;}).map(function(m){return m.video;});
+  }
+  function buildLightPayload(){
     return {app:BACKUP_APP,type:BACKUP_TYPE,
       schema_version:Math.max(SCHEMA_VERSION,readSchemaVersion()),
       exported_at:new Date().toISOString(),
       child:getChild(),
-      moments:moments};
+      moments:allMoments(),
+      videos_included:false};
   }
-  function downloadBackup(){
-    try{
-      var data=backupPayload();
-      var json=JSON.stringify(data,null,2);
-      var blob=new Blob([json],{type:'application/json'});
-      var url=URL.createObjectURL(blob);
-      var a=document.createElement('a');
-      a.href=url;
-      a.download='우리-아이-첫-순간-다이어리-백업-'+todayISO()+'.json';
-      document.body.appendChild(a);
-      a.click();
-      if(a.parentNode)a.parentNode.removeChild(a);
-      setTimeout(function(){try{URL.revokeObjectURL(url);}catch(e){}},4000);
-      var photoCount=data.moments.filter(function(m){return m.photo;}).length;
-      backupStatus('백업 파일을 저장했어요 · 순간 '+data.moments.length+'개 · 사진 '+photoCount+'장');
-      toast('백업 파일을 저장했어요');
-    }catch(e){
-      backupStatus('백업 파일을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+  function blobToDataURL(blob){
+    return new Promise(function(resolve,reject){
+      var fr=new FileReader();
+      fr.onload=function(){resolve(String(fr.result||''));};
+      fr.onerror=function(){reject(fr.error||new Error('read'));};
+      fr.readAsDataURL(blob);
+    });
+  }
+  function dataURLToBlob(dataUrl){
+    return fetch(dataUrl).then(function(r){return r.blob();}).catch(function(){
+      var parts=String(dataUrl).split(',');
+      if(parts.length<2)throw new Error('bad');
+      var mime=(parts[0].match(/data:([^;]+);base64/)||[])[1]||'video/mp4';
+      var bin=atob(parts[1]);
+      var len=bin.length,u8=new Uint8Array(len);
+      for(var i=0;i<len;i++)u8[i]=bin.charCodeAt(i);
+      return new Blob([u8],{type:mime});
+    });
+  }
+  function buildFullPayload(onProgress){
+    var moments=allMoments();
+    var payload={app:BACKUP_APP,type:BACKUP_TYPE,
+      schema_version:Math.max(SCHEMA_VERSION,readSchemaVersion()),
+      exported_at:new Date().toISOString(),
+      child:getChild(),
+      moments:moments,
+      videos_included:true,
+      videos:{}};
+    var vids=videoListOf(moments);
+    var chain=Promise.resolve();
+    vids.forEach(function(v,i){
+      chain=chain.then(function(){
+        if(onProgress)onProgress(i,vids.length);
+        return idbGet(v.id).then(function(blob){
+          if(!blob)return;
+          return blobToDataURL(blob).then(function(du){
+            payload.videos[v.id]={type:blob.type||v.type||'video/mp4',name:v.name||'',size:blob.size||v.size||0,data:du};
+          });
+        }).catch(function(){});
+      });
+    });
+    return chain.then(function(){return payload;});
+  }
+  function writeJSONFile(data,filename){
+    var json=JSON.stringify(data,null,2);
+    var blob=new Blob([json],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;
+    a.download=filename;
+    document.body.appendChild(a);
+    a.click();
+    if(a.parentNode)a.parentNode.removeChild(a);
+    setTimeout(function(){try{URL.revokeObjectURL(url);}catch(e){}},8000);
+    return blob.size;
+  }
+  function setBackupBusy(b){
+    ['backupBtn','backupFullBtn'].forEach(function(id){
+      var el=$(id);if(!el)return;
+      if(b)el.setAttribute('disabled','disabled');else el.removeAttribute('disabled');
+    });
+    var inp=$('backupInput');if(inp)inp.disabled=!!b;
+  }
+  function updateKeepUI(withSizes){
+    if(!$('backupFullBtn'))return;
+    var all=allMoments();
+    var vids=videoListOf(all);
+    var full=$('backupFullBtn'),fullLabel=$('backupFullLabel'),lightLabel=$('backupBtnLabel'),hint=$('keepHint');
+    var lightBytes=0;
+    if(withSizes){
+      try{lightBytes=new Blob([JSON.stringify(buildLightPayload())]).size;}catch(e){lightBytes=0;}
     }
+    if(vids.length){
+      var vsize=vids.reduce(function(a,v){return a+(Number(v.size)||0);},0);
+      full.hidden=false;
+      fullLabel.textContent='영상까지 전부 백업 저장'+(withSizes&&lightBytes?' (약 '+fmtBytes(lightBytes+vsize*1.37)+')':'');
+      $('backupBtn').classList.remove('keep-btn--primary');
+      $('backupBtn').classList.add('keep-btn--ghost');
+      lightLabel.textContent='가벼운 백업 (사진·글만)'+(withSizes&&lightBytes?' (약 '+fmtBytes(lightBytes)+')':'');
+      hint.textContent='「영상까지 전부 백업」은 사진·글·짧은 영상이 모두 한 파일에 담겨요. 「가벼운 백업」은 영상이 빠지고 영상 자리에는 첫 장면 사진만 남아요. 지금 폰에 있는 다른 기록은 그대로 남고, 같은 순간은 백업 파일 내용으로 바뀌어요.';
+    }else{
+      full.hidden=true;
+      $('backupBtn').classList.add('keep-btn--primary');
+      $('backupBtn').classList.remove('keep-btn--ghost');
+      lightLabel.textContent='내 기록 백업 파일 저장'+(withSizes&&lightBytes?' (약 '+fmtBytes(lightBytes)+')':'');
+      hint.textContent='백업 파일(.json) 하나에 아이 정보·사진·글이 모두 담겨요. 지금 폰에 있는 다른 기록은 그대로 남고, 같은 순간은 백업 파일 내용으로 바뀌어요.';
+    }
+  }
+  function refreshStorageLine(){
+    var el=$('keepSpace');if(!el)return;
+    var all=allMoments();
+    var vids=videoListOf(all);
+    var vsize=vids.reduce(function(a,v){return a+(Number(v.size)||0);},0);
+    var s='지금 이 휴대폰에 보관 중 · 순간 '+all.length+'개 · 사진 '+all.filter(function(m){return m.photo;}).length+'장 · 영상 '+vids.length+'개'+(vids.length?'(약 '+fmtBytes(vsize)+')':'');
+    el.textContent=s;
+    if(navigator.storage&&navigator.storage.estimate){
+      navigator.storage.estimate().then(function(est){
+        if(!est||!est.quota)return;
+        var remain=est.quota-(est.usage||0);
+        el.textContent=s+' · 이 브라우저가 쓰는 공간 약 '+fmtBytes(est.usage||0)+' (남은 공간 약 '+fmtBytes(remain)+')';
+      }).catch(function(){});
+    }
+  }
+  function downloadBackup(mode){
+    if(backupBusy)return;
+    var isFull=(mode==='full');
+    if(!isFull){
+      try{
+        var data=buildLightPayload();
+        var size=writeJSONFile(data,'우리-아이-첫-순간-다이어리-백업-'+todayISO()+'.json');
+        var photoCount=data.moments.filter(function(m){return m.photo;}).length;
+        var vidCount=videoListOf(data.moments).length;
+        backupStatus('백업 파일을 저장했어요 · 순간 '+data.moments.length+'개 · 사진 '+photoCount+'장'
+          +(vidCount?' · 영상 '+vidCount+'개는 첫 장면 사진으로 남아요':'')+' · 약 '+fmtBytes(size));
+        toast('백업 파일을 저장했어요');
+      }catch(e){
+        backupStatus('백업 파일을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+      }
+      return;
+    }
+    backupBusy=true;setBackupBusy(true);
+    backupStatus('영상을 준비하고 있어요… 파일이 커서 잠시 걸릴 수 있어요.');
+    setTimeout(function(){
+      buildFullPayload(function(i,n){backupStatus('영상을 준비하고 있어요… ('+(i+1)+'/'+n+')');})
+        .then(function(data){
+          var size=writeJSONFile(data,'우리-아이-첫-순간-다이어리-전체백업-'+todayISO()+'.json');
+          var photoCount=data.moments.filter(function(m){return m.photo;}).length;
+          var savedVids=Object.keys(data.videos||{}).length;
+          var missed=videoListOf(data.moments).length-savedVids;
+          var msg='전체 백업 파일을 저장했어요 · 순간 '+data.moments.length+'개 · 사진 '+photoCount+'장 · 영상 '+savedVids+'개 · 약 '+fmtBytes(size);
+          if(missed)msg+=' · 영상 파일 '+missed+'개는 찾지 못해 빼고 저장했어요';
+          backupStatus(msg);
+          toast('전체 백업 파일을 저장했어요');
+        }).catch(function(){
+          backupStatus('전체 백업 파일을 만들지 못했어요. 파일이 너무 크면 영상을 줄이거나 「가벼운 백업」을 눌러 주세요.');
+        }).then(function(){backupBusy=false;setBackupBusy(false);});
+    },80);
   }
   function cleanMoment(raw){
     if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
@@ -1652,6 +2287,22 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     if(typeof o.date!=='string')o.date='';
     if(typeof o.chapter!=='string')o.chapter='first';
     if(o.photo!=null && !(typeof o.photo==='string' && /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(o.photo)))delete o.photo;
+    if(o.video!=null){
+      var v=o.video;
+      if(!v||typeof v!=='object'||Array.isArray(v)||typeof v.id!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(v.id)){
+        delete o.video;
+      }else{
+        var nv={id:v.id};
+        nv.name=typeof v.name==='string'?v.name.slice(0,120):'';
+        nv.size=(typeof v.size==='number'&&v.size>=0)?v.size:0;
+        nv.dur=(typeof v.dur==='number'&&isFinite(v.dur)&&v.dur>=0)?v.dur:0;
+        nv.w=(typeof v.w==='number'&&v.w>0)?v.w:0;
+        nv.h=(typeof v.h==='number'&&v.h>0)?v.h:0;
+        nv.type=typeof v.type==='string'?v.type.slice(0,40):'';
+        nv.thumb=(typeof v.thumb==='string' && /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(v.thumb))?v.thumb:null;
+        o.video=nv;
+      }
+    }
     return o;
   }
   function parseBackup(text){
@@ -1671,41 +2322,98 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
       if(m)out.push(m);else skipped++;
     }
     if(!child&&!out.length)return {ok:false,reason:'format'};
+    /* 영상 파일(있으면) — 백업에 들어 있는 것만 받는다 */
+    var videos={},badVideos=0,vc=0;
+    if(obj.videos&&typeof obj.videos==='object'&&!Array.isArray(obj.videos)){
+      var keys=Object.keys(obj.videos);
+      for(var j=0;j<keys.length;j++){
+        var vid=keys[j];
+        if(!/^[A-Za-z0-9_-]{1,64}$/.test(vid)){badVideos++;continue;}
+        var rec=obj.videos[vid];
+        if(!rec||typeof rec!=='object'||typeof rec.data!=='string'||!/^data:video\/[A-Za-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/.test(rec.data)){badVideos++;continue;}
+        if(vc>=500){badVideos++;continue;}
+        var rtype=(typeof rec.type==='string'&&/^video\//.test(rec.type))?rec.type:'video/mp4';
+        videos[vid]={type:rtype,name:typeof rec.name==='string'?rec.name.slice(0,120):'',
+          size:(typeof rec.size==='number'&&rec.size>=0)?rec.size:Math.round((rec.data.length-22)*3/4),data:rec.data};
+        vc++;
+      }
+    }
     var sv=parseInt(obj.schema_version,10);
-    return {ok:true,child:child,moments:out,skipped:skipped,
+    return {ok:true,child:child,moments:out,skipped:skipped,videos:videos,badVideos:badVideos,
+      videosIncluded:!!obj.videos_included,
       schemaVersion:(isNaN(sv)||sv<1)?1:sv,
       exportedAt:typeof obj.exported_at==='string'?obj.exported_at:''};
   }
   function applyRestore(){
-    if(!pendingRestore)return;
+    if(!pendingRestore||restoreBusy)return;
     var data=pendingRestore;pendingRestore=null;
+    restoreBusy=true;
     $('restoreConfirm').hidden=true;
-    var fail=0,added=0,updated=0;
-    if(data.child){
-      if(!save(K_CHILD,JSON.stringify(data.child)))fail++;
-    }
-    data.moments.forEach(function(m){
-      var key=K_MOM+m.id;
-      var had=load(key)!=null;
-      if(save(key,JSON.stringify(m))){if(had)updated++;else added++;}
-      else fail++;
+    $('yesRestore').disabled=true;
+    backupStatus('불러오는 중이에요… 잠시만 기다려 주세요.');
+    var vids=data.videos||{};
+    var vkeys=Object.keys(vids);
+    var vOk=0,vFail=0,vConverted=0,vKept=0;
+    var chain=Promise.resolve();
+    vkeys.forEach(function(vid){
+      chain=chain.then(function(){
+        return dataURLToBlob(vids[vid].data).then(function(blob){
+          if(!blob.type)blob=new Blob([blob],{type:vids[vid].type||'video/mp4'});
+          return idbPut(vid,blob,{type:vids[vid].type||blob.type,name:vids[vid].name||'',size:blob.size});
+        }).then(function(){vOk++;}).catch(function(){vFail++;});
+      });
     });
-    migrate();
-    render();
-    var msg='불러왔어요 · 새 기록 '+added+'개'+(updated?' · 바뀐 기록 '+updated+'개':'');
-    if(data.skipped)msg+=' · 읽을 수 없어 건너뛴 항목 '+data.skipped+'개';
-    if(fail)msg+=' · 저장 공간이 부족해 '+fail+'개는 저장하지 못했어요';
-    if(data.schemaVersion>SCHEMA_VERSION)msg+=' (더 새로운 버전에서 만든 백업이라 아는 내용만 불러왔어요)';
-    backupStatus(msg);
-    toast(fail?'일부만 불러왔어요':'백업 파일에서 불러왔어요');
+    chain.then(function(){
+      var moments=[];
+      data.moments.forEach(function(m){var c={};for(var k in m)c[k]=m[k];moments.push(c);});
+      var c2=Promise.resolve();
+      moments.forEach(function(m){
+        if(!(m.video&&m.video.id)||vids[m.video.id])return;
+        c2=c2.then(function(){
+          return idbHas(m.video.id).catch(function(){return false;}).then(function(has){
+            if(has){vKept++;return;}
+            if(m.video.thumb){m.photo=m.video.thumb;delete m.video;if(m.media)delete m.media;vConverted++;}
+          });
+        });
+      });
+      return c2.then(function(){return moments;});
+    }).then(function(moments){
+      var fail=0,added=0,updated=0;
+      if(data.child){if(!save(K_CHILD,JSON.stringify(data.child)))fail++;}
+      moments.forEach(function(m){
+        var key=K_MOM+m.id;
+        var had=load(key)!=null;
+        if(save(key,JSON.stringify(m))){if(had)updated++;else added++;}
+        else fail++;
+      });
+      migrate();
+      render();
+      updateKeepUI(false);
+      var msg='불러왔어요 · 새 기록 '+added+'개'+(updated?' · 바뀐 기록 '+updated+'개':'');
+      if(vOk)msg+=' · 영상 '+vOk+'개';
+      if(vConverted)msg+=' · 영상 '+vConverted+'개는 첫 장면 사진으로 불러왔어요';
+      if(data.skipped)msg+=' · 읽을 수 없어 건너뛴 항목 '+data.skipped+'개';
+      if(vFail||fail)msg+=' · 저장 공간이 부족해 '+(vFail+fail)+'개는 저장하지 못했어요';
+      if(data.schemaVersion>SCHEMA_VERSION)msg+=' (더 새로운 버전에서 만든 백업이라 아는 내용만 불러왔어요)';
+      backupStatus(msg);
+      refreshStorageLine();
+      toast((vFail||fail)?'일부만 불러왔어요':'백업 파일에서 불러왔어요');
+      restoreBusy=false;$('yesRestore').disabled=false;
+    }).catch(function(){
+      restoreBusy=false;$('yesRestore').disabled=false;
+      backupStatus('백업 파일을 불러오지 못했어요. 파일이 너무 크거나 형식이 달라요. 잠시 뒤 다시 눌러 주세요.');
+      toast('불러오지 못했어요');
+    });
   }
-  $('backupBtn').addEventListener('click',downloadBackup);
+  $('backupBtn').addEventListener('click',function(){downloadBackup('light');});
+  $('backupFullBtn').addEventListener('click',function(){downloadBackup('full');});
   $('backupInput').addEventListener('change',function(e){
     var file=e.target.files&&e.target.files[0];
     e.target.value='';
-    if(!file)return;
+    if(!file||restoreBusy)return;
     pendingRestore=null;$('restoreConfirm').hidden=true;
-    if(file.size>25*1024*1024){backupStatus('백업 파일이 너무 커요(25MB 넘음). 「내 기록 백업 파일 저장」으로 만든 파일을 골라 주세요.');return;}
+    if(file.size>MAX_BACKUP_READ){backupStatus('백업 파일이 너무 커요(150MB 넘음). 영상을 줄이거나 「가벼운 백업」으로 나눠 보관해 주세요.');return;}
+    if(file.size>40*1024*1024)backupStatus('백업 파일을 읽는 중이에요… 파일이 커서 잠시 걸릴 수 있어요.');
     var reader=new FileReader();
     reader.onload=function(){
       var parsed=parseBackup(String(reader.result||''));
@@ -1717,9 +2425,14 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
       }
       pendingRestore=parsed;
       var photos=parsed.moments.filter(function(m){return m.photo;}).length;
+      var vMeta=parsed.moments.filter(function(m){return m.video&&m.video.id;}).length;
+      var vIn=Object.keys(parsed.videos||{}).length;
       var when=parsed.exportedAt?(parsed.exportedAt.slice(0,10).replace(/-/g,'.')+' 저장'):'';
+      var vtxt='';
+      if(vMeta)vtxt=' · 영상 '+vMeta+'개'+(vIn?'':' — 첫 장면 사진으로 불러와요');
+      else if(vIn)vtxt=' · 영상 '+vIn+'개';
       $('restoreSummary').textContent='백업 파일을 찾았어요 · 「'+(parsed.child&&parsed.child.name?parsed.child.name:'우리 아이')+'」의 순간 '
-        +parsed.moments.length+'개(사진 '+photos+'장)'+(when?' · '+when:'');
+        +parsed.moments.length+'개(사진 '+photos+'장'+vtxt+')'+(when?' · '+when:'');
       $('restoreConfirm').hidden=false;
       backupStatus('지금 이 폰에는 순간 '+allMoments().length+'개가 있어요. 아래 「불러오기」를 누르면 합쳐요.');
     };
@@ -1734,6 +2447,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
     var open=$('keepBody').hidden;
     $('keepBody').hidden=!open;
     this.setAttribute('aria-expanded',String(open));
+    if(open){updateKeepUI(true);refreshStorageLine();}
   });
 
   /* ── 시작 ── */
@@ -1742,6 +2456,8 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
   child=getChild();
   render();
   setView(view);
+  updateKeepUI(false);
+  idbProbe();    /* 영상 보관함을 쓸 수 있는지 미리 확인 (못 쓰면 영상 고를 때 안내) */
   $('addBtn').innerHTML=(view==='album')
     ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V4h10v4M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6" rx="1.2" stroke="currentColor" stroke-width="1.8"/></svg> 종이 책처럼 인쇄하기'
     : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> 새 순간 기록하기';
