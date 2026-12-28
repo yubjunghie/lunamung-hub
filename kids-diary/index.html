@@ -346,6 +346,28 @@ body[data-mode="album"] .guide{display:none}
 .foot-link:active{background:var(--paper)}
 .foot-link--feedback{color:#2F4439;background:rgba(220,231,223,.9);box-shadow:inset 0 0 0 1.4px rgba(63,74,66,.24)}
 
+/* ── 의견·건의 (유튜브 댓글 유도) ── */
+.voice{max-width:620px;margin:22px auto 0;padding:16px 15px 12px;border-radius:16px;text-align:center;
+  background:linear-gradient(180deg,rgba(248,223,212,.72),rgba(249,235,200,.55));
+  box-shadow:inset 0 0 0 1.5px rgba(138,70,50,.18), var(--shadow-card);word-break:keep-all}
+.voice-title{display:flex;align-items:center;justify-content:center;gap:7px;margin:0;
+  font-family:var(--font-label);font-size:18px;color:var(--ink);line-height:1.3}
+.voice-title .v-ico{display:inline-flex;color:#8A4632;flex:0 0 auto}
+.voice-desc{margin:7px 2px 0;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.voice-desc b{color:var(--ink);font-weight:700}
+.voice-cta{margin-top:12px;width:100%;min-height:54px;border-radius:14px;padding:10px 14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  background:linear-gradient(180deg,#9A5039,#87422E);color:#FFF7EF;
+  font-family:var(--font-label);font-size:17px;line-height:1.3;
+  box-shadow:0 12px 22px -16px rgba(107,43,22,.9), inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .14s ease}
+.voice-cta:active{transform:translateY(1px) scale(.995)}
+.voice-cta svg{flex:0 0 auto}
+.voice-like{margin:9px 2px 0;font-size:13px;font-weight:700;line-height:1.55;color:var(--rose-ink)}
+.voice-alt{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--taupe)}
+.voice-alt a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;
+  color:var(--taupe);text-decoration:underline;text-underline-offset:3px}
+
 /* ── 무료 베타 안내 ── */
 .beta-pill{display:inline-flex;align-items:center;font-family:var(--font-label);font-size:11.5px;
   font-weight:400;color:#5C4033;background:var(--butter);border-radius:999px;padding:2px 9px;
@@ -571,7 +593,7 @@ body[data-mode="album"] .must{display:none}
 /* ── 인쇄 ── */
 @media print{
   body{background:#fff}
-  .motes,.topbar,.hero,.patch,.guide,.must,.tabs-wrap,.today-line,.list,.bottombar,.foot,.keep,.album-actions,
+  .motes,.topbar,.hero,.patch,.guide,.must,.tabs-wrap,.today-line,.list,.bottombar,.foot,.keep,.voice,.album-actions,
   .prompt-line,.toast,.backdrop,.sheet{display:none!important}
   .vid-play{display:none!important}
   .app{max-width:none;padding:0}
@@ -705,7 +727,7 @@ body[data-mode="album"] .must{display:none}
         종이 책처럼 인쇄하기
       </button>
       <p class="prompt-line">아이 졸업식이나 스무 살에 <b>진짜 책</b>으로 선물하고 싶다면<br>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfHmAB_UKsXDNTEg3sgzkPZmTmi1-NMTua-5xET4pYLGdq1sQ/viewform" target="_blank" rel="noopener">「의견 · 아이디어 남기기」로 알려 주세요</a>
+        <a href="https://youtube.com/shorts/WuGXYoOhSLQ" target="_blank" rel="noopener noreferrer">「유튜브 댓글」로 알려 주세요</a>
       </p>
     </div>
   </section>
@@ -754,6 +776,24 @@ body[data-mode="album"] .must{display:none}
     </div>
   </section>
 
+  <!-- 의견 · 건의 (유튜브 댓글 유도) -->
+  <section class="voice" id="voiceSection" aria-labelledby="voiceTitle">
+    <h2 class="voice-title" id="voiceTitle">
+      <span class="v-ico" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-5.6l-3.9 3v-3H7a2.5 2.5 0 0 1-2.5-2.5v-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9.2h7M8.5 12h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      다음 업데이트, 함께 만들어요
+    </h2>
+    <p class="voice-desc">건의, 수정할 점, 추가됐으면 하는 기능이 있다면 <b>유튜브 영상 댓글</b>로 편하게 남겨 주세요.<br>
+      하나씩 읽고 다음 업데이트에 반영해요 😊</p>
+    <a class="voice-cta" href="https://youtube.com/shorts/WuGXYoOhSLQ" target="_blank" rel="noopener noreferrer">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.2l4.8 2.8-4.8 2.8V9.2Z" fill="currentColor"/></svg>
+      유튜브 댓글로 건의·아이디어 남기기
+    </a>
+    <p class="voice-like">도움이 되셨다면 구독과 좋아요도 눌러 주세요! 💛</p>
+    <p class="voice-alt"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfHmAB_UKsXDNTEg3sgzkPZmTmi1-NMTua-5xET4pYLGdq1sQ/viewform" target="_blank" rel="noopener noreferrer">비공개로 남기고 싶다면 (익명 설문)</a></p>
+  </section>
+
   <footer class="foot">
     <p class="foot-lead"><span class="beta-pill">무료 베타</span> <b>우리 아이 첫 순간 다이어리</b> · 루나멍 스튜디오</p>
     <p>사진·영상·글은 <b>이 휴대폰 브라우저에만</b> 저장돼요. 브라우저 기록을 지우거나 폰을 바꾸기 전에 「내 기록 지키기」에서 백업 파일을 저장해 두세요.<br>
@@ -762,7 +802,7 @@ body[data-mode="album"] .must{display:none}
     광고·추적 스크립트 없이 무료로 만들어요.</p>
     <div class="foot-links">
       <button type="button" class="foot-link" data-open-keep>내 기록 지키기</button>
-      <a class="foot-link foot-link--feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfHmAB_UKsXDNTEg3sgzkPZmTmi1-NMTua-5xET4pYLGdq1sQ/viewform" target="_blank" rel="noopener">💬 의견 · 아이디어 남기기</a>
+      <a class="foot-link foot-link--feedback" href="https://youtube.com/shorts/WuGXYoOhSLQ" target="_blank" rel="noopener noreferrer">💬 유튜브 댓글로 의견 남기기</a>
       <a class="foot-link" href="../">← 무료 허브</a>
     </div>
   </footer>
