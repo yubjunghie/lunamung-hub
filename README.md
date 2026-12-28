@@ -15,7 +15,7 @@ Official one-page free link hub for **Luna Mung & Friends** (public GitHub Pages
 | ① 친구랑 놀기 | `#minigame` | 모임에서 바로 · 붕어빵 복불복 | 「루나멍 붕어빵 복불복」 (`./games/bungeoppang/`) · YouTube 야외 게임 1분 컷 1화(`youtube.com/shorts/m1FuMGa5lE4`) |
 | ② 일상 공감 1분 | `#shorts` | 출근길·퇴근길 1분 쇼츠 | YouTube `@lunamung.studio` · Instagram `@lunamung.studio` · Facebook `LUNA MUNG Studio` · 대표 쇼츠(`youtube.com/shorts/wAkS4cD9nDo`) |
 | ③ 아이와 배우기 (루나멍 키즈) | `#kids` | 유아·초등 부모님 · 무료 학습 | 무료 두뇌놀이 워크북 맛보기 3쪽 · 입체 스토리 큐브 DIY · 비밀 보물찾기 DIY · **「우리 아이 첫 순간 다이어리」 무료 베타(`kids-diary/`)** · 루나멍 두뇌놀이터 미니앱 · 「루나멍 키즈 \| LunaMung Kids」 채널 오픈 준비 중 배지 |
-| ④ 책·스티커 보기 | `#books` | 선물용 책 · 이모티콘·스티커 | Amazon 작가 페이지(`amazon.com/author/dongyubcha`) · KDP 6권(Live) · 크몽 전자책 2종(Kmong `#947473`·`#954067`) · 크몽 스토어 · 이모티콘·스티커 안내 |
+| ④ 책·스티커 보기 | `#books` | 선물용 책 · 이모티콘·스티커 | Amazon 작가 페이지(`amazon.com/author/dongyubcha`) · **Cozy Seoul Cafe 무료 컬러 가이드(`cozy-seoul-cafe-guide/`)** · KDP 6권(Live) · 크몽 전자책 2종(Kmong `#947473`·`#954067`) · 크몽 스토어 · 이모티콘·스티커 안내 |
 | ⑤ 추억 남기기 | `#time-capsule` | 가족·연인 타임캡슐 · 2027 신년표 · 힐링 | 2027 만다라트·30일 펀치카드(`#newyear`) · 만년형 추억 타임캡슐 한·영 4종 · 호루미 미니드라마 EP1(`youtube.com/shorts/j1TtEKVdPeY`) · 허그 힐링 룸 미니앱 |
 
 ### 2026-12-27 상단 2027 신년 시즌 배너 (`#newyear-banner`)
@@ -60,6 +60,7 @@ Official one-page free link hub for **Luna Mung & Friends** (public GitHub Pages
 | 🎬 대표 쇼츠 (기존) | https://youtube.com/shorts/wAkS4cD9nDo |
 | 🧠 루나멍 두뇌놀이터 미니앱 | `pickle://mini-app?id=d8632e08-1eb2-4c4d-9e99-9954a43ef5c0` (Pickle 앱에서 열림) |
 | 📔 우리 아이 첫 순간 다이어리 (무료 베타) | [`kids-diary/`](kids-diary/) — https://yubjunghie.github.io/lunamung-hub/kids-diary/ |
+| 🎨 Cozy Seoul Cafe 무료 컬러 가이드 | [`cozy-seoul-cafe-guide/`](cozy-seoul-cafe-guide/) — https://yubjunghie.github.io/lunamung-hub/cozy-seoul-cafe-guide/ |
 | 💬 다이어리 의견 · 아이디어 (Google Form) | https://docs.google.com/forms/d/e/1FAIpQLSfHmAB_UKsXDNTEg3sgzkPZmTmi1-NMTua-5xET4pYLGdq1sQ/viewform (formId `1TppEAPhjx3qyECPuillijBVtqHauQHmTtBWx9eAg4u8`) |
 | 🫂 허그 힐링 룸 미니앱 | `pickle://mini-app?id=dabfbbdd-ef51-4769-9a12-9a04db1a0b0d` (Pickle 앱에서 열림) |
 
@@ -81,6 +82,8 @@ Official one-page free link hub for **Luna Mung & Friends** (public GitHub Pages
 - `assets/Our_Year_Every_Year_Couples_Capsule_EN.pdf` — "Our Year, Every Year — Couple Time Capsule" English edition (A4, 10 pages, undated)
 - `games/bungeoppang/` — 「루나멍 붕어빵 복불복」 무료 미니게임 (2~8명 · 잠금 없음, v1.0 live). Back link `../../` → hub.
 - `kids-diary/index.html` — 「우리 아이 첫 순간 다이어리」 무료 베타 웹앱 (2026-12-28 배포). Source copy: `work/kids-first-moments/index.html` (Pickle 미니앱 원본은 그대로 보존). 0원 · 서버 없음: 데이터는 보는 사람의 브라우저 `localStorage`(`kfm.child`, `kfm.moment.*`, `kfm.seed`, `kfm.schema_version=1`)에만 저장. 「내 기록 지키기」 접이식 섹션에서 `.json` 백업 저장·불러오기(같은 id는 합치고 다른 기록은 보존, 모르는 키·상위 `schema_version`은 건드리지 않음), 「의견 · 아이디어 남기기」 Google Form 링크, 무료 베타·미리보기 영상 안내를 포함. 3걸음 UX·오트밀 리넨 팔레트 유지, 공개 웹용으로 Google Fonts(Hahmlet·Jua·Gaegu·Noto Sans KR)만 추가(JS·쿠키·광고·추적 없음).
+- `cozy-seoul-cafe-guide/index.html` — 『Cozy Seoul Cafe』(KDP 6탄, ASIN `B0HX1DJH49`, 70쪽) 무료 컬러 레퍼런스 가이드 (2026-12-28 추가). 영문 메인 + 짧은 한글 안내: 추천 팔레트 6세트(각 5색, HEX 코드 탭 복사) · 색연필·마커·수성펜 초보자 팁과 3단계 그라데이션 · 14-Day Cafe Lessons 맛보기 5개(Day 1·2·3·13·14, 책 쪽수 표기) · Amazon 바로가기 `https://www.amazon.com/dp/B0HX1DJH49` · 이 페이지 URL의 QR 코드. 팔레트는 책 표지에서 추출한 색과 실제 수록 장면(NO.01~NO.40)·단어(한옥·벚꽃·딸기·말차·달·한복 등)에 맞췄고, 문의·쪽수는 70쪽 페이퍼백 판형의 인쇄 쪽수. 광고·쿠키·추적·개인정보 수집 0(클릭 시 클립보드 복사만, 저장 없음). QR 원본·카드 PNG·SVG: `downloads/kdp-color-guide/`.
+- `cozy-seoul-cafe-guide/assets/` — `cozy-seoul-cafe-cover.jpg`(표지, 620px) · `cozy-seoul-cafe-guide-qr.png`(1080×1080) · `cozy-seoul-cafe-guide-qr.svg`(벡터).
 - `preview.html` — helper that shows the hub inside a 390 × 844 phone frame for mobile QA (noindex)
 
 ## Sub2Unlock — subscriber free unlock (added 2026-12-21, unchanged in 5-drawer layout)
@@ -102,6 +105,7 @@ All eleven free PDF links (3-page sample, treasure hunt DIY sample, story cube D
 - 2026-12-26 — 「첫 방문자 3초 규칙 · 5개 서랍」 개편: first screen holds 5 drawer cards (① 직장인 1분 쇼츠 ② 놀이·내기 게임 ③ 루나멍 키즈 ④ 컬러링북·전자책 ⑤ 타임캡슐·힐링), all old links/files preserved, new links added (SNS official handles, author page, 2 extra KDP books, 2 Kmong e-books, outdoor game EP1, Horumi EP1 video, 2 Pickle mini-apps). Backup of the previous `index.html`: `downloads/lunamung-hub-reorg/index_backup_2026-12-26.html`.
 - 2026-12-27 — 동사형 5개 서랍 이름(`① 친구랑 놀기 ② 일상 공감 1분 ③ 아이와 배우기 ④ 책·스티커 보기 ⑤ 추억 남기기`) + 게임을 ①로 올린 순서 변경 + 상단 2027 신년 시즌 배너(`#newyear-banner`). 로컬 수정만 완료(커밋·push는 동엽 님 승인 후). 백업: `downloads/hub-reorg-2026-12-27/index_backup_2026-12-27.html`.
 - 2026-12-28 — ③ 아이와 배우기 서랍 맨 앞에 「📔 우리 아이 첫 순간 다이어리」 무료 베타 카드(`./kids-diary/`) 추가. 새 파일 `kids-diary/index.html`(단일 파일), 의견 수집은 Google Form(비공개 응답, 이메일 수집 없음). 기존 카드·링크·5개 서랍 구조는 하나도 지우지 않음.
+- 2026-12-28 (2) — ④ 책·스티커 보기 서랍 상단 카드에 「🎨 Cozy Seoul Cafe 무료 컬러 가이드」(`./cozy-seoul-cafe-guide/`) 추가, KDP 목록 아래 한 줄 안내 링크 추가. 새 폴더 `cozy-seoul-cafe-guide/`(`index.html` + `assets/` 표지·QR 3개). 기존 카드·링크·파일은 하나도 지우지 않음. 백업: `downloads/hub-reorg-2026-12-28/index_backup_2026-12-28.html`.
 
 ## Updating
 

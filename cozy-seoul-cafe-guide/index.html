@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Cozy Seoul Cafe — Free Color Guide · 6 Palettes, Coloring Tips &amp; Cafe Korean | LUNA MUNG Studio</title>
+<meta name="description" content="A free companion color guide for Cozy Seoul Cafe (Learn Hangul &amp; Color with LunaMung). Six cozy palettes with one-tap HEX copy, beginner coloring tips for pencils, markers and water pens, and a taste of the 14-day cafe Korean lessons.">
+<meta name="theme-color" content="#FFF8EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LUNA MUNG Studio">
+<meta property="og:title" content="Cozy Seoul Cafe — Free Color Guide (6 palettes + cafe Korean)">
+<meta property="og:description" content="Tap a color to copy its HEX code. 6 warm Seoul cafe palettes for the 40 coloring scenes of Cozy Seoul Cafe, beginner tips, and 5 cafe Korean phrases.">
+<meta property="og:url" content="https://yubjunghie.github.io/lunamung-hub/cozy-seoul-cafe-guide/">
+<meta property="og:image" content="https://yubjunghie.github.io/lunamung-hub/cozy-seoul-cafe-guide/assets/cozy-seoul-cafe-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/lunamung.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fff8ee;
+    --paper:#fffdf8;
+    --ink:#3a2a20;
+    --ink-soft:#7a6354;
+    --ink-faint:#967f6e;
+    --latte:#8a5a3b;
+    --latte-deep:#6b4a32;
+    --caramel:#c98f5e;
+    --blossom:#f6bdb6;
+    --blossom-soft:#fce3df;
+    --matcha:#8fa365;
+    --matcha-deep:#6f8549;
+    --matcha-soft:#e7eed8;
+    --honey:#f3c688;
+    --honey-soft:#fdeccb;
+    --line:#f0dfcc;
+    --coral:#de5238;
+    --display:"Fredoka","Jua","Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif;
+    --body:"Nunito","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.55;
+    background:
+      radial-gradient(520px 340px at 6% -4%, #ffe2cf 0%, rgba(255,226,207,0) 68%),
+      radial-gradient(460px 320px at 102% 8%, #e2ecd5 0%, rgba(226,236,213,0) 64%),
+      radial-gradient(420px 360px at 50% 108%, #fde3dc 0%, rgba(253,227,220,0) 62%),
+      var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p{margin:0}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:3px solid #3f7fd6;outline-offset:2px;border-radius:8px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 14px}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px 4px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;
+    border-radius:999px;background:#fff;border:1px solid var(--line);
+    font-family:var(--display);font-weight:600;font-size:13.5px;color:var(--latte-deep);
+    text-decoration:none;box-shadow:0 8px 16px -14px rgba(120,80,50,.6);
+  }
+  .back:hover{background:#fff4e6}
+  .brand{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--ink-faint);text-align:right;line-height:1.3}
+  .brand b{display:block;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--latte)}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:10px 4px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+    background:var(--blossom-soft);color:#8c4534;
+    font-family:var(--display);font-weight:600;font-size:11.5px;letter-spacing:.09em;
+  }
+  .hero h1{
+    margin-top:9px;font-family:var(--display);font-weight:700;color:var(--latte-deep);
+    font-size:clamp(31px,8vw,52px);line-height:1.03;letter-spacing:-.01em;
+  }
+  .hero h1 .l2{display:block;color:#d3684c}
+  .lede{margin:8px auto 0;max-width:560px;font-size:15px;font-weight:800;color:var(--ink);line-height:1.4;word-break:keep-all}
+  .lede-ko{margin:3px auto 0;max-width:560px;font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
+  .deco{display:flex;justify-content:center;gap:7px;margin-top:11px}
+  .deco i{display:block;width:30px;height:10px;border-radius:999px}
+  .deco i:nth-child(1){background:#c98f5e}.deco i:nth-child(2){background:#6f6a66}
+  .deco i:nth-child(3){background:#f4a6a2}.deco i:nth-child(4){background:#b5cfe3}
+  .deco i:nth-child(5){background:#a9bd7e}.deco i:nth-child(6){background:#f3c688}
+  .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:13px}
+  .jump a{
+    display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;
+    border-radius:999px;background:var(--paper);border:1px solid var(--line);
+    font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--latte-deep);
+    text-decoration:none;box-shadow:0 8px 16px -14px rgba(120,80,50,.55);
+  }
+  .jump a:hover{background:#fff3e4;border-color:#e9cfb4}
+  .jump a b{color:var(--coral);font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{margin-top:28px;scroll-margin-top:12px}
+  .sec-head{display:flex;align-items:flex-start;gap:11px;margin:0 2px 12px}
+  .sec-no{
+    flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    background:var(--latte-deep);color:var(--cream);font-family:var(--display);font-weight:700;font-size:15px;
+    box-shadow:0 8px 14px -10px rgba(90,60,40,.7);
+  }
+  .sec-head h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,4.6vw,25px);line-height:1.15;color:var(--ink)}
+  .sec-head p{margin-top:2px;font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.45;word-break:keep-all}
+
+  /* ---------- palette cards ---------- */
+  .pal-grid{display:grid;grid-template-columns:1fr;gap:13px}
+  .pal{
+    position:relative;padding:15px 15px 14px;border-radius:22px;background:var(--paper);
+    border:1px solid var(--line);box-shadow:0 16px 28px -24px rgba(107,74,50,.65);
+  }
+  .pal::before{
+    content:"";position:absolute;left:15px;right:15px;top:0;height:4px;border-radius:0 0 4px 4px;
+    background:linear-gradient(90deg,var(--tone,var(--caramel)),rgba(0,0,0,0) 78%);opacity:.75;
+  }
+  .pal-head{display:flex;align-items:center;gap:10px}
+  .pal-no{
+    flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+    background:var(--honey-soft);color:#8a5a3b;font-family:var(--display);font-weight:700;font-size:15px;
+  }
+  .pal h3{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.2;color:var(--ink);word-break:keep-all}
+  .pal-ko{font-size:12px;font-weight:800;color:#a4735b;line-height:1.4;word-break:keep-all}
+  .pal-scenes,.pal-words{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.55;word-break:keep-all}
+  .pal-words b,.pal-scenes b{color:var(--latte-deep);font-weight:800}
+  .pal-words .ko{font-family:var(--display);font-weight:400;font-size:13px;color:var(--latte-deep)}
+  .hint{margin-top:2px;font-size:11px;font-weight:700;color:var(--ink-faint)}
+
+  .sws{margin-top:11px;display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+  .sw{display:flex;flex-direction:column;gap:3px;padding:0;border-radius:14px;text-align:left;-webkit-tap-highlight-color:transparent}
+  .sw-name{flex:1 1 auto}
+  .sw .chip{
+    display:block;height:56px;border-radius:14px;
+    box-shadow:inset 0 0 0 1px rgba(58,42,32,.10), inset 0 1px 0 rgba(255,255,255,.35), 0 5px 10px -8px rgba(58,42,32,.5);
+    transition:transform .13s ease, box-shadow .13s ease;
+  }
+  .sw:hover .chip{transform:translateY(-2px)}
+  .sw:active .chip{transform:scale(.97)}
+  .sw.copied .chip{box-shadow:0 0 0 2px #fff, 0 0 0 5px var(--matcha-deep)}
+  .sw-name{font-size:11.5px;font-weight:800;line-height:1.22;color:var(--ink);word-break:keep-all}
+  .sw-hex{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--ink-soft)}
+  .sw.copied .sw-hex{color:var(--matcha-deep)}
+  .sw.copied .sw-hex::after{content:" ✓"}
+  .pal-tip{margin-top:11px;font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
+  .pal-tip b{color:var(--latte-deep)}
+
+  /* ---------- tips ---------- */
+  .tip-grid{display:grid;grid-template-columns:1fr;gap:11px}
+  .tip{padding:14px 15px 13px;border-radius:20px;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 24px -22px rgba(107,74,50,.6)}
+  .tip h3{display:flex;align-items:center;gap:7px;font-family:var(--display);font-weight:700;font-size:15.5px;color:var(--ink)}
+  .tip h3 span{font-size:18px;line-height:1}
+  .tip-en{margin-top:6px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.5}
+  .tip-ko{margin-top:5px;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
+  .tip-en b,.tip-ko b{color:var(--latte-deep)}
+
+  .box{margin-top:11px;padding:14px 15px 13px;border-radius:20px;border:1px solid var(--line);background:var(--paper)}
+  .box h3{font-family:var(--display);font-weight:700;font-size:15.5px;color:var(--ink)}
+  .grad{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:8px;counter-reset:g}
+  .grad li{position:relative;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:linear-gradient(160deg,#fffaf2,#fff2e3);border:1px dashed #e7cfb8}
+  .grad li::before{
+    counter-increment:g;content:counter(g);flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    display:grid;place-items:center;background:var(--matcha-soft);color:#44582c;
+    font-family:var(--display);font-weight:700;font-size:13px;
+  }
+  .grad b{display:block;font-size:13.5px;font-weight:800;color:var(--ink)}
+  .grad span{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
+  .prep{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+  .prep li{position:relative;padding-left:24px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.5;word-break:keep-all}
+  .prep li::before{content:"✓";position:absolute;left:2px;top:0;font-weight:800;color:var(--matcha-deep)}
+  .prep small{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft)}
+
+  /* ---------- cafe korean ---------- */
+  .phrase-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .ph{padding:13px 15px 12px;border-radius:18px;background:linear-gradient(160deg,#fffdf8,#fff5ea);border:1px solid var(--line);box-shadow:0 14px 24px -22px rgba(107,74,50,.6)}
+  .ph-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ph-day{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--latte-deep);color:#fff8ee;font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.06em}
+  .ph-page{font-size:11px;font-weight:800;color:var(--ink-faint)}
+  .ph-ko{margin-top:8px;font-family:"Jua","Noto Sans KR",sans-serif;font-size:24px;line-height:1.2;color:var(--ink);word-break:keep-all}
+  .ph-rom{margin-top:1px;font-size:12.5px;font-weight:800;color:var(--latte);letter-spacing:.01em}
+  .ph-en{margin-top:2px;font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .korean-note{margin-top:11px;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.55;word-break:keep-all}
+  .korean-note b{color:var(--latte-deep)}
+
+  /* ---------- book ---------- */
+  .book-card{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;padding:14px;border-radius:24px;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 30px -24px rgba(107,74,50,.7)}
+  .book-card .cover{width:100%;height:auto;display:block;border-radius:13px;box-shadow:0 14px 22px -16px rgba(60,40,25,.6);border:1px solid #f1e2d0}
+  .book-card .eyebrow-2{font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.09em;color:#b06a4e}
+  .book-card h2{margin-top:3px;font-family:var(--display);font-weight:700;font-size:23px;line-height:1.1;color:var(--latte-deep)}
+  .book-sub{margin-top:3px;font-size:12px;font-weight:800;color:var(--ink-soft);line-height:1.45;word-break:keep-all}
+  .book-list{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:3px}
+  .book-list li{position:relative;padding-left:18px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.45;word-break:keep-all}
+  .book-list li::before{content:"";position:absolute;left:3px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--blossom)}
+  .btn-amz{
+    margin-top:11px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px 8px;min-height:46px;padding:7px 16px;
+    border-radius:999px;background:linear-gradient(135deg,#f58668,#ea5f44 55%,#e0533a);color:#fff;
+    font-family:var(--display);font-weight:600;font-size:14.5px;text-decoration:none;
+    box-shadow:0 14px 22px -14px rgba(224,83,58,.75), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .btn-amz .amz-t{white-space:nowrap}
+  .btn-amz .amz-p{background:rgba(255,255,255,.22);padding:2px 8px;border-radius:999px;font-size:12.5px;white-space:nowrap}
+  .btn-amz:hover{filter:brightness(1.04)}
+
+  .qr-card{margin-top:12px;display:flex;gap:14px;align-items:center;padding:14px 15px;border-radius:22px;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 24px -22px rgba(107,74,50,.6)}
+  .qr-card img{flex:0 0 auto;width:118px;height:118px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:4px}
+  .qr-card h3{font-family:var(--display);font-weight:700;font-size:15px;line-height:1.25;color:var(--ink)}
+  .qr-card p{margin-top:4px;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
+  .qr-url{display:block;margin-top:6px;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--latte);word-break:break-all;text-decoration:none}
+  .qr-dl{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:800;color:var(--latte-deep);text-decoration:underline;text-underline-offset:2px}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:30px;padding:18px 4px 40px;text-align:center;border-top:1px dashed #e3cdb7}
+  footer p{font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.6;word-break:keep-all}
+  footer p b{color:var(--latte-deep)}
+  footer .links{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12px;font-weight:800}
+  footer a{color:var(--latte-deep)}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:22px;z-index:60;max-width:calc(100% - 28px);
+    padding:11px 18px;border-radius:999px;background:#33251c;color:#fff8ee;
+    font-size:13px;font-weight:800;text-align:center;letter-spacing:.01em;
+    box-shadow:0 18px 30px -14px rgba(30,18,10,.7);
+    opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- small screens ---------- */
+  @media (max-width:520px){
+    .btn-amz{border-radius:18px;padding:8px 14px}
+    .btn-amz .amz-p{display:none}
+    .qr-card{flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px 15px}
+    .qr-card img{width:148px;height:148px}
+    .qr-url{text-align:center}
+  }
+
+  /* ---------- larger screens ---------- */
+  @media (min-width:640px){
+    .pal-grid{grid-template-columns:1fr 1fr}
+    .sws{grid-template-columns:repeat(5,1fr)}
+    .tip-grid{grid-template-columns:repeat(3,1fr)}
+    .phrase-grid{grid-template-columns:1fr 1fr}
+    .grad{grid-template-columns:repeat(3,1fr)}
+    .book-card{grid-template-columns:190px 1fr;gap:20px;padding:18px}
+    .book-card h2{font-size:29px}
+    .qr-card img{width:136px;height:136px}
+    .book-list{grid-template-columns:1fr 1fr;gap:4px 14px}
+  }
+  @media (min-width:900px){
+    .book-card{grid-template-columns:220px 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+  @media print{
+    body{background:#fff}
+    .jump,.toast,.back{display:none}
+    .pal,.tip,.ph,.book-card,.qr-card,.box{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="back" href="../">← Free Hub</a>
+    <span class="brand">LUNA MUNG STUDIO<b>FREE COLOR GUIDE</b></span>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="page-title">
+      <span class="eyebrow">🎨 FREE COLOR GUIDE · VOL. 6</span>
+      <h1 id="page-title">Cozy Seoul Cafe<span class="l2">Free Color Guide</span></h1>
+      <p class="lede">6 cozy palettes · 40 Seoul cafe scenes · easy tips for every pen</p>
+      <p class="lede-ko">6탄 「Cozy Seoul Cafe」 컬러링북 무료 컬러 가이드 — 색을 누르면 HEX 코드가 복사돼요.</p>
+      <div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <nav class="jump" aria-label="Jump to">
+        <a href="#palettes">🎨 <b>6</b> palettes</a>
+        <a href="#tips">✏️ Coloring tips</a>
+        <a href="#korean">☕ Cafe Korean <b>×5</b></a>
+        <a href="#book">📖 Get the book</a>
+      </nav>
+    </section>
+
+    <!-- ============ 1. PALETTES ============ -->
+    <section id="palettes" aria-labelledby="palettes-title">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">1</span>
+        <div>
+          <h2 id="palettes-title">Pick a palette</h2>
+          <p>Tap any color to copy its HEX code · 장면에 어울리는 6가지 추천 팔레트, 색을 누르면 HEX가 복사돼요.</p>
+        </div>
+      </div>
+
+      <div class="pal-grid">
+
+        <!-- 01 Hanok Cafe -->
+        <article class="pal" id="pal-hanok" style="--tone:#c98f5e">
+          <div class="pal-head">
+            <span class="pal-no" aria-hidden="true">01</span>
+            <div>
+              <h3>Hanok Cafe · Wood &amp; Roof Tiles</h3>
+              <p class="pal-ko">한옥 카페 — 우드 &amp; 기와</p>
+            </div>
+          </div>
+          <p class="pal-scenes">Book scenes · <b>p.25</b> NO.03 Hanok Cafe Garden · <b>p.56</b> NO.34 Bukchon Hanok Alley</p>
+          <p class="pal-words">Cafe words · <span class="ko" lang="ko">한옥</span> hanok (traditional house) · <span class="ko" lang="ko">골목</span> golmok (alley)</p>
+          <div class="sws">
+            <button type="button" class="sw" data-hex="#FBF0DF" data-name="Hanok Cream" aria-label="Copy HEX FBF0DF, Hanok Cream"><span class="chip" style="background:#FBF0DF"></span><span class="sw-name">Hanok Cream</span><span class="sw-hex">#FBF0DF</span></button>
+            <button type="button" class="sw" data-hex="#C98F5E" data-name="Warm Wood" aria-label="Copy HEX C98F5E, Warm Wood"><span class="chip" style="background:#C98F5E"></span><span class="sw-name">Warm Wood</span><span class="sw-hex">#C98F5E</span></button>
+            <button type="button" class="sw" data-hex="#8A5A3B" data-name="Roasted Wood" aria-label="Copy HEX 8A5A3B, Roasted Wood"><span class="chip" style="background:#8A5A3B"></span><span class="sw-name">Roasted Wood</span><span class="sw-hex">#8A5A3B</span></button>
+            <button type="button" class="sw" data-hex="#6F6A66" data-name="Roof Tile" aria-label="Copy HEX 6F6A66, Roof Tile"><span class="chip" style="background:#6F6A66"></span><span class="sw-name">Roof Tile</span><span class="sw-hex">#6F6A66</span></button>
+            <button type="button" class="sw" data-hex="#9DB07A" data-name="Pine Green" aria-label="Copy HEX 9DB07A, Pine Green"><span class="chip" style="background:#9DB07A"></span><span class="sw-name">Pine Green</span><span class="sw-hex">#9DB07A</span></button>
+          </div>
+          <p class="pal-tip"><b>Use it for:</b> wooden window frames, tiled roofs and garden plants. Keep the cream walls light so the wood lines stand out.</p>
+        </article>
+
+        <!-- 02 Cherry Blossom & Namsan -->
+        <article class="pal" id="pal-blossom" style="--tone:#f4a6a2">
+          <div class="pal-head">
+            <span class="pal-no" aria-hidden="true">02</span>
+            <div>
+              <h3>Cherry Blossom &amp; Namsan Sunset</h3>
+              <p class="pal-ko">벚꽃 &amp; 남산타워 선셋</p>
+            </div>
+          </div>
+          <p class="pal-scenes">Book scenes · <b>p.27</b> NO.05 Cherry Blossom Alley Walk · <b>p.55</b> NO.33 Namsan Tower View Cafe</p>
+          <p class="pal-words">Cafe words · <span class="ko" lang="ko">벚꽃</span> beotkkot (cherry blossom) · <span class="ko" lang="ko">남산타워</span> Namsan Tower</p>
+          <div class="sws">
+            <button type="button" class="sw" data-hex="#FBD7D2" data-name="Petal Pink" aria-label="Copy HEX FBD7D2, Petal Pink"><span class="chip" style="background:#FBD7D2"></span><span class="sw-name">Petal Pink</span><span class="sw-hex">#FBD7D2</span></button>
+            <button type="button" class="sw" data-hex="#F4A6A2" data-name="Blossom Deep" aria-label="Copy HEX F4A6A2, Blossom Deep"><span class="chip" style="background:#F4A6A2"></span><span class="sw-name">Blossom Deep</span><span class="sw-hex">#F4A6A2</span></button>
+            <button type="button" class="sw" data-hex="#F8CB8F" data-name="Honey Sunset" aria-label="Copy HEX F8CB8F, Honey Sunset"><span class="chip" style="background:#F8CB8F"></span><span class="sw-name">Honey Sunset</span><span class="sw-hex">#F8CB8F</span></button>
+            <button type="button" class="sw" data-hex="#B5CFE3" data-name="Seoul Sky" aria-label="Copy HEX B5CFE3, Seoul Sky"><span class="chip" style="background:#B5CFE3"></span><span class="sw-name">Seoul Sky</span><span class="sw-hex">#B5CFE3</span></button>
+            <button type="button" class="sw" data-hex="#6E7F8D" data-name="Tower Slate" aria-label="Copy HEX 6E7F8D, Tower Slate"><span class="chip" style="background:#6E7F8D"></span><span class="sw-name">Tower Slate</span><span class="sw-hex">#6E7F8D</span></button>
+          </div>
+          <p class="pal-tip"><b>Use it for:</b> blossom trees, evening sky and the tower on the hill. Add the sky last so the pink petals stay bright.</p>
+        </article>
+
+        <!-- 03 Strawberry Latte -->
+        <article class="pal" id="pal-strawberry" style="--tone:#ee8b7a">
+          <div class="pal-head">
+            <span class="pal-no" aria-hidden="true">03</span>
+            <div>
+              <h3>Strawberry Latte &amp; Cream</h3>
+              <p class="pal-ko">딸기 라떼 &amp; 크림</p>
+            </div>
+          </div>
+          <p class="pal-scenes">Book scenes · <b>p.61</b> NO.39 Strawberry Cake Studio · <b>p.24</b> NO.02 Latte Art Close-Up</p>
+          <p class="pal-words">Cafe words · <span class="ko" lang="ko">딸기</span> ttalgi (strawberry) · <span class="ko" lang="ko">라떼</span> latte</p>
+          <div class="sws">
+            <button type="button" class="sw" data-hex="#FDF0E0" data-name="Milk Cream" aria-label="Copy HEX FDF0E0, Milk Cream"><span class="chip" style="background:#FDF0E0"></span><span class="sw-name">Milk Cream</span><span class="sw-hex">#FDF0E0</span></button>
+            <button type="button" class="sw" data-hex="#F3D2B0" data-name="Latte Foam" aria-label="Copy HEX F3D2B0, Latte Foam"><span class="chip" style="background:#F3D2B0"></span><span class="sw-name">Latte Foam</span><span class="sw-hex">#F3D2B0</span></button>
+            <button type="button" class="sw" data-hex="#EE8B7A" data-name="Strawberry" aria-label="Copy HEX EE8B7A, Strawberry"><span class="chip" style="background:#EE8B7A"></span><span class="sw-name">Strawberry</span><span class="sw-hex">#EE8B7A</span></button>
+            <button type="button" class="sw" data-hex="#C9625B" data-name="Strawberry Jam" aria-label="Copy HEX C9625B, Strawberry Jam"><span class="chip" style="background:#C9625B"></span><span class="sw-name">Strawberry Jam</span><span class="sw-hex">#C9625B</span></button>
+            <button type="button" class="sw" data-hex="#B07B56" data-name="Latte Brown" aria-label="Copy HEX B07B56, Latte Brown"><span class="chip" style="background:#B07B56"></span><span class="sw-name">Latte Brown</span><span class="sw-hex">#B07B56</span></button>
+          </div>
+          <p class="pal-tip"><b>Use it for:</b> cakes, lattes and the gingham tablecloth. Leave small white gaps for cream shine instead of coloring them in.</p>
+        </article>
+
+        <!-- 04 Matcha Latte -->
+        <article class="pal" id="pal-matcha" style="--tone:#a9bd7e">
+          <div class="pal-head">
+            <span class="pal-no" aria-hidden="true">04</span>
+            <div>
+              <h3>Matcha Latte &amp; Dessert</h3>
+              <p class="pal-ko">말차 라떼 &amp; 디저트</p>
+            </div>
+          </div>
+          <p class="pal-scenes">Book scenes · <b>p.38</b> NO.16 Matcha Cake Party · <b>p.37</b> NO.15 Dessert Showcase</p>
+          <p class="pal-words">Cafe words · <span class="ko" lang="ko">말차</span> matcha · <span class="ko" lang="ko">케이크</span> keikeu (cake)</p>
+          <div class="sws">
+            <button type="button" class="sw" data-hex="#DDE5C5" data-name="Matcha Milk" aria-label="Copy HEX DDE5C5, Matcha Milk"><span class="chip" style="background:#DDE5C5"></span><span class="sw-name">Matcha Milk</span><span class="sw-hex">#DDE5C5</span></button>
+            <button type="button" class="sw" data-hex="#A9BD7E" data-name="Matcha Latte" aria-label="Copy HEX A9BD7E, Matcha Latte"><span class="chip" style="background:#A9BD7E"></span><span class="sw-name">Matcha Latte</span><span class="sw-hex">#A9BD7E</span></button>
+            <button type="button" class="sw" data-hex="#778E4F" data-name="Matcha Deep" aria-label="Copy HEX 778E4F, Matcha Deep"><span class="chip" style="background:#778E4F"></span><span class="sw-name">Matcha Deep</span><span class="sw-hex">#778E4F</span></button>
+            <button type="button" class="sw" data-hex="#FFF4E2" data-name="Whipped Cream" aria-label="Copy HEX FFF4E2, Whipped Cream"><span class="chip" style="background:#FFF4E2"></span><span class="sw-name">Whipped Cream</span><span class="sw-hex">#FFF4E2</span></button>
+            <button type="button" class="sw" data-hex="#F2AE78" data-name="Croissant Gold" aria-label="Copy HEX F2AE78, Croissant Gold"><span class="chip" style="background:#F2AE78"></span><span class="sw-name">Croissant Gold</span><span class="sw-hex">#F2AE78</span></button>
+          </div>
+          <p class="pal-tip"><b>Use it for:</b> matcha cake, macarons and bakery trays. Layer the three greens from light to deep on the same cake for a soft matcha swirl.</p>
+        </article>
+
+        <!-- 05 Seoul Night -->
+        <article class="pal" id="pal-night" style="--tone:#55688c">
+          <div class="pal-head">
+            <span class="pal-no" aria-hidden="true">05</span>
+            <div>
+              <h3>Seoul Night &amp; Window Lights</h3>
+              <p class="pal-ko">서울 밤 &amp; 창문 불빛</p>
+            </div>
+          </div>
+          <p class="pal-scenes">Book scenes · <b>p.31</b> NO.09 Rooftop Seoul Night View · <b>p.62</b> NO.40 Moonlight Rooftop · <b>p.59</b> NO.37 Rainy Window Reading</p>
+          <p class="pal-words">Cafe words · <span class="ko" lang="ko">서울</span> Seoul · <span class="ko" lang="ko">달</span> dal (moon) · <span class="ko" lang="ko">창문</span> changmun (window)</p>
+          <div class="sws">
+            <button type="button" class="sw" data-hex="#34405C" data-name="Night Ink" aria-label="Copy HEX 34405C, Night Ink"><span class="chip" style="background:#34405C"></span><span class="sw-name">Night Ink</span><span class="sw-hex">#34405C</span></button>
+            <button type="button" class="sw" data-hex="#55688C" data-name="Dusk Blue" aria-label="Copy HEX 55688C, Dusk Blue"><span class="chip" style="background:#55688C"></span><span class="sw-name">Dusk Blue</span><span class="sw-hex">#55688C</span></button>
+            <button type="button" class="sw" data-hex="#F7D48A" data-name="Warm Window" aria-label="Copy HEX F7D48A, Warm Window"><span class="chip" style="background:#F7D48A"></span><span class="sw-name">Warm Window</span><span class="sw-hex">#F7D48A</span></button>
+            <button type="button" class="sw" data-hex="#F1A45D" data-name="Street Lamp" aria-label="Copy HEX F1A45D, Street Lamp"><span class="chip" style="background:#F1A45D"></span><span class="sw-name">Street Lamp</span><span class="sw-hex">#F1A45D</span></button>
+            <button type="button" class="sw" data-hex="#D6E2F0" data-name="Moonlight" aria-label="Copy HEX D6E2F0, Moonlight"><span class="chip" style="background:#D6E2F0"></span><span class="sw-name">Moonlight</span><span class="sw-hex">#D6E2F0</span></button>
+          </div>
+          <p class="pal-tip"><b>Use it for:</b> night rooftops, rainy windows and the moon. Color the sky first, then add the yellow windows on top — the contrast is the magic.</p>
+        </article>
+
+        <!-- 06 LunaMung & Hanbok -->
+        <article class="pal" id="pal-hanbok" style="--tone:#e2585b">
+          <div class="pal-head">
+            <span class="pal-no" aria-hidden="true">06</span>
+            <div>
+              <h3>LunaMung &amp; Hanbok Accents</h3>
+              <p class="pal-ko">루나멍 &amp; 한복 포인트</p>
+            </div>
+          </div>
+          <p class="pal-scenes">Book scenes · <b>p.46</b> NO.24 New Year Hanbok Cafe · <b>p.23</b> NO.01 Cafe Window Nap · cover</p>
+          <p class="pal-words">Cafe words · <span class="ko" lang="ko">한복</span> hanbok (traditional Korean clothing) · <span class="ko" lang="ko">강아지</span> gangaji (puppy)</p>
+          <div class="sws">
+            <button type="button" class="sw" data-hex="#F9B9AE" data-name="LunaMung Blush" aria-label="Copy HEX F9B9AE, LunaMung Blush"><span class="chip" style="background:#F9B9AE"></span><span class="sw-name">LunaMung Blush</span><span class="sw-hex">#F9B9AE</span></button>
+            <button type="button" class="sw" data-hex="#E98A93" data-name="Bow Pink" aria-label="Copy HEX E98A93, Bow Pink"><span class="chip" style="background:#E98A93"></span><span class="sw-name">Bow Pink</span><span class="sw-hex">#E98A93</span></button>
+            <button type="button" class="sw" data-hex="#D9534F" data-name="Hanbok Red" aria-label="Copy HEX D9534F, Hanbok Red"><span class="chip" style="background:#D9534F"></span><span class="sw-name">Hanbok Red</span><span class="sw-hex">#D9534F</span></button>
+            <button type="button" class="sw" data-hex="#3F4C6B" data-name="Hanbok Navy" aria-label="Copy HEX 3F4C6B, Hanbok Navy"><span class="chip" style="background:#3F4C6B"></span><span class="sw-name">Hanbok Navy</span><span class="sw-hex">#3F4C6B</span></button>
+            <button type="button" class="sw" data-hex="#E3B566" data-name="Gold Trim" aria-label="Copy HEX E3B566, Gold Trim"><span class="chip" style="background:#E3B566"></span><span class="sw-name">Gold Trim</span><span class="sw-hex">#E3B566</span></button>
+          </div>
+          <p class="pal-tip"><b>Use it for:</b> LunaMung's sweater, bows and the New Year hanbok. Keep LunaMung's fur cream-white — pick just one or two accent colors per page.</p>
+        </article>
+
+      </div>
+      <p class="hint">Palette colors are sampled from the Cozy Seoul Cafe cover and matched to scenes and words printed in the book. Page numbers are the printed page numbers of the 70-page paperback.</p>
+    </section>
+
+    <!-- ============ 2. TIPS ============ -->
+    <section id="tips" aria-labelledby="tips-title">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">2</span>
+        <div>
+          <h2 id="tips-title">Coloring tips for beginners</h2>
+          <p>처음이어도 안 번지고 예쁘게 — 도구별 팁과 쉬운 3단계 그라데이션.</p>
+        </div>
+      </div>
+
+      <div class="tip-grid">
+        <article class="tip">
+          <h3><span aria-hidden="true">✏️</span> Colored pencils</h3>
+          <p class="tip-en"><b>Start light, build up slowly.</b> Color in one direction with light pressure, then add a second layer for deeper shade. Keep the tip sharp for small details like petals and window frames.</p>
+          <p class="tip-ko">밝은 색부터 한 방향으로 살살, 두세 번 겹쳐 칠하면 결이 곱게 나와요. 작은 부분은 뾰족한 심으로.</p>
+        </article>
+        <article class="tip">
+          <h3><span aria-hidden="true">🖍️</span> Markers (alcohol)</h3>
+          <p class="tip-en"><b>Light to dark, let it dry.</b> Wait 10–20 seconds between layers so the color doesn't smear. Don't scrub the same spot — the paper will pill. Test each new marker on the page margin first.</p>
+          <p class="tip-ko">밝은 색 → 진한 색 순서로, 층 사이에 10~20초 말려 주세요. 같은 자리를 문지르면 종이가 보풀어요.</p>
+        </article>
+        <article class="tip">
+          <h3><span aria-hidden="true">🖌️</span> Water-based pens</h3>
+          <p class="tip-en"><b>Quick, single strokes.</b> Don't press hard or go over the same line twice — wet ink can feather and show through thin paper. Put a scrap sheet behind the page before you start.</p>
+          <p class="tip-ko">한 번에 빠르게, 같은 선을 두 번 넘기지 마세요. 번짐이 걱정되면 페이지 뒤에 여분 종이를 받쳐 두세요.</p>
+        </article>
+      </div>
+
+      <div class="box">
+        <h3>Easy 3-step gradient (for sky, coffee &amp; rooftops)</h3>
+        <ol class="grad">
+          <li><div><b>1 · Lightest color</b><span>Fill the whole area with the palest shade (e.g. Matcha Milk <code>#DDE5C5</code>).</span></div></li>
+          <li><div><b>2 · Mid-tone from the edge</b><span>Add the middle shade along one side in short feather strokes, then pull it inward.</span></div></li>
+          <li><div><b>3 · Deepest at the shadow</b><span>Use the darkest color only along the edge or corner. Blend softly with the lightest pencil.</span></div></li>
+        </ol>
+      </div>
+
+      <div class="box">
+        <h3>Before you start — 30 seconds</h3>
+        <ul class="prep">
+          <li>Slip a spare sheet behind the page.<small>Protects the coloring page underneath from marker or ink show-through.</small></li>
+          <li>Test your pen or pencil in a corner of the page.<small>A quick dot shows the real color and how wet it goes down.</small></li>
+          <li>Color big areas first, small details last.<small>Large: sky, walls, table. Small: eyes, petals, hearts, steam.</small></li>
+          <li>Leave a little white for shine.<small>Show the glass, cup rim and coffee steam by not coloring them in.</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 3. CAFE KOREAN ============ -->
+    <section id="korean" aria-labelledby="korean-title">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">3</span>
+        <div>
+          <h2 id="korean-title">Cafe Korean cheat sheet · 5 of 14 days</h2>
+          <p>책 속 「14-Day Cafe Lessons」 맛보기 5개 — 안녕 → 주문 → 계산 → 인사.</p>
+        </div>
+      </div>
+
+      <div class="phrase-grid">
+        <article class="ph">
+          <div class="ph-top"><span class="ph-day">DAY 1</span><span class="ph-page">book p.9</span></div>
+          <p class="ph-ko" lang="ko">안녕하세요</p>
+          <p class="ph-rom">annyeonghaseyo</p>
+          <p class="ph-en">Hello</p>
+        </article>
+        <article class="ph">
+          <div class="ph-top"><span class="ph-day">DAY 2</span><span class="ph-page">book p.10</span></div>
+          <p class="ph-ko" lang="ko">아메리카노 주세요</p>
+          <p class="ph-rom">amerikano juseyo</p>
+          <p class="ph-en">An Americano, please</p>
+        </article>
+        <article class="ph">
+          <div class="ph-top"><span class="ph-day">DAY 3</span><span class="ph-page">book p.11</span></div>
+          <p class="ph-ko" lang="ko">아이스로 주세요</p>
+          <p class="ph-rom">aiseuro juseyo</p>
+          <p class="ph-en">Iced, please</p>
+        </article>
+        <article class="ph">
+          <div class="ph-top"><span class="ph-day">DAY 13</span><span class="ph-page">book p.21</span></div>
+          <p class="ph-ko" lang="ko">계산할게요</p>
+          <p class="ph-rom">gyesanhalgeyo</p>
+          <p class="ph-en">I'd like to pay</p>
+        </article>
+        <article class="ph">
+          <div class="ph-top"><span class="ph-day">DAY 14</span><span class="ph-page">book p.22</span></div>
+          <p class="ph-ko" lang="ko">감사합니다, 또 올게요</p>
+          <p class="ph-rom">gamsahamnida, tto olgeyo</p>
+          <p class="ph-en">Thank you, I'll come again</p>
+        </article>
+      </div>
+
+      <p class="korean-note">This is a taste of <b>Day 1–14</b>. In the book, every day has the phrase with romanization, three tracing lines, a blank writing line, a mini practice and a “say it out loud three times” paw counter — plus a <b>60-word glossary</b> at the back.</p>
+    </section>
+
+    <!-- ============ 4. BOOK ============ -->
+    <section id="book" aria-labelledby="book-title">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">4</span>
+        <div>
+          <h2 id="book-title">Get the book on Amazon</h2>
+          <p>6탄 「Cozy Seoul Cafe」 전체 보기 — paperback, 70 pages.</p>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img class="cover" src="assets/cozy-seoul-cafe-cover.jpg" alt="Cozy Seoul Cafe paperback cover — LunaMung the cream puppy in a pink sweater at a cafe table with latte art, a croissant and strawberry cake, a hanok roof and N Seoul Tower out the window" width="620" height="817" loading="lazy">
+        <div>
+          <p class="eyebrow-2">AMAZON PAPERBACK · 70 PAGES · $10.99</p>
+          <h2>Cozy Seoul Cafe</h2>
+          <p class="book-sub">Learn Hangul &amp; Color with LunaMung: 14-Day Cafe Korean, 60 Words and 40 Cozy Coloring Pages</p>
+          <ul class="book-list">
+            <li>Hangul warm-up: vowels &amp; consonants</li>
+            <li>14-day cafe Korean lessons (trace · write · say)</li>
+            <li>40 cozy Seoul coloring scenes</li>
+            <li>One Korean word on every coloring page</li>
+            <li>60-word glossary + cafe diary &amp; certificate</li>
+          </ul>
+          <a class="btn-amz" href="https://www.amazon.com/dp/B0HX1DJH49" target="_blank" rel="noopener" aria-label="View Cozy Seoul Cafe on Amazon, paperback, 10 dollars 99 cents"><span class="amz-t">View on Amazon ↗</span><span class="amz-p">$10.99 · ASIN B0HX1DJH49</span></a>
+        </div>
+      </div>
+
+      <div class="qr-card">
+        <img src="assets/cozy-seoul-cafe-guide-qr.png" alt="QR code that opens this Cozy Seoul Cafe Free Color Guide page" width="1080" height="1080" loading="lazy">
+        <div>
+          <h3>Scan to open this guide on your phone 📱</h3>
+          <p>Point your phone camera at the code — this page opens in your browser. Print it or put it next to your coloring pencils.</p>
+          <span class="qr-url">https://yubjunghie.github.io/lunamung-hub/cozy-seoul-cafe-guide/</span>
+          <a class="qr-dl" href="assets/cozy-seoul-cafe-guide-qr.svg" download="cozy-seoul-cafe-guide-qr.svg">Download QR (SVG) ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>Free · No ads · No cookies · No tracking.</b> This page stores nothing. HEX codes are only copied to your clipboard when you tap a color.</p>
+    <div class="links">
+      <a href="../">← LUNA MUNG Studio Free Hub</a>
+      <a href="https://www.amazon.com/author/dongyubcha" target="_blank" rel="noopener">Amazon Author Page ↗</a>
+      <a href="https://www.youtube.com/@lunamung.studio" target="_blank" rel="noopener">YouTube @lunamung.studio ↗</a>
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var tid;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(tid);
+    tid = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.sw') : null;
+    if(!btn) return;
+    var hex = btn.getAttribute('data-hex');
+    var name = btn.getAttribute('data-name') || '';
+    if(!hex) return;
+    copyText(hex).then(function(ok){
+      if(ok){
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.classList.remove('copied'); }, 1200);
+        showToast('Copied ' + hex + (name ? ' · ' + name : '') + ' ✓');
+      } else {
+        showToast('Copy unavailable — tap and hold the code: ' + hex);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
